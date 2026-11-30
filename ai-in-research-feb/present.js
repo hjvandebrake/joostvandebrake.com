@@ -188,9 +188,9 @@ Divider(2, '2.0');
     T(c.el, 92, 302, 1200, 'p s grey', B('2.2').small, { delay: 1.2, size: 24 })];
   const g = chartSvg(c.el), base = 566, pxp = 2.9;
   const bl = Ink(g, [[DX + 30, base], [DX + DW - 40, base]], 5); delay(bl, 1.8); els.push(bl);
-  let t0 = 2.4;
+  let t0 = 2.4, lastV = 0;
   [[.139, 64, 'Programming', 'a'], [.456, 52, 'Writing and revision', 'b'], [.762, 16, 'Research question and theory', 'c']].forEach(([fx, v, name, reg], i) => {
-    const cx = DX + fx * DW, b = Bar(c.el, g, cx - 46, base - v * pxp, 92, v * pxp, 50 + i * 11), end = b.at(t0);
+    const cx = DX + fx * DW, b = Bar(c.el, g, cx - 46, base - v * pxp, 92, v * pxp, 50 + i * 11), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
     els.push(...b.els, T(c.el, cx + 62, base - v * pxp - 8, 200, 'big', v + '%', { delay: end, size: 50 }),
       T(c.el, cx - 165, base + 10, 330, 'p s grey', name, { delay: t0, align: 'center', size: 23 }), delay(d.red[reg], end - .5));
     t0 += .7;
@@ -258,9 +258,9 @@ Divider(4, '4.0');
     T(c.el, 92, 292, 1300, 'h', 'Most researchers pay for AI with their *own money*.', { delay: .4 }),
     T(c.el, 92, 430, 900, 'p s grey', B('4.1').small, { delay: 1.1, size: 24 })];
   const ax = Ink(g, [[x0, 500], [x0, 840]], 8); delay(ax, 1.5); els.push(ax);
-  let t0 = 2.0;
+  let t0 = 2.0, lastV = 0;
   [['Own money', 68, 'PhD candidates 77%'], ['Research budget or grant', 10], ['University licence', 20]].forEach(([name, v, extra], i) => {
-    const y = 524 + i * 106, b = Bar(c.el, g, x0, y, v * pxp, 60, 300 + i * 13, true), end = b.at(t0);
+    const y = 524 + i * 106, b = Bar(c.el, g, x0, y, v * pxp, 60, 300 + i * 13, true), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
     const val = delay(h('div', { class: 't valrow', html: `<span class="big">${v}%</span>` + (extra ? `<span class="paren">(${extra})</span>` : '') }, c.el), end);
     pos(val, x0 + v * pxp + 20, y - 2);
     els.push(...b.els, T(c.el, 92, y + 10, 400, 'p', name, { delay: t0, align: 'right', size: 28 }), val);
@@ -304,9 +304,9 @@ Divider(4, '4.0');
     T(c.el, 92, 292, 880, 'h', 'Few researchers use *Mistral Vibe*, which is the AI tool that the university offers.', { delay: .4 }),
     T(c.el, 92, 512, 700, 'p s grey', B('4.3').small, { delay: 1.1, size: 24 })];
   const ax = Ink(g, [[x0, 570], [x0, 900]], 8); delay(ax, 1.5); els.push(ax);
-  let t0 = 2.0, last = 0;
+  let t0 = 2.0, last = 0, lastV = 0;
   [['ChatGPT', 70], ['Claude', 68], ['Mistral Vibe', 21]].forEach(([name, v], i) => {
-    const y = 594 + i * 102, b = Bar(c.el, g, x0, y, v * pxp, 58, 300 + i * 13, true), end = b.at(t0);
+    const y = 594 + i * 102, b = Bar(c.el, g, x0, y, v * pxp, 58, 300 + i * 13, true), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
     els.push(...b.els, T(c.el, 72, y + 8, 240, 'p', name, { delay: t0, align: 'right' }), T(c.el, x0 + v * pxp + 18, y - 4, 200, 'big', v + '%', { delay: end, size: 54 }));
     els[els.length - 2].style.fontWeight = '700'; t0 += .7; last = end;
   });
@@ -322,9 +322,9 @@ Divider(4, '4.0');
   const els = [St(st, 'label', 'An independent index', { delay: .2 }), St(st, 'h m', bt.headline.replace('lags far behind', '*lags far behind*'), { delay: .4, mt: 18 }), St(st, 'p s', bt.small, { delay: 1.2, mt: 26 })];
   const col = h('div', { class: 'col' }, st); col.style.position = 'relative'; col.style.marginTop = '34px';
   const bl = Ink(g, [[960, base], [1830, base]], 9); delay(bl, 1.6); els.push(bl);
-  let t0 = 2.1, last = 0;
+  let t0 = 2.1, last = 0, lastV = 0;
   [['GPT-6.2 Astra', 'OpenAI', 62], ['Gemini 4 Neon', 'Google', 61], ['Claude Opus 5.5', 'Anthropic', 59], ['Mistral Large 4', 'Mistral', 26]].forEach(([m, who, v], i) => {
-    const cx = 1060 + i * 212, b = Bar(c.el, g, cx - 58, base - v * pxp, 116, v * pxp, 400 + i * 9), end = b.at(t0);
+    const cx = 1060 + i * 212, b = Bar(c.el, g, cx - 58, base - v * pxp, 116, v * pxp, 400 + i * 9), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
     const nm = T(c.el, cx - 106, base + 14, 212, 'p s', m, { delay: t0, align: 'center', size: 23 }); nm.style.fontWeight = '700';
     els.push(...b.els, nm, T(c.el, cx - 100, base - v * pxp - 70, 200, 'big', String(v), { delay: end, align: 'center', size: 54 }), T(c.el, cx - 106, base + 46, 212, 'p s grey', who, { delay: t0, align: 'center', size: 22 }));
     t0 += .7; last = end;
@@ -382,9 +382,9 @@ Divider(5, '5.0');
   const els = [St(st, 'label', 'A field that changes quickly', { delay: .2 }), St(st, 'h m', bt.headline.replace('no advice on particular AI tools', '*no advice on particular AI tools*'), { delay: .4, mt: 18 }),
     St(st, 'p', markNum(bt.small), { delay: 1.4, mt: 34 })];
   const bl = Ink(g, [[1040, base], [1820, base]], 13); delay(bl, 1.8); els.push(bl);
-  let t0 = 2.3, last = 0;
+  let t0 = 2.3, last = 0, lastV = 0;
   [['After 6 months', 64], ['After 1 year', 47], ['After 2 years', 31]].forEach(([nm, v], i) => {
-    const cx = 1170 + i * 260, b = Bar(c.el, g, cx - 70, base - v * pxp, 140, v * pxp, 600 + i * 7), end = b.at(t0);
+    const cx = 1170 + i * 260, b = Bar(c.el, g, cx - 70, base - v * pxp, 140, v * pxp, 600 + i * 7), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
     els.push(...b.els, T(c.el, cx - 100, base - v * pxp - 70, 200, 'big', v + '%', { delay: end, align: 'center', size: 54 }), T(c.el, cx - 120, base + 16, 240, 'p s grey', nm, { delay: t0, align: 'center', size: 23 }));
     t0 += .7; last = end;
   });

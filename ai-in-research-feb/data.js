@@ -152,41 +152,41 @@ window.DATA = {
   },
   "3.3": {
    "id": "3.3",
-   "narration": "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research. A researcher who hands a task to someone else cannot easily see how the work is done, and can judge the work only by its result when that result is easy to check. Respondents hand tasks to AI as they would to a research assistant, because 48 percent of users work with AI regularly on tasks that carry out a study, such as programming and writing, but not on the choices that shape a study, such as the design, and 15 respondents write that they decide what needs to be done and then let AI do it. Researchers stay in control by checking what AI produces, but respondents mainly check results that they can verify, such as code or references, whereas only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
+   "narration": "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research. A researcher who hands over a task cannot easily see how the work is done. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
    "headline": "Delegation vs control",
-   "def": "Researchers want to hand tasks to AI, and they also want to stay in control of their research. A researcher who hands over a task cannot easily see how the work is done.",
+   "def": "Researchers want to hand tasks to AI, but they also want to stay in control of work that they cannot fully see.",
    "left_label": "Delegation",
-   "left": "Researchers hand tasks to AI as they would to a research assistant. 48% of users regularly let AI carry out tasks such as programming and writing, but not the choices that shape a study, such as the design.",
+   "left": "48% of users regularly hand tasks such as programming to AI, but not the choices that shape a study.",
    "right_label": "Control",
-   "right": "Researchers stay in control by checking what AI produces. Respondents mainly check output that they can verify, such as code or references, and only a few check an argument or an interpretation.",
-   "proposal": "PhD candidates, and other researchers who want to, learn in a course to check AI output and to make their own choice first.",
+   "right": "To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation.",
+   "proposal": "A course teaches PhD candidates and other interested researchers to check AI output and to make their own choice first.",
    "visual": "t2i_delegate moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
    "pages": "14–15, 17",
    "sentences": [
     "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research.",
-    "A researcher who hands a task to someone else cannot easily see how the work is done, and can judge the work only by its result when that result is easy to check.",
-    "Respondents hand tasks to AI as they would to a research assistant, because 48 percent of users work with AI regularly on tasks that carry out a study, such as programming and writing, but not on the choices that shape a study, such as the design, and 15 respondents write that they decide what needs to be done and then let AI do it.",
-    "Researchers stay in control by checking what AI produces, but respondents mainly check results that they can verify, such as code or references, whereas only a few check an argument or an interpretation.",
+    "A researcher who hands over a task cannot easily see how the work is done.",
+    "Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design.",
+    "To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation.",
     "The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI."
    ]
   },
   "3.4": {
    "id": "3.4",
-   "narration": "In the third tension, researchers want to finish their research sooner with AI and also want to learn how to do research. Forty-three percent of respondents chose saving time as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns, more often than any other concern. The tension is strongest for PhD candidates, of whom 82 percent use AI regularly for programming while many of them are still learning this skill. The working group therefore proposes that the research directors decide which skills PhD candidates must still master without AI, and that PhD candidates follow an obligatory course on responsible AI use.",
+   "narration": "In the third tension, researchers want to finish their research sooner with AI and also want to learn how to do research. Forty-three percent of respondents chose saving time as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns, more often than any other concern. The tension is strongest for PhD candidates, of whom 82 percent use AI regularly for programming while many of them are still learning this skill. The working group therefore proposes that the Graduate School advises on which skills PhD candidates must still master without AI, and that PhD candidates follow an obligatory course on responsible AI use.",
    "headline": "Productivity vs learning",
    "def": "Researchers want to finish their research sooner with AI, and they also want to learn how to do research.",
    "left_label": "Productivity",
    "left": "43% of respondents chose saving time as one of the three greatest benefits of AI.",
    "right_label": "Learning",
    "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns.",
-   "proposal": "The research directors decide which skills PhD candidates must still master without AI, and PhD candidates follow an obligatory course.",
+   "proposal": "The Graduate School advises on which skills PhD candidates must still master without AI, and PhD candidates follow an obligatory course.",
    "visual": "t3d_learn moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
    "pages": "12, 15–16",
    "sentences": [
     "In the third tension, researchers want to finish their research sooner with AI and also want to learn how to do research.",
     "Forty-three percent of respondents chose saving time as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns, more often than any other concern.",
     "The tension is strongest for PhD candidates, of whom 82 percent use AI regularly for programming while many of them are still learning this skill.",
-    "The working group therefore proposes that the research directors decide which skills PhD candidates must still master without AI, and that PhD candidates follow an obligatory course on responsible AI use."
+    "The working group therefore proposes that the Graduate School advises on which skills PhD candidates must still master without AI, and that PhD candidates follow an obligatory course on responsible AI use."
    ]
   },
   "3.5": {
