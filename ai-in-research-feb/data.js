@@ -19,13 +19,13 @@ window.DATA = {
   "1.0": {
    "id": "1.0",
    "kind": "divider",
-   "narration": "The first part explains why the working group was set up and which question it examines.",
+   "narration": "Why the Faculty Board set up the working group, and what the working group examines.",
    "headline": "Introduction",
-   "small": "The introduction explains why the working group was set up and which question it examines.",
+   "small": "Why the Faculty Board set up the working group and what the working group examines",
    "visual": "Divider: part number, title, one sentence, and the list of the five parts.",
    "pages": "5",
    "sentences": [
-    "The first part explains why the working group was set up and which question it examines."
+    "Why the Faculty Board set up the working group, and what the working group examines."
    ]
   },
   "1.1": {
