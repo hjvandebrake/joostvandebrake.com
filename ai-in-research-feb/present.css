@@ -9,6 +9,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 /* a source line only for material from outside the report, close to its chart */
 .src { font-size: 21px; color: var(--grey); }
 .credit { font-size: 16px; color: var(--grey); letter-spacing: .01em; }
+.hint { font-size: 19px; color: var(--grey); }
 #comps, .comp { position: absolute; inset: 0; }
 .comp { background: url('assets/img/paper.jpg') 0 0 / 1536px; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
 .comp.on { opacity: 1; visibility: visible; transition: opacity .8s ease, visibility 0s; }
@@ -93,8 +94,8 @@ svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 /* institutions */
 .inst { position: absolute; cursor: pointer; opacity: 0; transition: opacity .7s ease; }
 .inst.on { opacity: 1; }
-.inst .n { font-size: 30px; font-weight: 700; }
-.inst .d { font-size: 23px; color: var(--grey); margin-top: 2px; }
+.inst .n { font-size: 28px; font-weight: 700; line-height: 1.25; }
+.inst .d { font-size: 22px; line-height: 1.25; color: var(--grey); margin-top: 1px; }
 .inst:hover .n { color: var(--red); }
 .card { position: absolute; width: 560px; background: #fdfcf8; padding: 22px 26px; box-shadow: 5px 7px 0 rgba(120,110,100,.16); z-index: 20; font-size: 23px; line-height: 1.35; }
 .card b { display: block; font-size: 27px; margin-bottom: 8px; }
@@ -130,8 +131,11 @@ svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 #rail div:hover { background: rgba(29,29,27,.3); }
 #chapter { flex: none; white-space: nowrap; font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
 #count { flex: none; min-width: 64px; text-align: right; font-size: 18px; color: var(--grey); }
-#nav { position: fixed; right: 18px; bottom: 14px; z-index: 30; opacity: 0; transition: opacity .4s; }
-body:hover #nav { opacity: .55; }
+#nav { position: fixed; right: 18px; top: 14px; z-index: 30; opacity: .4; transition: opacity .4s; display: flex; align-items: center; }
+body:hover #nav { opacity: .7; }
+body.fs #nav { opacity: 0; }
+body.fs:hover #nav { opacity: .5; }
+#nav #fs svg { width: 22px; height: 22px; display: block; margin: auto; }
 #nav button { font: inherit; font-size: 30px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 #nav button:hover { color: var(--red); }
 

@@ -1,5 +1,6 @@
-/* AI in research at FEB: interactive version 3 in the ink-on-paper look (30 November 2026).
-   The presentation has five numbered parts and a conclusion; each part after the introduction opens with a divider.
+/* AI in research at FEB: interactive version 4 in the ink-on-paper look (30 November 2026).
+   The presentation has five numbered parts and a conclusion; each part opens with a divider. The same code shows a short
+   and a super short version (window.CUT), which select steps from the full version (see CUTS below).
    Each composition (comp) declares its steps; set(k) puts every element into its state for step k. A step forward builds
    that state; a step back or a jump fades calmly to it (the .calm class), so that moving both ways behaves the same.
    Text fades in whole blocks. Bars reveal a fixed watercolour texture at one constant speed. */
@@ -8,7 +9,7 @@
 const D = window.DATA;
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage'), comps = document.getElementById('comps');
-const W = 1920, H = 1080;
+const W = 1920, H = 1080, AS = window.ASSET || '', CUT = window.CUT || 'full';
 
 /* ---------- helpers ---------- */
 function h(tag, props, parent) {
@@ -56,9 +57,9 @@ const markNum = t => t.replace(/(\d[\d,.]*%?)/, '*$1*');
 const vs = t => esc(t).replace(' vs ', ' <span class="grey">vs</span> ');
 function Drawing(parent, name, x, y, w, regions = { all: null }) {
   const el = h('div', { class: 'drawing' }, parent); pos(el, x, y, w, w * 2 / 3);
-  h('img', { src: `assets/img/${name}_g.webp`, class: 'g', alt: '' }, el);
+  h('img', { src: `${AS}assets/img/${name}_g.webp`, class: 'g', alt: '' }, el);
   const red = {};
-  for (const [k, clip] of Object.entries(regions)) { const im = h('img', { src: `assets/img/${name}_r.webp`, class: 'r', alt: '' }, el); if (clip) im.style.clipPath = clip; red[k] = im; }
+  for (const [k, clip] of Object.entries(regions)) { const im = h('img', { src: `${AS}assets/img/${name}_r.webp`, class: 'r', alt: '' }, el); if (clip) im.style.clipPath = clip; red[k] = im; }
   return { el, red, place(x2, y2, w2) { pos(el, x2, y2, w2, w2 * 2 / 3); } };
 }
 const chartSvg = parent => s('svg', { class: 'chart', viewBox: `0 0 ${W} ${H}` }, parent);
@@ -96,7 +97,7 @@ const N = (beat, hl) => ({ beat, hl });
 const B = id => D.beats[id];
 const PARTS = D.parts;
 
-/* a divider opens each part after the introduction: the part, one sentence, and where the talk stands */
+/* a divider opens each part: the part, one sentence, and where the talk stands */
 function Divider(no, beat) {
   const c = Comp('part' + no, PARTS[no - 1], 1, { notes: [N(beat)] }), b = B(beat);
   const st = Stack(c.el, 92, 318, 900);
@@ -127,21 +128,30 @@ function Ring(c, words, d0) {
   return [ring, ...labs];
 }
 
-/* title and part 1: the researcher without direction, the assignment, and what the working group examines */
+/* title: the researcher without direction */
 {
-  const c = Comp('opening', ['', 'Introduction', 'Introduction'], 3, { notes: [N('0'), N('1.1'), N('1.2')] });
+  const c = Comp('title', '', 1, { notes: [N('0')] });
   const d = Drawing(c.el, 'n9_lost_a', 220, -40, 1700);
   const t1 = [T(c.el, 92, 330, 700, 'label', 'Interim report · November 2026', { delay: .6 }),
     T(c.el, 92, 378, 640, 'h xl', 'AI in research at *FEB*', { delay: 1.0 }),
     T(c.el, 92, 600, 560, 'p', B('0').small, { delay: 1.8 }),
-    T(c.el, 92, 730, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 2.3 })];
+    T(c.el, 92, 730, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 2.3 }),
+    T(c.el, 92, 994, 1000, 'hint', B('0').extra[0], { delay: 3.2 })];
+  c.set = () => { on(d.el); t1.forEach(x => on(x)); };
+}
+
+/* part 1: the assignment and what the working group examines */
+Divider(1, '1.0');
+{
+  const c = Comp('intro', PARTS[0], 2, { notes: [N('1.1'), N('1.2')] });
+  const d = Drawing(c.el, 'n9_lost_a', 220, -40, 1700);
   const s1 = Stack(c.el, 92, 250, 660), s2 = Stack(c.el, 92, 250, 660);
   const lab = [St(s1, 'label', 'Introduction', { delay: .2 }), St(s2, 'label', 'Introduction', { delay: 0 })];
   const q1 = [St(s1, 'h', B('1.1').headline, { delay: .5, mt: 18 }), St(s1, 'p s', B('1.1').small, { delay: 1.4, mt: 34 }), St(s1, 'p s grey', B('1.1').extra[0], { delay: 2.2, mt: 20 })];
-  const q2 = [St(s2, 'h', B('1.2').headline.replace('arrange around', '*arrange around*'), { delay: .5, mt: 18 }), St(s2, 'p s', B('1.2').small, { delay: 4.2, mt: 34 })];
-  const ring = Ring(c, [['Tools', -125, 200], ['Support', -55, 220], ['Funding', 55, 220], ['Rules', 125, 200]], 1.6);
+  const q2 = [St(s2, 'h', B('1.2').headline.replace('research ecosystem', '*research ecosystem*'), { delay: .5, mt: 18 })];
+  const ring = Ring(c, B('1.2').extra.map((w, i) => [w, [-125, -55, 55, 125][i], 220]), 1.6);
   delay(d.red.all, .4);
-  c.set = k => { on(d.el); t1.forEach(x => on(x, k === 0)); on(lab[0], k === 1); on(lab[1], k === 2); q1.forEach(x => on(x, k === 1)); q2.forEach(x => on(x, k === 2)); ring.forEach(x => on(x, k === 2)); on(d.red.all, k === 2); };
+  c.set = k => { on(d.el); on(lab[0], k === 0); on(lab[1], k === 1); q1.forEach(x => on(x, k === 0)); q2.forEach(x => on(x, k === 1)); ring.forEach(x => on(x, k === 1)); on(d.red.all, k === 1); };
 }
 
 /* part 2: what the survey shows */
@@ -209,14 +219,15 @@ Divider(3, '3.0');
   c.set = (k, mode, prev) => {
     c.clear();
     const t = tOf(k), sub = t >= 0 ? (k - 1) % 4 : -1, overview = t < 0, prevT = tOf(prev);
-    const hop = mode === 'build' && sub === 0 && prevT >= 0 && prevT !== t;      // from one tension to the next
-    const enter = mode === 'build' && sub === 0 ? (hop ? 3.4 : 1.8) : .25;          // text waits until the drawing has arrived
+    const newT = mode === 'build' && t >= 0 && t !== prevT, hop = newT && prevT >= 0;      // entering a tension; from one tension to the next
+    const enter = newT ? (hop ? 3.4 : 1.8) : .25;                                            // text waits until the drawing has arrived
     ovEls.forEach(x => on(x, k === 0)); enEls.forEach(x => on(x, k === 17)); names.forEach(n => on(n, overview));
     cols.forEach((o, i) => {
       const me = i === t;
-      o.head.forEach((x, j) => { if (me && sub === 0) delay(x, enter + j * .35); on(x, me); });
-      delay(o.A, .25); delay(o.B, .25); o.P.forEach((x, j) => delay(x, .25 + j * .3));
-      on(o.A, me && sub >= 1); o.A.classList.toggle('dim', me && sub === 2); on(o.B, me && sub >= 2); o.P.forEach(x => on(x, me && sub === 3));
+      o.head.forEach((x, j) => { if (me && newT) delay(x, enter + j * .35); on(x, me); });
+      const late = me && newT ? enter + 1.2 : .25;      // a short version shows the sides and the proposal in one step, one after another
+      delay(o.A, late); delay(o.B, late + (newT ? .9 : 0)); o.P.forEach((x, j) => delay(x, late + (newT ? 1.8 : 0) + j * .3));
+      on(o.A, me && sub >= 1); o.A.classList.toggle('dim', me && sub === 2 && !newT); on(o.B, me && sub >= 2); o.P.forEach(x => on(x, me && sub === 3));
     });
     dr.forEach((d, i) => {
       const all = k === 17; on(d.red.l, all || (i === t && sub >= 1)); on(d.red.r, all || (i === t && sub >= 2));
@@ -256,7 +267,7 @@ Divider(4, '4.0');
   const c = Comp('voices', PARTS[3], 1, { notes: [N('4.2')] });
   const CX = 478, CY = 376, CW = 1044.5, CH = CW * 2 / 3;
   const d = Drawing(c.el, 'crowd30b', CX, CY, CW, {});
-  const figs = (D.crowd || []).map(b => { const im = h('img', { src: `assets/img/crowd_r${String(b.i).padStart(2, '0')}.webp`, class: 'r fig', alt: '' }, d.el); Object.assign(im.style, { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }); return im; });
+  const figs = (D.crowd || []).map(b => { const im = h('img', { src: `${AS}assets/img/crowd_r${String(b.i).padStart(2, '0')}.webp`, class: 'r fig', alt: '' }, d.el); Object.assign(im.style, { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }); return im; });
   const st = T(c.el, 92, 196, 740, 'h', 'Many researchers want the faculty to pay for their AI tools.', { delay: .4, size: 48 });
   const st2 = T(c.el, 92, 330, 700, 'p', '*67%* of all respondents call access to good AI tools through the university extremely useful.', { delay: 1.6 });
   const SPK = [20, 2, 6, 29, 15, 18, 23, 9], T0 = [3.4, 6.2, 8.6, 10.8, 12.3, 13.5, 14.4, 15.2], ROT = [-1.4, 1.1, .7, -.9, 1.0, -1.1, .6, -.7];
@@ -331,8 +342,8 @@ Divider(4, '4.0');
   const c = Comp('others', PARTS[3], 1, { notes: [N('4.6')] });
   const T6 = Object.fromEntries(D.table6.map(r => [r.name, r])), bt = B('4.6');
   const els = [T(c.el, 92, 196, 900, 'label', 'Other universities', { delay: .2 }),
-    T(c.el, 92, 236, 1600, 'h m', 'Researchers at many other universities work with the *leading models*.', { delay: .4 })];
-  const hA = T(c.el, 92, 326, 840, 'p colh', bt.small, { delay: 1.0 }), hA2 = T(c.el, 92, 366, 820, 'p s grey', bt.extra[0], { delay: 1.1, size: 21 }), hB = T(c.el, 1010, 326, 820, 'p colh', bt.extra[1], { delay: 1.3 });
+    T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('leading models', '*leading models*'), { delay: .4 })];
+  const hA = T(c.el, 92, 378, 840, 'p colh', bt.small, { delay: 1.0 }), hA2 = T(c.el, 92, 416, 820, 'p s grey', bt.extra[0], { delay: 1.1, size: 21 }), hB = T(c.el, 1010, 378, 820, 'p colh', bt.extra[1], { delay: 1.3 });
   els.push(hA, hA2, hB);
   let card = null;
   const showCard = (r, x, y) => {
@@ -341,7 +352,7 @@ Divider(4, '4.0');
     const x2 = h('span', { class: 'x', text: '×' }, card); x2.onclick = ev => { ev.stopPropagation(); card.remove(); card = null; };
   };
   c.el.addEventListener('click', ev => { if (card && !card.contains(ev.target) && !ev.target.closest('.inst')) { card.remove(); card = null; } });
-  const Y0 = 442, DY = 76;
+  const Y0 = 488, DY = 70;
   const inst = (list, x, d0) => list.forEach(([name, desc], i) => {
     const e = delay(h('div', { class: 'inst' }, c.el), d0 + i * .3); pos(e, x, Y0 + i * DY, 820);
     h('div', { class: 'n', text: name.replace(' (Faculty of Governance and Global Affairs)', ' (FGGA)') }, e); h('div', { class: 'd', text: desc }, e);
@@ -349,8 +360,8 @@ Divider(4, '4.0');
   });
   inst([['Tilburg University', 'Own platform Tilly, with models of OpenAI, Anthropic, and Mistral'], ['University of Amsterdam', 'Own platform UvA AI Chat'], ['Utrecht University', 'Own platform UU AI-Chat'], ['Wageningen University', 'WUR AI Chat, adapted from Amsterdam'], ['Erasmus University Rotterdam', 'Platform Desidera, in beta'], ['Leiden University (Faculty of Governance and Global Affairs)', 'Secure tool LUChat']], 92, 1.5);
   inst([['Copenhagen Business School', '500 licences for ChatGPT Edu'], ['University of Mannheim', 'ChatGPT after a learning module'], ['Lund University', 'ChatGPT Edu for researchers and teachers'], ['Harvard University', 'AI sandbox with models of OpenAI, Anthropic, and Google'], ['Wharton School', 'ChatGPT Edu and Claude']], 1010, 1.7);
-  const g = chartSvg(c.el), rule = Ink(g, [[92, 914], [1828, 914]], 77, 'thin'); delay(rule, 4.0); els.push(rule);
-  const ug = delay(h('div', { class: 'inst' }, c.el), 4.4); pos(ug, 92, 932, 1700); els.push(ug);
+  const g = chartSvg(c.el), rule = Ink(g, [[92, 924], [1828, 924]], 77, 'thin'); delay(rule, 4.0); els.push(rule);
+  const ug = delay(h('div', { class: 'inst' }, c.el), 4.4); pos(ug, 92, 942, 1700); els.push(ug);
   h('span', { class: 'n red', text: 'University of Groningen' }, ug); h('span', { class: 'd', text: '   Mistral Vibe through the university licence, and its own AI platform in preparation', style: { fontSize: '24px', color: 'var(--grey)' } }, ug);
   ug.onclick = ev => { ev.stopPropagation(); showCard(T6['University of Groningen'], 400, 700); };
   c.set = () => els.forEach(x => on(x));
@@ -378,7 +389,7 @@ Divider(5, '5.0');
 /* four parts of the ecosystem: one content slide, one column a step */
 {
   const ids = ['5.2', '5.3', '5.4', '5.5'];
-  const c = Comp('parts', PARTS[4], 4, { notes: ids.map(b => N(b)) });
+  const c = Comp('parts', PARTS[4], 5, { notes: [...ids.map(b => N(b)), { beat: '5.2', more: ['5.3', '5.4', '5.5'] }] }); c.full = 4;
   const g = chartSvg(c.el);
   const head = [T(c.el, 92, 196, 900, 'label', 'Four parts of the research ecosystem', { delay: .2 }),
     T(c.el, 92, 236, 1700, 'h m', 'The faculty should strengthen *four parts* of the research ecosystem.', { delay: .4 })];
@@ -393,9 +404,9 @@ Divider(5, '5.0');
   c.set = (k, mode, prev) => {
     head.forEach(x => on(x));
     cols.forEach((o, i) => {
-      const fresh = i === k && (mode === 'build');
-      o.e.style.transitionDelay = o.rule.style.transitionDelay = fresh ? (prev < 0 ? '1.2s' : '.2s') : '0s';
-      on(o.e, i <= k); on(o.rule, i <= k); o.e.classList.toggle('past', i < k);
+      const all = k === 4, fresh = mode === 'build' && (i === k || (all && prev < 0));
+      o.e.style.transitionDelay = o.rule.style.transitionDelay = fresh ? (all ? (1.2 + i * .6) + 's' : prev < 0 ? '1.2s' : '.2s') : '0s';
+      on(o.e, i <= k); on(o.rule, i <= k); o.e.classList.toggle('past', !all && i < k);
     });
   };
 }
@@ -437,7 +448,14 @@ Divider(5, '5.0');
 }
 
 /* ---------- the engine ---------- */
-const STEPS = []; COMPS.forEach(c => { for (let k = 0; k < c.n; k++) STEPS.push({ c, k }); });
+/* the full version shows every step; the short versions select steps (a third element 'all' highlights the whole beat in the notes) */
+const CUTS = {
+  short: [['title'], ['intro', [1]], ['survey'], ['tensions', [0, 4, 8, 12, 16, 17], 'all'], ['pay'], ['voices'], ['mistral'], ['bench'], ['shadow'], ['others'], ['parts', [4]], ['timeline'], ['close', [0, 1]]],
+  'super-short': [['title'], ['survey'], ['tensions', [0]], ['pay'], ['mistral'], ['others'], ['parts', [4]], ['timeline']]
+};
+const STEPS = [], byId = Object.fromEntries(COMPS.map(c => [c.id, c]));
+if (CUTS[CUT]) CUTS[CUT].forEach(([id, ks, all]) => { const c = byId[id]; (ks || [...Array(c.full || c.n).keys()]).forEach(k => STEPS.push({ c, k, note: all ? { beat: c.notes[k].beat } : c.notes[k] })); });
+else COMPS.forEach(c => { for (let k = 0; k < (c.full || c.n); k++) STEPS.push({ c, k, note: c.notes[k] }); });
 const chapterOf = i => STEPS[i].c.chapter(STEPS[i].k) || '';
 const CHAPTERS = []; STEPS.forEach((_, i) => { const ch = chapterOf(i); if (ch && !CHAPTERS.includes(ch)) CHAPTERS.push(ch); });
 const rail = document.getElementById('rail'), chapEl = document.getElementById('chapter'), countEl = document.getElementById('count'), chrome = document.getElementById('chrome');
@@ -467,11 +485,12 @@ window.go = go;
 /* speaker notes (N) and presenter window (P) */
 const notesEl = document.getElementById('notes');
 function notesHTML(i) {
-  const st = STEPS[i]; if (!st) return ''; const n = st.c.notes[st.k] || {}, b = D.beats[n.beat]; if (!b) return '';
-  const sens = b.sentences.length ? b.sentences : ['(No narration: let the picture speak.)'];
+  const st = STEPS[i]; if (!st) return ''; const n = st.note || {}, b = D.beats[n.beat]; if (!b) return '';
+  const all = [b, ...(n.more || []).map(x => D.beats[x])].flatMap(x => x.sentences);
+  const sens = all.length ? all : ['(No narration: let the picture speak.)'];
   return `<div class="meta">Step ${i + 1} of ${STEPS.length} · beat ${n.beat}${chapterOf(i) ? ' · ' + chapterOf(i) : ''}</div><div>${sens.map((x, j) => `<span class="s${!n.hl || n.hl.includes(j) ? ' hl' : ''}">${x}</span>`).join(' ')}</div>`;
 }
-function nextLine(i) { const st = STEPS[i + 1]; if (!st) return 'End of the presentation.'; const n = st.c.notes[st.k], b = D.beats[n.beat]; return 'Next: ' + (n.hl ? n.hl.map(j => b.sentences[j]).join(' ') : (b.sentences[0] || '(silent)')); }
+function nextLine(i) { const st = STEPS[i + 1]; if (!st) return 'End of the presentation.'; const n = st.note, b = D.beats[n.beat]; return 'Next: ' + (n.hl ? n.hl.map(j => b.sentences[j]).join(' ') : (b.sentences[0] || '(silent)')); }
 let pw = null;
 function renderNotes() {
   if (!notesEl.hidden) notesEl.innerHTML = notesHTML(cur) + `<div class="next">${nextLine(cur)}</div>`;
@@ -511,7 +530,7 @@ function onKey(e) {
   else if (k === 'p' || k === 'P') openPresenter();
   else if (k === 't' || k === 'T') showTable();
   else if (k === 'h' || k === 'H') chrome.classList.toggle('hide');
-  else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+  else if (k === 'f' || k === 'F') toggleFull();
   else if (k === '?') { const hp = document.getElementById('help'); hp.hidden = !hp.hidden; }
   else if (k === 'Escape') document.getElementById('help').hidden = true;
 }
@@ -527,6 +546,10 @@ let tx = null, ty = null;
 window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
 window.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.max(Math.abs(dx), Math.abs(dy)) > 50) go(cur + ((Math.abs(dx) > Math.abs(dy) ? -dx : -dy) > 0 ? 1 : -1)); tx = null; });
 document.getElementById('next').onclick = () => go(cur + 1); document.getElementById('prev').onclick = () => go(cur - 1);
+function toggleFull() { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement); else document.exitFullscreen(); }
+const fsBtn = document.getElementById('fs');
+if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) fsBtn.hidden = true;
+fsBtn.onclick = toggleFull; document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fs', !!document.fullscreenElement));
 
 function fit() { const z = Math.min(innerWidth / W, innerHeight / H); stage.style.zoom = z; document.body.style.backgroundSize = (1536 * z) + 'px'; }
 addEventListener('resize', fit); fit();

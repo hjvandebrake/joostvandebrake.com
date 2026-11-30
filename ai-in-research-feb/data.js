@@ -4,14 +4,29 @@ window.DATA = {
    "id": "0",
    "narration": "",
    "headline": "AI in research at FEB",
-   "small": "The core of the interim report of the working group on AI in research",
+   "small": "A summary of the interim report of the working group on AI in research",
    "visual": "Title over the opening drawing n9_lost_a: a researcher seen from behind with a laptop, faint paths leading in every direction (a researcher without direction).",
    "pages": "title page",
+   "extra": [
+    "Use the arrow keys or the scroll wheel to move on, and press F for full screen."
+   ],
    "sentences": []
+  },
+  "1.0": {
+   "id": "1.0",
+   "kind": "divider",
+   "narration": "The first part explains why the working group was set up and which question it examines.",
+   "headline": "Introduction",
+   "small": "The introduction explains why the working group was set up and which question it examines.",
+   "visual": "Divider: part number, title, one sentence, and the list of the five parts.",
+   "pages": "5",
+   "sentences": [
+    "The first part explains why the working group was set up and which question it examines."
+   ]
   },
   "1.1": {
    "id": "1.1",
-   "narration": "This presentation summarises the core of the interim report of the working group on AI in research at the Faculty of Economics and Business. The Strategic Plan 2026–2031 of the faculty says that the faculty aims to embrace AI in education and research, and the Faculty Board set up the working group to advise it on AI in research. In the report, AI means generative AI, which is software such as ChatGPT or Claude that produces new content in response to instructions.",
+   "narration": "This presentation summarises the interim report of the working group on AI in research at the Faculty of Economics and Business. The Strategic Plan 2026–2031 of the faculty says that the faculty aims to embrace AI in education and research, and the Faculty Board set up the working group to advise it on AI in research. In the report, AI means generative AI, which is software such as ChatGPT or Claude that produces new content in response to instructions.",
    "headline": "The Faculty Board set up the working group to advise it on AI in research.",
    "small": "In its Strategic Plan 2026–2031, the faculty aims to embrace AI in education and research.",
    "extra": [
@@ -20,22 +35,27 @@ window.DATA = {
    "visual": "The opening drawing stays; the introduction appears beside it.",
    "pages": "3, 5",
    "sentences": [
-    "This presentation summarises the core of the interim report of the working group on AI in research at the Faculty of Economics and Business.",
+    "This presentation summarises the interim report of the working group on AI in research at the Faculty of Economics and Business.",
     "The Strategic Plan 2026–2031 of the faculty says that the faculty aims to embrace AI in education and research, and the Faculty Board set up the working group to advise it on AI in research.",
     "In the report, AI means generative AI, which is software such as ChatGPT or Claude that produces new content in response to instructions."
    ]
   },
   "1.2": {
    "id": "1.2",
-   "narration": "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly. The working group examines a different question, namely what the faculty should arrange around its researchers so that they can use AI responsibly. The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty.",
-   "headline": "The working group examines what the faculty should arrange around its researchers.",
-   "small": "The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty.",
-   "visual": "The researcher turns red; an ink ring is drawn around the researcher with four labels: Tools, Support, Funding, Rules.",
+   "narration": "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly. The working group examines a different question, namely how the faculty should shape the research ecosystem around its researchers. The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty, and the faculty can shape this ecosystem far more than an individual researcher can.",
+   "headline": "The working group examines how the faculty should shape the research ecosystem around its researchers.",
+   "visual": "The researcher turns red; an ink ring is drawn around the researcher with the four elements of the research ecosystem as labels: Tools, Support, Funding, Rules.",
    "pages": "3, 5",
+   "extra": [
+    "Tools",
+    "Support",
+    "Funding",
+    "Rules"
+   ],
    "sentences": [
     "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly.",
-    "The working group examines a different question, namely what the faculty should arrange around its researchers so that they can use AI responsibly.",
-    "The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty."
+    "The working group examines a different question, namely how the faculty should shape the research ecosystem around its researchers.",
+    "The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty, and the faculty can shape this ecosystem far more than an individual researcher can."
    ]
   },
   "2.0": {
@@ -128,13 +148,13 @@ window.DATA = {
   },
   "3.3": {
    "id": "3.3",
-   "narration": "In the second tension, researchers want to leave tasks to AI and also want to stay in control of their research. A researcher who leaves a task to AI cannot easily see how AI does the work, and can judge the work only by its result when that result is easy to check. Among users, 48 percent work with AI regularly on tasks such as programming and writing, but not on choices such as the research design. When respondents describe how they check AI output, they mostly check results that they can verify, because 39 of the 62 respondents who explain how they check look at code, data, or proofs, whereas only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
+   "narration": "In the second tension, researchers want to leave tasks to AI and also want to stay in control of their research. A researcher who leaves a task to AI cannot easily see how AI does the work, and can judge the work only by its result when that result is easy to check. Among users, 48 percent work with AI regularly on tasks such as programming and writing, but not on choices such as the research design. When respondents describe how they check AI output, they mainly check results that they can verify, such as code, data, or references, whereas only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
    "headline": "Delegation vs control",
    "def": "Researchers want to leave tasks to AI, but a researcher who does so cannot easily see how AI does the work.",
    "left_label": "Delegation",
    "left": "48% of users work with AI regularly on tasks such as programming and writing, but not on choices such as the research design.",
    "right_label": "Control",
-   "right": "Of the 62 respondents who explain how they check AI output, 39 check code, data, or proofs, and only a few check an argument or an interpretation.",
+   "right": "Respondents mainly check AI output that they can verify, such as code, data, or references, and only a few check an argument or an interpretation.",
    "proposal": "PhD candidates, and other researchers who want to, learn in a course to check AI output and to make their own choice first.",
    "visual": "t2i_delegate moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
    "pages": "14–15, 17",
@@ -142,7 +162,7 @@ window.DATA = {
     "In the second tension, researchers want to leave tasks to AI and also want to stay in control of their research.",
     "A researcher who leaves a task to AI cannot easily see how AI does the work, and can judge the work only by its result when that result is easy to check.",
     "Among users, 48 percent work with AI regularly on tasks such as programming and writing, but not on choices such as the research design.",
-    "When respondents describe how they check AI output, they mostly check results that they can verify, because 39 of the 62 respondents who explain how they check look at code, data, or proofs, whereas only a few check an argument or an interpretation.",
+    "When respondents describe how they check AI output, they mainly check results that they can verify, such as code, data, or references, whereas only a few check an argument or an interpretation.",
     "The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI."
    ]
   },
@@ -167,21 +187,21 @@ window.DATA = {
   },
   "3.5": {
    "id": "3.5",
-   "narration": "The fourth tension lies between working with the most capable AI tools and keeping control over research data and over the tools on which research depends, which the report calls sovereignty. A few providers outside Europe sell the most capable AI tools, and the university wants to keep control over sensitive data and to depend less on these providers. Most respondents work with commercial tools that the university tolerates but has not approved, and 68 percent of users pay for these tools themselves. Respondents also point to the risks for research data when researchers use private subscriptions and personal laptops. The working group therefore proposes that the Faculty Board asks the university for two kinds of tools, namely the leading models under a university contract for non-sensitive data and a platform that the university controls for sensitive data.",
+   "narration": "The fourth tension lies between working with the most capable AI tools and keeping control over research data and over the tools on which research depends, which the report calls sovereignty. A few providers outside Europe sell the most capable AI tools, and the university wants to keep control over sensitive data and to depend less on these providers. Most respondents work with commercial tools that the university tolerates but has not approved, and 68 percent of users pay for these tools themselves. Thirty-three percent of respondents chose privacy, confidential data, or intellectual property as one of the three greatest concerns about AI, and respondents point to the risks for research data when researchers use private subscriptions and personal laptops. The working group therefore proposes that the Faculty Board asks the university for two kinds of tools, namely the leading models under a university contract for non-sensitive data and a platform that the university controls for sensitive data.",
    "headline": "Capability vs sovereignty",
    "def": "Researchers want the most capable AI tools, which a few providers outside Europe sell, while the university wants to keep control over research data. The report calls this control sovereignty.",
    "left_label": "Capability",
    "left": "68% of users pay themselves for commercial tools such as ChatGPT and Claude, which the university tolerates but has not approved.",
    "right_label": "Sovereignty",
-   "right": "Respondents point to the risks for research data when researchers use private subscriptions and personal laptops.",
+   "right": "33% of respondents chose privacy, confidential data, or intellectual property as one of the three greatest concerns.",
    "proposal": "The Faculty Board asks the university for the leading models under contract for non-sensitive data and for a platform that the university controls for sensitive data.",
    "visual": "t4d_sovereign moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
-   "pages": "9, 16–17, 22",
+   "pages": "9, 12, 16–17, 22",
    "sentences": [
     "The fourth tension lies between working with the most capable AI tools and keeping control over research data and over the tools on which research depends, which the report calls sovereignty.",
     "A few providers outside Europe sell the most capable AI tools, and the university wants to keep control over sensitive data and to depend less on these providers.",
     "Most respondents work with commercial tools that the university tolerates but has not approved, and 68 percent of users pay for these tools themselves.",
-    "Respondents also point to the risks for research data when researchers use private subscriptions and personal laptops.",
+    "Thirty-three percent of respondents chose privacy, confidential data, or intellectual property as one of the three greatest concerns about AI, and respondents point to the risks for research data when researchers use private subscriptions and personal laptops.",
     "The working group therefore proposes that the Faculty Board asks the university for two kinds of tools, namely the leading models under a university contract for non-sensitive data and a platform that the university controls for sensitive data."
    ]
   },
@@ -293,12 +313,12 @@ window.DATA = {
   },
   "4.6": {
    "id": "4.6",
-   "narration": "Researchers at many other universities work with the leading models. Most Dutch universities that the working group looked at build an AI platform of their own, which is a website through which staff use AI models while the university keeps control over the data, and on Tilly, the platform of Tilburg University, staff choose between models of OpenAI, Anthropic, and Mistral. Universities and business schools abroad more often have a contract with a commercial provider, and Copenhagen Business School, Lund University, and the Wharton School, for example, offer their researchers ChatGPT. Without such access, researchers at the faculty risk falling behind their international peers.",
-   "headline": "Researchers at many other universities work with the leading models.",
-   "small": "Most Dutch universities build an AI platform of their own.",
+   "narration": "Researchers at many other universities work with the leading models. Most Dutch universities that the working group looked at build an AI platform of their own, which is a website through which staff use AI models while the university keeps control over the data, and on Tilly, the platform of Tilburg University, staff choose between models of OpenAI, Anthropic, and Mistral. Universities and business schools abroad more often have a contract with a commercial provider, and Copenhagen Business School, Lund University, and the Wharton School, for example, offer their researchers ChatGPT. The University of Groningen, by contrast, offers its researchers only Mistral Vibe while it builds its own AI platform. Without access to the leading models, researchers at the faculty risk falling behind their international peers.",
+   "headline": "Researchers at many other universities work with the leading models, whereas the University of Groningen offers only Mistral Vibe.",
+   "small": "The Dutch universities mostly build an AI platform of their own.",
    "extra": [
     "A platform is a website through which staff use AI models while the university keeps control over the data.",
-    "Universities abroad more often have a contract with a provider such as OpenAI."
+    "The universities abroad more often have a contract with a provider such as OpenAI."
    ],
    "visual": "Two ink columns: Dutch universities with their own platform; universities and business schools abroad with a contract. Each institution can be opened for its details (Table 6).",
    "pages": "3, 18–20",
@@ -306,7 +326,8 @@ window.DATA = {
     "Researchers at many other universities work with the leading models.",
     "Most Dutch universities that the working group looked at build an AI platform of their own, which is a website through which staff use AI models while the university keeps control over the data, and on Tilly, the platform of Tilburg University, staff choose between models of OpenAI, Anthropic, and Mistral.",
     "Universities and business schools abroad more often have a contract with a commercial provider, and Copenhagen Business School, Lund University, and the Wharton School, for example, offer their researchers ChatGPT.",
-    "Without such access, researchers at the faculty risk falling behind their international peers."
+    "The University of Groningen, by contrast, offers its researchers only Mistral Vibe while it builds its own AI platform.",
+    "Without access to the leading models, researchers at the faculty risk falling behind their international peers."
    ]
   },
   "5.0": {
@@ -467,6 +488,7 @@ window.DATA = {
    "id": "intro",
    "label": "Introduction",
    "beats": [
+    "1.0",
     "1.1",
     "1.2"
    ]
