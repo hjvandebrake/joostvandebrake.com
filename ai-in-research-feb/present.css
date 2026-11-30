@@ -1,0 +1,163 @@
+:root { --red: #9E152F; --ink: #1D1D1B; --grey: #5F5F5A; --paper: #f3efe7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper) url('assets/img/paper.jpg'); color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+/* the stage is scaled with zoom (not a transform), so that text is laid out at its real size and stays crisp */
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; flex: none; width: 1920px; height: 1080px; overflow: hidden; background: url('assets/img/paper.jpg') 0 0 / 1536px; }
+#logo { position: absolute; left: 92px; top: 74px; height: 76px; z-index: 5; opacity: .9; }
+/* a source line only for material from outside the report, close to its chart */
+.src { font-size: 21px; color: var(--grey); }
+.credit { font-size: 16px; color: var(--grey); letter-spacing: .01em; }
+#comps, .comp { position: absolute; inset: 0; }
+.comp { background: url('assets/img/paper.jpg') 0 0 / 1536px; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
+.comp.on { opacity: 1; visibility: visible; transition: opacity .8s ease, visibility 0s; }
+
+/* text: a whole block fades in place, at one steady pace */
+.t { position: absolute; margin: 0; opacity: 0; transition: opacity .9s ease; }
+.t.on { opacity: 1; }
+.label { font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.h { font-size: 54px; font-weight: 700; line-height: 1.13; letter-spacing: -.005em; }
+.h.xl { font-size: 96px; line-height: 1.02; letter-spacing: -.015em; }
+.h.m { font-size: 46px; }
+.p { font-size: 30px; line-height: 1.4; }
+.p.s { font-size: 27px; }
+.p.partsub { font-size: 36px; line-height: 1.36; }
+.p.prop { font-size: 31px; font-weight: 700; line-height: 1.3; }
+.p.colh { font-size: 27px; font-weight: 700; line-height: 1.25; }
+.h, .p { text-wrap: balance; }
+.red { color: var(--red); }
+.grey { color: var(--grey); }
+.big { font-weight: 700; color: var(--red); line-height: .9; letter-spacing: -.02em; }
+/* a stack: blocks in normal flow, so that a longer sentence pushes the next block down */
+.stack { position: absolute; }
+.stack > .t, .stack > .col { position: relative; left: auto; top: auto; }
+.side .mini { font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.side .stxt { font-size: 28px; line-height: 1.38; margin-top: 4px; }
+.t.side.on.dim { opacity: .45; }
+.valrow { white-space: nowrap; }
+.valrow .big { font-size: 54px; }
+.valrow .paren { font-size: 29px; margin-left: 14px; color: var(--ink); }
+/* part dividers */
+.prow { position: absolute; display: flex; align-items: baseline; gap: 22px; opacity: 0; transition: opacity .8s ease; }
+.prow.on { opacity: 1; }
+.prow .pn { width: 34px; font-size: 34px; font-weight: 700; color: #a8a49b; text-align: right; }
+.prow .pt { font-size: 32px; color: #8d8a83; }
+.prow.cur .pn { color: var(--red); }
+.prow.cur .pt { color: var(--ink); font-weight: 700; }
+.prow.done .pt { color: #6f6c66; }
+.fade { opacity: 0; transition: opacity .8s ease; }
+.fade.on { opacity: 1; }
+
+/* drawings: multiplied onto the paper; the red wash is a separate layer */
+.drawing { position: absolute; mix-blend-mode: multiply; isolation: isolate; opacity: 0;
+  transition: opacity 2.6s ease, left 2.2s cubic-bezier(.45,0,.2,1), top 2.2s cubic-bezier(.45,0,.2,1), width 2.2s cubic-bezier(.45,0,.2,1), height 2.2s cubic-bezier(.45,0,.2,1); }
+.drawing.on { opacity: 1; }
+.drawing.quick { transition-duration: 1.2s, 2.2s, 2.2s, 2.2s, 2.2s; }
+.drawing img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.drawing img.r { opacity: 0; transition: opacity 1.4s ease; }
+.drawing img.r.on { opacity: 1; }
+.drawing img.r.on.dim { opacity: .38; }
+
+/* bars: a fixed watercolour texture revealed by a soft front at one constant speed */
+.wash { position: absolute; background: url('assets/img/wash.webp') 0 0 / 720px auto; mix-blend-mode: multiply;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transition-timing-function: cubic-bezier(.3,.05,.3,1); }
+.wash.v { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 46%, #000 50%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, transparent 46%, #000 50%, #000 100%);
+  -webkit-mask-size: 100% 200%; mask-size: 100% 200%; -webkit-mask-position: 0 -10%; mask-position: 0 -10%; transition-property: -webkit-mask-position, mask-position; }
+.wash.v.on { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.wash.hz { -webkit-mask-image: linear-gradient(to right, #000 0, #000 50%, transparent 54%, transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 50%, transparent 54%, transparent 100%);
+  -webkit-mask-size: 200% 100%; mask-size: 200% 100%; -webkit-mask-position: 110% 0; mask-position: 110% 0; transition-property: -webkit-mask-position, mask-position; }
+.wash.hz.on { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.dot { position: absolute; border-radius: 50%; background: url('assets/img/wash.webp') 0 0 / 720px auto; mix-blend-mode: multiply; opacity: 0; transition: opacity .8s ease; }
+.dot.on { opacity: 1; }
+
+/* lines drawn in code */
+svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; mix-blend-mode: multiply; }
+.ink { fill: none; stroke: var(--ink); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease-in-out; }
+.ink.on { stroke-dashoffset: 0; }
+.ink.thin { stroke-width: 1.6; }
+.ink.faint { stroke: #8e8a82; stroke-width: 1.5; }
+.lead { fill: none; stroke: #3c3c3a; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.lead.on { animation: lead 2.3s ease forwards; }
+@keyframes lead { 0% { stroke-dashoffset: 1; opacity: .8; } 20% { stroke-dashoffset: 0; opacity: .8; } 62% { stroke-dashoffset: 0; opacity: .8; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* quote slips */
+.col { position: absolute; display: flex; flex-direction: column; }
+.slip { position: relative; background: #fdfcf8; padding: 15px 22px 13px; margin-bottom: 10px; box-shadow: 4px 6px 0 rgba(120,110,100,.13); opacity: 0; transition: opacity .6s ease; }
+.slip.on { opacity: 1; }
+.slip svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.slip svg path { fill: none; stroke: rgba(40,40,38,.85); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.slip .q { font-size: 23px; line-height: 1.3; position: relative; }
+.slip .who { font-size: 19px; font-weight: 700; color: var(--red); margin-top: 6px; position: relative; }
+
+/* institutions */
+.inst { position: absolute; cursor: pointer; opacity: 0; transition: opacity .7s ease; }
+.inst.on { opacity: 1; }
+.inst .n { font-size: 30px; font-weight: 700; }
+.inst .d { font-size: 23px; color: var(--grey); margin-top: 2px; }
+.inst:hover .n { color: var(--red); }
+.card { position: absolute; width: 560px; background: #fdfcf8; padding: 22px 26px; box-shadow: 5px 7px 0 rgba(120,110,100,.16); z-index: 20; font-size: 23px; line-height: 1.35; }
+.card b { display: block; font-size: 27px; margin-bottom: 8px; }
+.card .x { position: absolute; right: 14px; top: 8px; cursor: pointer; color: var(--grey); font-size: 26px; }
+
+/* the four parts */
+.part { position: absolute; width: 400px; opacity: 0; transition: opacity .9s ease; }
+.part.on { opacity: 1; }
+.part.on.past { opacity: .42; }
+.part .num { font-size: 58px; font-weight: 700; color: var(--red); line-height: 1; }
+.part .ttl { font-size: 29px; font-weight: 700; line-height: 1.18; margin-top: 10px; text-wrap: balance; }
+.part .body { font-size: 24px; line-height: 1.34; margin-top: 14px; }
+.part .body div + div { margin-top: 10px; }
+.part .when { margin-top: 18px; font-size: 24px; }
+.part .when b { display: block; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-bottom: 2px; }
+
+/* timeline */
+.tl { position: absolute; width: 330px; text-align: center; opacity: 0; transition: opacity .8s ease; }
+.tl.on { opacity: 1; }
+.tl .when { font-size: 28px; font-weight: 700; color: var(--red); }
+.tl .what { font-size: 23px; line-height: 1.32; margin-top: 10px; }
+.tl .what div + div { margin-top: 10px; }
+.btn { position: absolute; font: inherit; font-size: 24px; font-weight: 700; color: var(--red); background: transparent; border: 2px solid var(--red); padding: 10px 22px; cursor: pointer; opacity: 0; transition: opacity .8s; }
+.btn.on { opacity: 1; }
+.btn:hover { background: rgba(158,21,47,.07); }
+
+/* progress */
+#chrome { position: absolute; left: 92px; right: 92px; bottom: 12px; height: 30px; transition: opacity .6s; z-index: 6; display: flex; align-items: center; gap: 28px; }
+#chrome.hide { opacity: 0; }
+#rail { flex: 1; height: 2px; display: flex; gap: 6px; }
+#rail div { flex: 1; background: rgba(29,29,27,.14); position: relative; cursor: pointer; }
+#rail div i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); width: 0; transition: width .5s; }
+#rail div:hover { background: rgba(29,29,27,.3); }
+#chapter { flex: none; white-space: nowrap; font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+#count { flex: none; min-width: 64px; text-align: right; font-size: 18px; color: var(--grey); }
+#nav { position: fixed; right: 18px; bottom: 14px; z-index: 30; opacity: 0; transition: opacity .4s; }
+body:hover #nav { opacity: .55; }
+#nav button { font: inherit; font-size: 30px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+#nav button:hover { color: var(--red); }
+
+/* speaker notes, overlay, help */
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; background: rgba(250,248,243,.97); border-top: 2px solid var(--red);
+  padding: 16px 28px 20px; font-size: 19px; line-height: 1.5; z-index: 40; box-shadow: 0 -6px 20px rgba(0,0,0,.08); }
+#notes .meta { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); font-weight: 700; margin-bottom: 6px; }
+#notes .s { color: #8d8a83; }
+#notes .s.hl { color: var(--ink); background: rgba(158,21,47,.08); }
+#notes .next { margin-top: 10px; font-size: 15px; color: var(--grey); }
+#overlay { position: fixed; inset: 0; background: rgba(243,239,231,.97); z-index: 50; overflow: auto; padding: 50px 7vw; }
+#overlay h2 { font-size: 34px; margin: 0 0 6px; }
+#overlay .sub { color: var(--grey); font-size: 18px; margin-bottom: 22px; }
+#overlay table { border-collapse: collapse; width: 100%; font-size: 18px; line-height: 1.4; }
+#overlay td, #overlay th { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid rgba(29,29,27,.14); }
+#overlay th { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+#overlay td:first-child { font-weight: 700; color: var(--red); width: 40px; }
+#overlay td:nth-child(3), #overlay td:nth-child(4) { width: 15%; color: var(--grey); }
+#overlay .close { position: fixed; right: 4vw; top: 28px; font-size: 18px; cursor: pointer; color: var(--red); font-weight: 700; }
+#help { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #fdfcf8; padding: 24px 32px; z-index: 60; box-shadow: 6px 8px 0 rgba(120,110,100,.16); font-size: 18px; max-width: 760px; }
+#help h3 { margin: 0 0 8px; color: var(--red); }
+
+/* whatever disappears goes at once, without waiting for its entrance delay */
+.t:not(.on), .prow:not(.on), .fade:not(.on), .slip:not(.on), .inst:not(.on), .part:not(.on), .tl:not(.on), .btn:not(.on), .dot:not(.on),
+.drawing img.r:not(.on), .wash:not(.on), .ink:not(.on) { transition-delay: 0s !important; transition-duration: .45s !important; }
+/* a step back or a jump: every element fades to its final state at the same calm speed */
+.calm, .calm * { transition-delay: 0s !important; transition-duration: .6s !important; animation: none !important; }
+/* the first frame of a direct link shows the state at once */
+.jump, .jump * { transition: none !important; animation: none !important; }
