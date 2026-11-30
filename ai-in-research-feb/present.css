@@ -121,6 +121,8 @@ svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 .btn { position: absolute; font: inherit; font-size: 24px; font-weight: 700; color: var(--red); background: transparent; border: 2px solid var(--red); padding: 10px 22px; cursor: pointer; opacity: 0; transition: opacity .8s; }
 .btn.on { opacity: 1; }
 .btn:hover { background: rgba(158,21,47,.07); }
+.btn.choice { font-size: 26px; padding: 10px 24px; min-width: 470px; text-align: left; }
+.btn.choice.cur { border-width: 3px; }
 
 /* progress */
 #chrome { position: absolute; left: 92px; right: 92px; bottom: 12px; height: 30px; transition: opacity .6s; z-index: 6; display: flex; align-items: center; gap: 28px; }

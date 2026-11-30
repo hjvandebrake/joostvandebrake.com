@@ -8,7 +8,11 @@ window.DATA = {
    "visual": "Title over the opening drawing n9_lost_a: a researcher seen from behind with a laptop, faint paths leading in every direction (a researcher without direction).",
    "pages": "title page",
    "extra": [
-    "Use the arrow keys or the scroll wheel to move on, and press F for full screen."
+    "Choose a version, use the arrow keys or the scroll wheel to move on, and press F for full screen."
+   ],
+   "choices": [
+    "Full presentation (10 minutes)",
+    "Short version (5 minutes)"
    ],
    "sentences": []
   },
@@ -148,21 +152,21 @@ window.DATA = {
   },
   "3.3": {
    "id": "3.3",
-   "narration": "In the second tension, researchers want to leave tasks to AI and also want to stay in control of their research. A researcher who leaves a task to AI cannot easily see how AI does the work, and can judge the work only by its result when that result is easy to check. Among users, 48 percent work with AI regularly on tasks such as programming and writing, but not on choices such as the research design. When respondents describe how they check AI output, they mainly check results that they can verify, such as code, data, or references, whereas only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
+   "narration": "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research. A researcher who hands a task to someone else cannot easily see how the work is done, and can judge the work only by its result when that result is easy to check. Respondents hand tasks to AI as they would to a research assistant, because 48 percent of users work with AI regularly on tasks that carry out a study, such as programming and writing, but not on the choices that shape a study, such as the design, and 15 respondents write that they decide what needs to be done and then let AI do it. Researchers stay in control by checking what AI produces, but respondents mainly check results that they can verify, such as code or references, whereas only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
    "headline": "Delegation vs control",
-   "def": "Researchers want to leave tasks to AI, but a researcher who does so cannot easily see how AI does the work.",
+   "def": "Researchers want to hand tasks to AI, and they also want to stay in control of their research. A researcher who hands over a task cannot easily see how the work is done.",
    "left_label": "Delegation",
-   "left": "48% of users work with AI regularly on tasks such as programming and writing, but not on choices such as the research design.",
+   "left": "Researchers hand tasks to AI as they would to a research assistant. 48% of users regularly let AI carry out tasks such as programming and writing, but not the choices that shape a study, such as the design.",
    "right_label": "Control",
-   "right": "Respondents mainly check AI output that they can verify, such as code, data, or references, and only a few check an argument or an interpretation.",
+   "right": "Researchers stay in control by checking what AI produces. Respondents mainly check output that they can verify, such as code or references, and only a few check an argument or an interpretation.",
    "proposal": "PhD candidates, and other researchers who want to, learn in a course to check AI output and to make their own choice first.",
    "visual": "t2i_delegate moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
    "pages": "14–15, 17",
    "sentences": [
-    "In the second tension, researchers want to leave tasks to AI and also want to stay in control of their research.",
-    "A researcher who leaves a task to AI cannot easily see how AI does the work, and can judge the work only by its result when that result is easy to check.",
-    "Among users, 48 percent work with AI regularly on tasks such as programming and writing, but not on choices such as the research design.",
-    "When respondents describe how they check AI output, they mainly check results that they can verify, such as code, data, or references, whereas only a few check an argument or an interpretation.",
+    "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research.",
+    "A researcher who hands a task to someone else cannot easily see how the work is done, and can judge the work only by its result when that result is easy to check.",
+    "Respondents hand tasks to AI as they would to a research assistant, because 48 percent of users work with AI regularly on tasks that carry out a study, such as programming and writing, but not on the choices that shape a study, such as the design, and 15 respondents write that they decide what needs to be done and then let AI do it.",
+    "Researchers stay in control by checking what AI produces, but respondents mainly check results that they can verify, such as code or references, whereas only a few check an argument or an interpretation.",
     "The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI."
    ]
   },

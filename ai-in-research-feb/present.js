@@ -1,6 +1,7 @@
 /* AI in research at FEB: interactive version 4 in the ink-on-paper look (30 November 2026).
-   The presentation has five numbered parts and a conclusion; each part opens with a divider. The same code shows a short
-   and a super short version (window.CUT), which select steps from the full version (see CUTS below).
+   The presentation has five numbered parts and a conclusion; each part opens with a divider. The title slide lets the
+   viewer choose the full presentation or a short version, which selects steps from the full one (see CUTS below);
+   the address then ends in ?short.
    Each composition (comp) declares its steps; set(k) puts every element into its state for step k. A step forward builds
    that state; a step back or a jump fades calmly to it (the .calm class), so that moving both ways behaves the same.
    Text fades in whole blocks. Bars reveal a fixed watercolour texture at one constant speed. */
@@ -9,7 +10,7 @@
 const D = window.DATA;
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage'), comps = document.getElementById('comps');
-const W = 1920, H = 1080, AS = window.ASSET || '', CUT = window.CUT || 'full';
+const W = 1920, H = 1080, AS = window.ASSET || '';
 
 /* ---------- helpers ---------- */
 function h(tag, props, parent) {
@@ -137,6 +138,11 @@ function Ring(c, words, d0) {
     T(c.el, 92, 600, 560, 'p', B('0').small, { delay: 1.8 }),
     T(c.el, 92, 730, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 2.3 }),
     T(c.el, 92, 994, 1000, 'hint', B('0').extra[0], { delay: 3.2 })];
+  /* the choice between the full presentation and the short version */
+  B('0').choices.forEach((label, i) => {
+    const b = delay(h('button', { class: 'btn choice', text: label }, c.el), 2.6 + i * .25); pos(b, 92, 830 + i * 72);
+    b.onclick = ev => { ev.stopPropagation(); choose(i ? 'short' : 'full'); }; t1.push(b);
+  });
   c.set = () => { on(d.el); t1.forEach(x => on(x)); };
 }
 
@@ -448,18 +454,29 @@ Divider(5, '5.0');
 }
 
 /* ---------- the engine ---------- */
-/* the full version shows every step; the short versions select steps (a third element 'all' highlights the whole beat in the notes) */
+/* the full version shows every step; the short version selects steps (a third element 'all' highlights the whole beat in the notes) */
 const CUTS = {
-  short: [['title'], ['intro', [1]], ['survey'], ['tensions', [0, 4, 8, 12, 16, 17], 'all'], ['pay'], ['voices'], ['mistral'], ['bench'], ['shadow'], ['others'], ['parts', [4]], ['timeline'], ['close', [0, 1]]],
-  'super-short': [['title'], ['survey'], ['tensions', [0]], ['pay'], ['mistral'], ['others'], ['parts', [4]], ['timeline']]
+  short: [['title'], ['intro', [1]], ['survey'], ['tensions', [0, 4, 8, 12, 16, 17], 'all'], ['pay'], ['voices'], ['mistral'], ['bench'], ['shadow'], ['others'], ['parts', [4]], ['timeline'], ['close', [0, 1]]]
 };
-const STEPS = [], byId = Object.fromEntries(COMPS.map(c => [c.id, c]));
-if (CUTS[CUT]) CUTS[CUT].forEach(([id, ks, all]) => { const c = byId[id]; (ks || [...Array(c.full || c.n).keys()]).forEach(k => STEPS.push({ c, k, note: all ? { beat: c.notes[k].beat } : c.notes[k] })); });
-else COMPS.forEach(c => { for (let k = 0; k < (c.full || c.n); k++) STEPS.push({ c, k, note: c.notes[k] }); });
-const chapterOf = i => STEPS[i].c.chapter(STEPS[i].k) || '';
-const CHAPTERS = []; STEPS.forEach((_, i) => { const ch = chapterOf(i); if (ch && !CHAPTERS.includes(ch)) CHAPTERS.push(ch); });
+const byId = Object.fromEntries(COMPS.map(c => [c.id, c]));
 const rail = document.getElementById('rail'), chapEl = document.getElementById('chapter'), countEl = document.getElementById('count'), chrome = document.getElementById('chrome');
-const railSegs = CHAPTERS.map(ch => { const dv = h('div', { title: ch }, rail); h('i', {}, dv); dv.onclick = () => go(STEPS.findIndex((_, i) => chapterOf(i) === ch)); return dv; });
+let cut = new URLSearchParams(location.search).has('short') ? 'short' : 'full', STEPS = [], CHAPTERS = [], railSegs = [];
+const chapterOf = i => STEPS[i].c.chapter(STEPS[i].k) || '';
+function build() {
+  STEPS = [];
+  if (CUTS[cut]) CUTS[cut].forEach(([id, ks, all]) => { const c = byId[id]; (ks || [...Array(c.full || c.n).keys()]).forEach(k => STEPS.push({ c, k, note: all ? { beat: c.notes[k].beat } : c.notes[k] })); });
+  else COMPS.forEach(c => { for (let k = 0; k < (c.full || c.n); k++) STEPS.push({ c, k, note: c.notes[k] }); });
+  CHAPTERS = []; STEPS.forEach((_, i) => { const ch = chapterOf(i); if (ch && !CHAPTERS.includes(ch)) CHAPTERS.push(ch); });
+  rail.innerHTML = '';
+  railSegs = CHAPTERS.map(ch => { const dv = h('div', { title: ch }, rail); h('i', {}, dv); dv.onclick = () => go(STEPS.findIndex((_, i) => chapterOf(i) === ch)); return dv; });
+  document.querySelectorAll('.btn.choice').forEach((b, i) => b.classList.toggle('cur', (i ? 'short' : 'full') === cut));
+}
+build();
+/* the title slide is the first step of both versions, so a choice rebuilds the steps and moves on from there */
+function choose(c2) {
+  if (c2 !== cut) { cut = c2; build(); history.replaceState(null, '', location.pathname + (cut === 'short' ? '?short' : '') + '#1'); }
+  go(1);
+}
 const partNo = ch => { const n = PARTS.indexOf(ch); return n >= 0 ? (n + 1) + ' · ' : ''; };
 let cur = -1, t0 = null, calmTimer = null;
 
