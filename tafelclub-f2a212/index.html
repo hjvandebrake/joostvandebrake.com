@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Tafelclub van Els</title>
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="assets/mark.jpg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&display=swap">
+  <link rel="stylesheet" href="club.css">
+  <script defer src="club.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Direct naar de inhoud</a>
+  <header class="top">
+    <div class="top-inner">
+      <a href="#" class="brand" data-action="home" aria-label="Tafelclub, naar het begin"><img src="assets/mark.jpg" alt="" class="brand-icon"><span>tafelclub<span class="brand-dot">.</span></span></a>
+      <div class="top-tools">
+        <button class="round-tool" type="button" id="sound-toggle" data-action="sound" aria-label="Geluid" aria-pressed="true"></button>
+        <button class="sticker-pill" type="button" data-action="stickers"><span data-icon="star"></span><span id="saved-stars">Stickers</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell"></main>
+  <footer class="footer"><div class="shell footer-inner"><span><strong>tafelclub.</strong> Gemaakt voor Els <span aria-hidden="true">♥</span></span><div><button type="button" data-action="sheet">Tafelkaart</button><button type="button" data-action="parents">Voor ouders</button></div></div></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame"><div id="dialog-content"></div></div>
+  </dialog>
+  <noscript>Zet JavaScript aan om de Tafelclub te gebruiken.</noscript>
+</body>
+</html>
