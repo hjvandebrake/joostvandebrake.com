@@ -152,21 +152,21 @@ window.DATA = {
   },
   "3.3": {
    "id": "3.3",
-   "narration": "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research. A researcher who hands over a task cannot easily see how the work is done. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
+   "narration": "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research. For a researcher, AI works like a closed black box, because the researcher sees the task that goes in and the result that comes out but cannot easily see how AI does the work in between. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation, which researchers cannot test in the way that they test code. The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI.",
    "headline": "Delegation vs control",
-   "def": "Researchers want to hand tasks to AI, but they also want to stay in control of work that they cannot fully see.",
+   "def": "Researchers want to hand tasks to AI and stay in control, but they cannot easily see how AI does the work.",
    "left_label": "Delegation",
    "left": "48% of users regularly hand tasks such as programming to AI, but not the choices that shape a study.",
    "right_label": "Control",
-   "right": "To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation.",
+   "right": "Respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation.",
    "proposal": "A course teaches PhD candidates and other interested researchers to check AI output and to make their own choice first.",
-   "visual": "t2i_delegate moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
-   "pages": "14–15, 17",
+   "visual": "t2o_delegate: two scenes. Left (delegation), the researcher leans back while a page goes into a closed black box (AI); right (control), with no box, the researcher studies a page through a magnifying glass beside a pile still to check and a pile already checked.",
+   "pages": "14–15",
    "sentences": [
     "In the second tension, researchers want to hand tasks to AI and also want to stay in control of their research.",
-    "A researcher who hands over a task cannot easily see how the work is done.",
+    "For a researcher, AI works like a closed black box, because the researcher sees the task that goes in and the result that comes out but cannot easily see how AI does the work in between.",
     "Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design.",
-    "To stay in control, respondents mainly check AI output that they can verify, such as code, and only a few check an argument or an interpretation.",
+    "To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation, which researchers cannot test in the way that they test code.",
     "The working group therefore proposes a course in which researchers learn to check AI output and to write down their own choice before they consult AI."
    ]
   },
@@ -180,7 +180,7 @@ window.DATA = {
    "right_label": "Learning",
    "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns.",
    "proposal": "The Graduate School advises on which skills PhD candidates must still master without AI, and PhD candidates follow an obligatory course.",
-   "visual": "t3d_learn moves to the right of the slide; the text column on the left builds the definition, the two sides, and the proposal.",
+   "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand.",
    "pages": "12, 15–16",
    "sentences": [
     "In the third tension, researchers want to finish their research sooner with AI and also want to learn how to do research.",
@@ -324,7 +324,7 @@ window.DATA = {
     "A platform is a website through which staff use AI models while the university keeps control over the data.",
     "The universities abroad more often have a contract with a provider such as OpenAI."
    ],
-   "visual": "Two ink columns: Dutch universities with their own platform; universities and business schools abroad with a contract. Each institution can be opened for its details (Table 6).",
+   "visual": "Two ink columns under their headings: the Dutch universities with their own platform and the universities abroad with a contract, names only. Each institution can be opened for its details (Table 6).",
    "pages": "3, 18–20",
    "sentences": [
     "Researchers at many other universities work with the leading models.",
@@ -373,11 +373,10 @@ window.DATA = {
    "title": "Approved use of the same AI tools for everyone who wants it",
    "body": [
     "The university ideally offers the leading models on a shared platform of its own.",
-    "PhD candidates come first if the budget does not allow access for everyone.",
     "With one standard subscription, access costs about €26,000 a year for every 100 researchers."
    ],
    "when": "From 1 July 2027, once the university agrees",
-   "visual": "One content slide with the four parts as columns (number, title, facts, when); each step adds the next column and dims the earlier ones.",
+   "visual": "One content slide with the four parts as columns (number, title, one or two core sentences, when); each step adds the next column and dims the earlier ones.",
    "pages": "4, 22–23, 28",
    "sentences": [
     "The working group makes fifteen recommendations to the Faculty Board, and its conclusion names four parts of the research ecosystem that the faculty should strengthen.",
@@ -391,9 +390,7 @@ window.DATA = {
    "headline": "",
    "title": "Training in how to use these tools",
    "body": [
-    "Everyone who receives approved access first follows a short training on responsible use.",
-    "PhD candidates follow an obligatory course as part of their Training and Supervision Plan.",
-    "Supervisors and PhD candidates discuss their use of AI openly."
+    "Everyone who receives approved access first follows a short training, and PhD candidates follow an obligatory course."
    ],
    "when": "The course from the academic year 2027–2028",
    "visual": "Second column.",
@@ -408,9 +405,7 @@ window.DATA = {
    "headline": "",
    "title": "An AI coordinator and an AI contact person in each department",
    "body": [
-    "Researchers can bring their questions about AI in research to these colleagues.",
-    "The coordinator answers questions, organises the training, and keeps an overview, for one day a week.",
-    "Each contact person answers practical questions in the department, for about 50 hours a year."
+    "Researchers can bring their questions about AI in research to these colleagues."
    ],
    "when": "Before March 2027",
    "visual": "Third column.",
@@ -426,9 +421,8 @@ window.DATA = {
    "headline": "",
    "title": "FEB guidelines that add to the guidelines of the university",
    "body": [
-    "The UG guidelines invite each faculty to add guidance for its own disciplines.",
     "The FEB guidelines answer questions that researchers ask, such as which uses of AI in peer review are allowed.",
-    "The working group writes them with the research staff, and nobody is obliged to use AI."
+    "Nobody is obliged to use AI."
    ],
    "when": "Once the university has adopted its own guidelines",
    "visual": "Fourth column.",

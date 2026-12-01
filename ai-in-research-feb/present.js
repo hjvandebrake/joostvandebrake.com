@@ -201,7 +201,7 @@ Divider(2, '2.0');
 /* part 3: four tensions. Overview, then each tension with the drawing on the right and the text column on the left */
 Divider(3, '3.0');
 {
-  const TN = [['t1l_adapt', '3.2'], ['t2i_delegate', '3.3'], ['t3d_learn', '3.4'], ['t4d_sovereign', '3.5']];
+  const TN = [['t1l_adapt', '3.2'], ['t2o_delegate', '3.3'], ['t3f_learn', '3.4'], ['t4d_sovereign', '3.5']];
   const HL = { '3.2': [[0], [1], [1], [2]], '3.3': [[0, 1], [2], [3], [4]], '3.4': [[0], [1], [1, 2], [3]], '3.5': [[0, 1], [2], [3], [4]] };
   const notes = [N('3.1')]; TN.forEach(([, b]) => HL[b].forEach(hl => notes.push(N(b, hl)))); notes.push(N('3.6'));
   const c = Comp('tensions', PARTS[2], 18, { notes });
@@ -358,11 +358,11 @@ Divider(4, '4.0');
     const x2 = h('span', { class: 'x', text: '×' }, card); x2.onclick = ev => { ev.stopPropagation(); card.remove(); card = null; };
   };
   c.el.addEventListener('click', ev => { if (card && !card.contains(ev.target) && !ev.target.closest('.inst')) { card.remove(); card = null; } });
-  const Y0 = 488, DY = 70;
+  const Y0 = 488, DY = 62;      // names only; the details of Table 6 open on a click
   const inst = (list, x, d0) => list.forEach(([name, desc], i) => {
     const e = delay(h('div', { class: 'inst' }, c.el), d0 + i * .3); pos(e, x, Y0 + i * DY, 820);
-    h('div', { class: 'n', text: name.replace(' (Faculty of Governance and Global Affairs)', ' (FGGA)') }, e); h('div', { class: 'd', text: desc }, e);
-    e.onclick = ev => { ev.stopPropagation(); showCard(T6[name], x + 40, Y0 + i * DY + 70); }; els.push(e);
+    h('div', { class: 'n', text: name.replace(' (Faculty of Governance and Global Affairs)', ' (FGGA)') }, e);
+    e.onclick = ev => { ev.stopPropagation(); showCard(T6[name], x + 40, Y0 + i * DY + 50); }; els.push(e);
   });
   inst([['Tilburg University', 'Own platform Tilly, with models of OpenAI, Anthropic, and Mistral'], ['University of Amsterdam', 'Own platform UvA AI Chat'], ['Utrecht University', 'Own platform UU AI-Chat'], ['Wageningen University', 'WUR AI Chat, adapted from Amsterdam'], ['Erasmus University Rotterdam', 'Platform Desidera, in beta'], ['Leiden University (Faculty of Governance and Global Affairs)', 'Secure tool LUChat']], 92, 1.5);
   inst([['Copenhagen Business School', '500 licences for ChatGPT Edu'], ['University of Mannheim', 'ChatGPT after a learning module'], ['Lund University', 'ChatGPT Edu for researchers and teachers'], ['Harvard University', 'AI sandbox with models of OpenAI, Anthropic, and Google'], ['Wharton School', 'ChatGPT Edu and Claude']], 1010, 1.7);
