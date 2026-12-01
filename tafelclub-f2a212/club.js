@@ -20,7 +20,9 @@ const icons = {
   medal: '<circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/>',
   lock: '<rect x="6" y="10" width="12" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   fire: '<path d="M12 22c4 0 7-2.7 7-7 0-3.4-2.1-5.6-3.6-7.2-.3 1.7-1.2 3-2.4 3.4.3-3.3-1.3-6.6-4-9.2.1 3.2-1.6 5.3-3.2 7.1C4.6 10.5 5 12.6 5 15c0 4.3 3 7 7 7z"/>',
-  gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4 9 8 12 8zm0 0s1.5-5 4.5-4S15 8 12 8z"/>'
+  gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4 9 8 12 8zm0 0s1.5-5 4.5-4S15 8 12 8z"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/>',
+  upload: '<path d="M12 15V3m-5 5 5-5 5 5M4 17v3h16v-3"/>'
 };
 
 const tables = [2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -1062,6 +1064,93 @@ function stickersPage() {
     ${section("Prestaties", progress.badges.length, badges.length, "Speciale doelen voor echte tafelhelden.", trophies)}`;
 }
 
+/* ---------- Saving and restoring progress ---------- */
+function dateLabel(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "onbekende datum" : date.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+}
+function summary(data) {
+  const stars = starTiles.reduce((sum, n) => sum + starKinds.filter(kind => data.stars?.[n]?.[kind]).length, 0);
+  return `${data.rounds} ${rondjes(data.rounds)}, ${stars} ${stars === 1 ? "ster" : "sterren"}, ${data.minis.length} ${data.minis.length === 1 ? "maatje" : "maatjes"}`;
+}
+function backupSave() {
+  const saved = new Date().toISOString();
+  progress.lastBackup = saved;
+  const file = JSON.stringify({ app: "tafelclub", version: 2, saved, progress }, null, 1);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([file], { type: "application/json" }));
+  link.download = `tafelclub-${NAME.toLowerCase()}-${saved.slice(0, 10)}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  save();
+  modal.note = { kind: "good", text: `Bewaard als ${link.download}. Je vindt het bestand bij Downloads.` };
+  renderModal();
+}
+const numberOr = (value, fallback = 0) => Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
+const plainObject = value => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+const textList = value => Array.isArray(value) ? value.filter(item => typeof item === "string") : [];
+function cleanProgress(raw) {
+  const data = plainObject(raw);
+  const base = fresh();
+  const stars = {};
+  for (const [key, value] of Object.entries(plainObject(data.stars))) {
+    if (starTiles.map(String).includes(key)) stars[key] = Object.fromEntries(starKinds.filter(kind => value?.[kind] === true).map(kind => [kind, true]));
+  }
+  const review = Object.fromEntries(Object.keys(plainObject(data.review)).filter(key => /^\d{1,2}:\d{1,2}$/.test(key)).map(key => [key, true]));
+  const best = Object.fromEntries(Object.entries(plainObject(data.best)).filter(([key, value]) => /^(practice|sprint|quiz):\w+$/.test(key) && Number.isFinite(value)).map(([key, value]) => [key, numberOr(value)]));
+  const lastTable = data.lastTable in mixes || tables.includes(data.lastTable) ? data.lastTable : 0;
+  return {
+    ...base, rounds: numberOr(data.rounds), lastTable, review, stars, best,
+    sound: data.sound !== false, minis: textList(data.minis).filter(id => minis.some(([mini]) => mini === id)),
+    spins: numberOr(data.spins), badges: textList(data.badges).filter(id => badges.some(([badge]) => badge === id)),
+    days: textList(data.days).slice(-120), fixed: numberOr(data.fixed), bestStreak: numberOr(data.bestStreak),
+    seenItems: null, lastBackup: typeof data.lastBackup === "string" ? data.lastBackup : undefined
+  };
+}
+function backupRead(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (parsed?.app !== "tafelclub" || !parsed.progress) throw new Error("not ours");
+      modal.pending = { data: cleanProgress(parsed.progress), saved: parsed.saved };
+      modal.note = null;
+    } catch {
+      modal.pending = null;
+      modal.note = { kind: "bad", text: "Dit bestand is geen Tafelclub-voortgang. Kies het bestand dat je eerder hebt bewaard." };
+    }
+    renderModal();
+  };
+  reader.readAsText(file);
+}
+function backupApply() {
+  if (!modal.pending) return;
+  progress = modal.pending.data;
+  progress.seenItems = ownedItems();
+  save();
+  modal.pending = null;
+  modal.note = { kind: "good", text: `Voortgang teruggezet: ${summary(progress)}.` };
+  renderModal();
+  render();
+}
+function backupBlock() {
+  const last = progress.lastBackup ? `Laatst bewaard op ${dateLabel(progress.lastBackup)}.` : "Nog niet eerder bewaard.";
+  const pending = modal.pending
+    ? `<div class="backup-confirm"><p><strong>Bestand van ${dateLabel(modal.pending.saved)}:</strong> ${summary(modal.pending.data)}.</p><p>Nu op dit apparaat: ${summary(progress)}. Terugzetten vervangt de voortgang van nu.</p>
+       <div class="dialog-actions">${button("Ja, zet terug", "backup-apply", "primary", "check")}${button("Annuleren", "backup-cancel", "secondary")}</div></div>`
+    : "";
+  const note = modal.note ? `<p class="backup-note ${modal.note.kind}" role="status">${modal.note.text}</p>` : "";
+  return `<div class="backup" id="backup">
+    <p>De voortgang staat in Chrome op dit apparaat. Wist iemand de gegevens van Chrome, dan is hij weg. Bewaar daarom af en toe een reservekopie; zo neem je de voortgang ook mee naar een ander apparaat. ${last}</p>
+    <div class="dialog-actions">${button("Bewaar voortgang", "backup-save", "primary", "download")}${button("Zet voortgang terug", "backup-pick", "secondary", "upload")}</div>
+    <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    ${note}${pending}
+  </div>`;
+}
+
 /* ---------- Dialogs ---------- */
 function matrix() {
   const all = [1, ...tables];
@@ -1078,7 +1167,9 @@ const references = [
   ["Times Tables Rock Stars, spelvormen", "https://intercom.help/times-tables-rock-stars/en/articles/1616983-game-types-ttrs-schools"]
 ];
 function parentsContent() {
-  return `<h3>Hoe het werkt</h3>
+  return `<h3>Voortgang bewaren</h3>
+    ${backupBlock()}
+    <h3>Hoe het werkt</h3>
     <p>${NAME} oefent de tafels van 2 tot en met 10. Het hoofddoel is <strong>Alles door elkaar</strong>: drie sterren daar is het tafeldiploma. <strong>Lastige tafels</strong> mengt alleen 6, 7, 8 en 9. De losse tafels zijn er om gericht te trainen.</p>
     <ul><li><strong>Oefenen.</strong> Tien sommen. Bij een fout krijgt ze een rekentruc en een tweede kans. Fout gemaakte sommen komen aan het eind terug. Ster bij ${PRACTICE_STAR} of meer meteen goed.</li>
     <li><strong>Snelle ronde.</strong> Eén minuut, zoveel mogelijk sommen. Alleen het eigen record telt. Ster bij ${SPRINT_STAR} goed, ongeveer drie seconden per som.</li>
@@ -1247,6 +1338,14 @@ function navigate(action, btn) {
       break;
     case "sheet": openModal("sheet"); break;
     case "parents": openModal("parents"); break;
+    case "backup-save": backupSave(); break;
+    case "backup-pick": $("#backup-file")?.click(); break;
+    case "backup-apply": backupApply(); break;
+    case "backup-cancel":
+      modal.pending = null;
+      modal.note = null;
+      renderModal();
+      break;
     case "diploma": openModal("diploma"); break;
     case "print":
       document.body.classList.add("print-sheet");
@@ -1288,6 +1387,9 @@ document.addEventListener("submit", event => {
   if (event.target.id !== "answer-form") return;
   event.preventDefault();
   submitAnswer();
+});
+document.addEventListener("change", event => {
+  if (event.target.id === "backup-file") backupRead(event.target.files?.[0]);
 });
 document.addEventListener("input", event => {
   if (event.target.id !== "answer") return;
