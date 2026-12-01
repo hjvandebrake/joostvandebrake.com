@@ -178,6 +178,7 @@ let modalTrigger;
 let interrupted;
 let audio;
 let rewardQueue = [];
+let storageKept = false;
 
 function save() {
   try {
@@ -1138,16 +1139,17 @@ function backupApply() {
 }
 function backupBlock() {
   const last = progress.lastBackup ? `Laatst bewaard op ${dateLabel(progress.lastBackup)}.` : "Nog niet eerder bewaard.";
+  const kept = storageKept ? `<p class="backup-note good">Chrome houdt de voortgang vast op dit apparaat.</p>` : "";
   const pending = modal.pending
     ? `<div class="backup-confirm"><p><strong>Bestand van ${dateLabel(modal.pending.saved)}:</strong> ${summary(modal.pending.data)}.</p><p>Nu op dit apparaat: ${summary(progress)}. Terugzetten vervangt de voortgang van nu.</p>
        <div class="dialog-actions">${button("Ja, zet terug", "backup-apply", "primary", "check")}${button("Annuleren", "backup-cancel", "secondary")}</div></div>`
     : "";
   const note = modal.note ? `<p class="backup-note ${modal.note.kind}" role="status">${modal.note.text}</p>` : "";
   return `<div class="backup" id="backup">
-    <p>De voortgang staat in Chrome op dit apparaat. Wist iemand de gegevens van Chrome, dan is hij weg. Bewaar daarom af en toe een reservekopie; zo neem je de voortgang ook mee naar een ander apparaat. ${last}</p>
+    <p>De voortgang wordt na elke som en elk rondje vanzelf opgeslagen in Chrome op dit apparaat. Wist iemand de gegevens van Chrome, dan is hij weg. Bewaar daarom af en toe een reservekopie; zo neem je de voortgang ook mee naar een ander apparaat. ${last}</p>
     <div class="dialog-actions">${button("Bewaar voortgang", "backup-save", "primary", "download")}${button("Zet voortgang terug", "backup-pick", "secondary", "upload")}</div>
     <input type="file" id="backup-file" accept=".json,application/json" hidden>
-    ${note}${pending}
+    ${kept}${note}${pending}
   </div>`;
 }
 
@@ -1430,6 +1432,8 @@ document.querySelectorAll("body > header [data-icon]").forEach(node => {
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+// Ask the browser not to clear the club's storage when the device runs low on space.
+navigator.storage?.persist?.().then(granted => { storageKept = granted; }).catch(() => {});
 if (!Array.isArray(progress.seenItems)) {
   progress.seenItems = ownedItems();
   save();
