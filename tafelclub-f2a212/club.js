@@ -3,7 +3,7 @@
 const NAME = "Els";
 const icons = {
   star: '<path d="m12 3 2.8 5.65 6.2.9-4.5 4.4 1.06 6.2L12 17.22l-5.56 2.93 1.06-6.2L3 9.55l6.2-.9z"/>',
-  play: '<path fill="currentColor" d="M8 5.5v13l10-6.5z"/>',
+  play: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   check: '<path d="m4 12 5 5L20 6"/>',
   bulb: '<path d="M9 18h6m-5 3h4m-5-6a6 6 0 1 1 6 0v3H9z"/>',
