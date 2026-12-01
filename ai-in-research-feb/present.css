@@ -167,3 +167,15 @@ body.fs:hover #nav { opacity: .5; }
 .calm, .calm * { transition-delay: 0s !important; transition-duration: .6s !important; animation: none !important; }
 /* the first frame of a direct link shows the state at once */
 .jump, .jump * { transition: none !important; animation: none !important; }
+
+/* the faint 2 × 2 of the PhD workshop beside a proposal: barely visible, a cue for the speaker */
+.t.grid2.on { opacity: .42; }
+.grid2 .g2cap { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-bottom: 7px; }
+.grid2 .g2 { display: grid; grid-template-columns: 52px 1fr 1fr; grid-template-rows: auto 60px 60px; }
+.grid2 .g2c, .grid2 .g2r { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--red); line-height: 1.25; }
+.grid2 .g2c { padding: 0 6px 5px; align-self: end; }
+.grid2 .g2r { padding-right: 6px; align-self: center; }
+.grid2 .g2q { font-size: 13px; line-height: 1.22; padding: 6px 6px 0; }
+.grid2 .g2v { border-left: 2px solid var(--red); }
+.grid2 .g2h { border-top: 2px solid var(--red); }
+.grid2 .g2r.g2ink { color: var(--ink); }

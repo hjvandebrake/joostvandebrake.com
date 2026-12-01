@@ -19,13 +19,13 @@ window.DATA = {
   "1.0": {
    "id": "1.0",
    "kind": "divider",
-   "narration": "Why the Faculty Board set up the working group, and what the working group examines.",
+   "narration": "The working group advises the Faculty Board on the research ecosystem that researchers at the faculty need to work responsibly with AI.",
    "headline": "Introduction",
-   "small": "Why the Faculty Board set up the working group and what the working group examines",
+   "small": "The working group advises the Faculty Board on the research ecosystem that researchers need to work responsibly with AI.",
    "visual": "Divider: part number, title, one sentence, and the list of the five parts.",
    "pages": "5",
    "sentences": [
-    "Why the Faculty Board set up the working group, and what the working group examines."
+    "The working group advises the Faculty Board on the research ecosystem that researchers at the faculty need to work responsibly with AI."
    ]
   },
   "1.1": {
@@ -46,8 +46,8 @@ window.DATA = {
   },
   "1.2": {
    "id": "1.2",
-   "narration": "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly. The working group examines a different question, namely how the faculty should shape the research ecosystem around its researchers. The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty, and the faculty can shape this ecosystem far more than an individual researcher can.",
-   "headline": "The working group examines how the faculty should shape the research ecosystem around its researchers.",
+   "narration": "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly. The working group examines the research ecosystem that researchers need to work responsibly with AI, which the report describes as the tools, support, funding, and rules that surround researchers. The faculty can shape this research ecosystem far more than an individual researcher can, and the working group therefore asks what the faculty should do.",
+   "headline": "The working group examines the research ecosystem that researchers need to work responsibly with AI.",
    "visual": "The researcher turns red; an ink ring is drawn around the researcher with the four elements of the research ecosystem as labels: Tools, Support, Funding, Rules.",
    "pages": "3, 5",
    "extra": [
@@ -58,8 +58,8 @@ window.DATA = {
    ],
    "sentences": [
     "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly.",
-    "The working group examines a different question, namely how the faculty should shape the research ecosystem around its researchers.",
-    "The report calls the tools, support, funding, and rules that surround researchers the research ecosystem of the faculty, and the faculty can shape this ecosystem far more than an individual researcher can."
+    "The working group examines the research ecosystem that researchers need to work responsibly with AI, which the report describes as the tools, support, funding, and rules that surround researchers.",
+    "The faculty can shape this research ecosystem far more than an individual researcher can, and the working group therefore asks what the faculty should do."
    ]
   },
   "2.0": {
@@ -180,7 +180,7 @@ window.DATA = {
    "right_label": "Learning",
    "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns.",
    "proposal": "The Graduate School advises on which skills PhD candidates must still master without AI, and PhD candidates follow an obligatory course.",
-   "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand.",
+   "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand. With the proposal, a barely visible miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”) stands at the bottom right, as a cue for the speaker.",
    "pages": "12, 15–16",
    "sentences": [
     "In the third tension, researchers want to finish their research sooner with AI and also want to learn how to do research.",

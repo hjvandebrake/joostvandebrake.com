@@ -198,6 +198,19 @@ Divider(2, '2.0');
   c.set = () => { on(d.el); els.forEach(x => on(x)); };
 }
 
+/* a faint miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”), so that the
+   speaker can say that the faculty already teaches this; it is meant to be barely visible (Joost, 1 December 2026) */
+function Grid2(parent, x, y, w) {
+  const e = h('div', { class: 't grid2' }, parent); pos(e, x, y, w);
+  h('div', { class: 'g2cap', text: 'Workshop for PhD candidates' }, e);
+  const g = h('div', { class: 'g2' }, e);
+  [['', ''], ['You cannot yet judge the output', 'g2c'], ['You can judge the output', 'g2c'],
+   ['Core skill for you', 'g2r'], ['Learn it yourself first', 'g2q'], ['Work with AI, stay in the lead', 'g2q g2v'],
+   ['Not a core skill', 'g2r g2ink'], ['Risk: errors you will not see', 'g2q g2h red'], ['Delegate and check', 'g2q g2v g2h']]
+    .forEach(([t, cls]) => h('div', { class: cls, html: t ? '<span>' + esc(t) + '</span>' : '' }, g));
+  return e;
+}
+
 /* part 3: four tensions. Overview, then each tension with the drawing on the right and the text column on the left */
 Divider(3, '3.0');
 {
@@ -218,7 +231,9 @@ Divider(3, '3.0');
     const side = (l, t) => { const e = St(st, 'side', '', { mt: 34 }); h('div', { class: 'mini', text: l }, e); h('div', { class: 'stxt', html: rich(markNum(t)) }, e); return e; };
     const A = side(bt.left_label, bt.left), Bs = side(bt.right_label, bt.right);
     const ps = Stack(c.el, ZX, 768, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
-    return { head: [lab, title, def], A, B: Bs, P: [pl, pp] };
+    const P = [pl, pp];
+    if (b === '3.4') { ps.style.width = '690px'; P.push(Grid2(c.el, 1598, 792, 230)); }    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
+    return { head: [lab, title, def], A, B: Bs, P };
   });
   const tOf = k => (k >= 1 && k <= 16 ? Math.floor((k - 1) / 4) : -1);
   const place = (i, z) => { if (z) dr[i].place(ZX, ZY, ZW); else { const [x, y, w] = cell(i); dr[i].place(x, y, w); } };
