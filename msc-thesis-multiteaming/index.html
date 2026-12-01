@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiteaming thesis kick-off</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kick-off meeting of the MSc BA thesis group on multiple team membership, University of Groningen, 2026–27.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multiteaming: why teams differ">
+<meta property="og:description" content="Kick-off meeting of the MSc BA thesis group, 1 December 2026.">
+<meta property="og:image" content="https://joostvandebrake.com/msc-thesis-multiteaming/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="assets/font.css">
+<style>
+:root { --red: #9E152F; --ink: #1D1D1B; --grey: #5F5F5A; --paper: #f3efe7; --line: #3c3c3a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper) url('assets/img/paper.jpg'); color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; flex: none; width: 1920px; height: 1080px; overflow: hidden; background: url('assets/img/paper.jpg') 0 0 / 1536px; }
+#logo { position: absolute; left: 92px; top: 74px; height: 76px; z-index: 5; opacity: .9; }
+
+.slide { position: absolute; inset: 0; background: url('assets/img/paper.jpg') 0 0 / 1536px; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+.slide.jump, .slide.jump * { transition: none !important; }
+
+/* reveal steps */
+[data-s] { opacity: 0; transition: opacity .8s ease; }
+[data-s].on { opacity: 1; }
+[data-s].dim { opacity: .35; }
+
+.abs { position: absolute; }
+.label { font-size: 24px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 18px; }
+.h { font-size: 54px; font-weight: 700; line-height: 1.13; letter-spacing: -.005em; margin: 0; text-wrap: balance; }
+.h.xl { font-size: 104px; line-height: 1.0; letter-spacing: -.015em; }
+.p { font-size: 30px; line-height: 1.42; margin: 26px 0 0; text-wrap: pretty; }
+.p.s { font-size: 27px; }
+.grey { color: var(--grey); }
+.red { color: var(--red); }
+.big { font-weight: 700; color: var(--red); line-height: .9; letter-spacing: -.02em; }
+.src { font-size: 21px; color: var(--grey); margin-top: 28px; }
+.mini { font-size: 20px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+
+/* text block on the left, visual on the right */
+.lead { position: absolute; left: 92px; top: 232px; width: 800px; }
+.lead.wide { width: 1300px; }
+.lead.full { width: 1720px; }
+
+/* stacked items with a red number or dash */
+.items { margin: 34px 0 0; padding: 0; list-style: none; }
+.items li { position: relative; padding-left: 58px; font-size: 30px; line-height: 1.38; margin: 0 0 22px; text-wrap: pretty; }
+.items li::before { content: attr(data-n); position: absolute; left: 0; top: 0; font-weight: 700; color: var(--red); }
+.items.dash li::before { content: '—'; }
+.items li b { font-weight: 700; }
+
+/* agenda rows (as in the part dividers of the AI deck) */
+.prow { display: flex; align-items: baseline; gap: 26px; margin: 0 0 22px; }
+.prow .pn { width: 40px; font-size: 40px; font-weight: 700; color: var(--red); text-align: right; }
+.prow .pt { font-size: 38px; color: var(--ink); }
+
+/* columns */
+.cols { display: flex; gap: 70px; margin-top: 40px; }
+.col { flex: 1; }
+.col h3 { font-size: 30px; font-weight: 700; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 2px solid var(--line); }
+.col.redtop h3 { color: var(--red); border-color: var(--red); }
+.col p, .col li { font-size: 27px; line-height: 1.4; margin: 0 0 14px; }
+.col ul { margin: 0; padding-left: 26px; }
+
+/* drawings: multiplied onto the paper */
+.fig { position: absolute; mix-blend-mode: multiply; }
+.fig img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.fig img.r { opacity: 0; transition: opacity 1.2s ease; }
+.fig.red img.r, .fig.red-on.on img.r { opacity: 1; }
+.drawing { position: absolute; mix-blend-mode: multiply; }
+.drawing > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.drawing img.r { opacity: 0; transition: opacity 1.2s ease; }
+.drawing img.r.on { opacity: 1; }
+
+/* hand-drawn ink */
+svg.ink { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+svg.ink path { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease; }
+svg.ink path.red { stroke: var(--red); }
+.slide.on svg.ink path:not([data-s]), svg.ink path[data-s].on { stroke-dashoffset: 0; opacity: 1; }
+.tlabel { position: absolute; font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+.tnote { position: absolute; font-size: 27px; line-height: 1.3; font-style: italic; color: var(--ink); width: 330px; }
+.tnote b { font-style: normal; color: var(--red); }
+
+/* the per-membership table */
+table.pm { border-collapse: collapse; font-size: 27px; margin-top: 10px; }
+table.pm th { font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); text-align: left; padding: 0 30px 12px 0; border-bottom: 2px solid var(--line); }
+table.pm td { padding: 13px 30px 13px 0; border-bottom: 1px solid #cdc8bd; }
+table.pm td.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.pm tr.hi td { color: var(--red); }
+table.pm tr.hi td:first-child, table.pm tr.hi td:nth-child(2) { font-weight: 700; }
+
+/* timeline */
+.tl { position: absolute; font-size: 25px; line-height: 1.3; width: 230px; text-align: center; }
+.tl .when { display: block; font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.tl.fixed .when { color: var(--ink); }
+.dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); }
+.dot.red { background: var(--red); border-color: var(--red); }
+
+.card { position: absolute; border: 2px solid var(--line); padding: 22px 28px; background: rgba(253,252,248,.55); font-size: 27px; line-height: 1.35; }
+.card .k { font-size: 19px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); display: block; margin-bottom: 6px; }
+.card .v { font-size: 64px; font-weight: 700; color: var(--red); line-height: 1; }
+
+/* guide grid */
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 90px; margin-top: 46px; width: 1650px; }
+.grid4 h3 { font-size: 30px; font-weight: 700; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+.grid4 p { font-size: 27px; line-height: 1.38; margin: 0 0 10px; }
+.wts { display: flex; gap: 44px; margin: 4px 0 12px; }
+.wts span { font-size: 22px; color: var(--grey); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.wts b { display: block; font-size: 52px; color: var(--red); letter-spacing: -.01em; line-height: 1.05; }
+
+/* chrome */
+#chrome { position: absolute; left: 92px; right: 92px; bottom: 54px; height: 30px; display: flex; align-items: center; gap: 28px; z-index: 6; transition: opacity .6s; }
+#chrome.hide { opacity: 0; }
+#chapter { font-size: 18px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+#rail { flex: 1; display: flex; gap: 6px; }
+#rail i { flex: 1; height: 2px; background: #d7d2c7; }
+#rail i.done { background: #c58a95; }
+#rail i.cur { background: var(--red); }
+#count { font-size: 18px; color: var(--grey); font-variant-numeric: tabular-nums; }
+#nav { position: fixed; right: 26px; top: 22px; display: flex; gap: 6px; z-index: 10; opacity: .55; transition: opacity .3s; }
+#nav:hover { opacity: 1; }
+#nav button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--grey); font-size: 28px; cursor: pointer; font-family: inherit; }
+#nav svg { width: 22px; height: 22px; }
+:fullscreen #nav { opacity: 0; }
+:fullscreen #nav:hover { opacity: .8; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<img id="logo" src="assets/logo_grey.png" alt="University of Groningen">
+
+<!-- 1 · Title -->
+<section class="slide" data-ch="0">
+  <div class="lead" style="top:300px;width:820px">
+    <p class="label">MSc BA thesis · 2026–27, semester 2</p>
+    <h1 class="h xl">Multiteaming: why <span class="red">teams</span> differ</h1>
+    <p class="p">Kick-off meeting of the thesis group<br>1 December 2026</p>
+    <p class="p s grey" style="margin-top:34px">Dr Joost van de Brake<br>Faculty of Economics and Business, University of Groningen</p>
+  </div>
+  <div class="drawing" style="left:900px;top:140px;width:960px;height:818px"><img src="assets/img/multiteamer.webp" alt="An employee in red stands between three teams of colleagues"></div>
+</section>
+
+<!-- 2 · Multiple team membership -->
+<section class="slide" data-ch="1">
+  <div class="lead full">
+    <p class="label">Multiple team membership</p>
+    <h2 class="h">Most employees work in several teams at the same time.</h2>
+    <div style="margin-top:44px;display:flex;align-items:center;gap:56px">
+      <div class="big" style="font-size:150px;white-space:nowrap">65–95%</div>
+      <div style="width:640px">
+        <p class="p" style="margin:0">of knowledge workers in the US and Europe work in more than one project team at a time.</p>
+        <p class="src" style="margin-top:12px">O’Leary, Mortensen, &amp; Woolley (2011)</p>
+      </div>
+      <p class="p s grey" style="margin:0;width:560px">For example, a consultant on three client projects, a nurse in a ward team and a quality committee, or an engineer in two product teams.</p>
+    </div>
+    <div class="cols" style="margin-top:56px;width:1500px" data-s="1">
+      <div class="col redtop">
+        <h3>Benefits</h3>
+        <ul>
+          <li>Knowledge and contacts from other teams</li>
+          <li>Learning from different ways of working</li>
+          <li>Variety and challenge</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Switching between teams, tasks, and people</li>
+          <li>Competing deadlines and divided attention</li>
+          <li>Unclear roles, overload, and stress</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src" data-s="1">O’Leary et al. (2011); Margolis (2020)</p>
+  </div>
+</section>
+
+<!-- 3 · What research has found -->
+<section class="slide" data-ch="1">
+  <div class="lead full">
+    <p class="label">What research has found</p>
+    <h2 class="h" style="width:1500px">Studies so far compare people with few teams to people with many teams.</h2>
+    <div class="cols" style="margin-top:56px;gap:90px">
+      <div class="col" style="flex:.8">
+        <h3>How they measure it</h3>
+        <p><b>Number of teams:</b> how many teams, projects, and committees a person works in at the same time.</p>
+        <p><b>Variety of teams:</b> how different these teams are, “in tasks, technologies, locations, etc.”</p>
+        <p class="src" style="margin-top:6px">O’Leary et al. (2011, p. 464)</p>
+      </div>
+      <div class="col redtop" style="flex:1.2" data-s="1">
+        <h3>What they find</h3>
+        <p>More teams make work more challenging, but they also make a person’s role less clear. Which of the two dominates depends on the person, for example on how long they have worked in the organization. <span class="grey">(Van de Brake et al., 2020)</span></p>
+        <p>When a person does very different things in different teams, their role becomes less clear in each team, and the team performs worse. <span class="grey">(Van de Brake &amp; Berger, 2023)</span></p>
+        <p>Margolis (2020) summarizes these findings and lists the questions that are still open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · From one score to each team -->
+<section class="slide" data-ch="2">
+  <div class="lead full">
+    <p class="label">Our focus</p>
+    <h2 class="h">We ask about each team, not only about the person.</h2>
+  </div>
+  <div class="abs" style="left:92px;top:400px;width:480px">
+    <p class="mini" style="margin:0 0 16px">Most studies</p>
+    <div class="card" style="position:relative;text-align:center;padding:30px 28px">
+      <span style="display:block">Anna, three teams</span>
+      <span style="display:block;margin:6px 0 10px" class="grey">Exhaustion</span>
+      <span class="v">2.9</span><span class="grey"> out of 5</span>
+    </div>
+    <p class="p s grey" style="margin-top:22px">One score per person, averaged over all of their teams.</p>
+  </div>
+  <div class="abs" style="left:700px;top:400px;width:1130px" data-s="1">
+    <p class="mini" style="margin:0 0 6px;color:var(--red)">Our survey</p>
+    <table class="pm">
+      <tr><th>Person</th><th>Team</th><th>Workload</th><th>Support</th><th>Identification</th><th>Exhaustion</th></tr>
+      <tr class="hi"><td>Anna</td><td>Team A</td><td class="n">4.5</td><td class="n">2.0</td><td class="n">2.5</td><td class="n">4.2</td></tr>
+      <tr class="hi"><td>Anna</td><td>Team B</td><td class="n">3.0</td><td class="n">4.5</td><td class="n">4.5</td><td class="n">1.8</td></tr>
+      <tr class="hi"><td>Anna</td><td>Team C</td><td class="n">2.5</td><td class="n">3.5</td><td class="n">3.0</td><td class="n">2.6</td></tr>
+      <tr><td>Ben</td><td>Team D</td><td class="n">3.5</td><td class="n">3.0</td><td class="n">4.0</td><td class="n">2.9</td></tr>
+      <tr><td>Ben</td><td>Team E</td><td class="n">2.0</td><td class="n">4.0</td><td class="n">3.5</td><td class="n">2.1</td></tr>
+    </table>
+    <p class="p s" style="margin-top:26px">Each respondent answers the same questions for each of their teams, so we can compare teams within the same person.</p>
+    <p class="src" style="margin-top:12px">Example data. Rapp &amp; Mathieu (2019) call this the per-membership level.</p>
+  </div>
+</section>
+
+<!-- 5 · Why teams differ -->
+<section class="slide" data-ch="2">
+  <div class="lead" style="width:760px">
+    <p class="label">Why teams differ</p>
+    <h2 class="h">The same person can experience each of their teams very differently.</h2>
+    <ul class="items dash" style="margin-top:44px" data-s="1">
+      <li>Why is one team exhausting and another energizing?</li>
+      <li>Does strain in one team carry over into the next?</li>
+      <li>Why do people identify more strongly with some of their teams than with others?</li>
+      <li>What can a team leader do in their own team?</li>
+    </ul>
+    <p class="src" data-s="1">Rapp &amp; Mathieu (2019); Van de Brake (2026)</p>
+  </div>
+  <div class="drawing" style="left:880px;top:290px;width:960px;height:546px"><img src="assets/img/two_teams.webp" alt="The same employee in red, overloaded in one team and at ease in another"></div>
+</section>
+
+<!-- 6 · Research questions -->
+<section class="slide" data-ch="2">
+  <div class="lead full">
+    <p class="label">Example research questions</p>
+    <h2 class="h">You develop your own research question within this theme.</h2>
+    <div class="cols" style="margin-top:50px;gap:90px">
+      <div class="col">
+        <h3>Health</h3>
+        <p>Does support in one team protect people against a high workload in another team?</p>
+        <p>Why do people identify more strongly with some of their teams, and does this protect their well-being?</p>
+        <p>Does exhaustion from one team carry over into a person’s other teams?</p>
+      </div>
+      <div class="col">
+        <h3>Change management</h3>
+        <p>In which of their teams do people speak up with ideas for improvement, and why in those teams?</p>
+        <p>Are people more likely to take charge in a team they identify with strongly, or in a team where they have high status?</p>
+        <p>When people have a heavy workload in one team, do they put less effort into improving how their other teams work?</p>
+      </div>
+    </div>
+    <p class="p s grey" style="margin-top:22px">These examples are a starting point. Your own question can be quite different.</p>
+  </div>
+</section>
+
+<!-- 7 · Timeline -->
+<section class="slide" data-ch="3">
+  <div class="lead full">
+    <p class="label">The thesis in steps</p>
+    <h2 class="h">From research question to defense</h2>
+  </div>
+  <svg class="ink"><path data-line="110,540,1810,540" data-seed="3"></path></svg>
+  <div id="timeline"></div>
+  <div class="abs" style="left:92px;top:720px;width:1736px;display:flex;gap:70px">
+    <p class="p s" style="margin:0;flex:1" data-s="1"><b>Meetings:</b> we plan them together. We meet as a group when possible, and individually for the PE meetings and personal feedback. For each PE meeting, you hand in a part of your thesis and explain your choices. You need to pass two of PE 1 to 3, and PE 4 is compulsory.</p>
+    <p class="p s" style="margin:0;flex:1" data-s="2"><b>Submission:</b> you also upload your thesis to Brightspace for the plagiarism check. The defense with me and a co-assessor takes about 45 minutes. If you receive an extension, the latest deadline is 18 October.</p>
+  </div>
+  <p class="src abs" style="left:92px;top:945px;margin:0" data-s="2">Student’s guide Master’s thesis MSc BA 2026–2027, sections 2.2, 4.1, and 5.1</p>
+</section>
+
+<!-- 8 · The guide in brief -->
+<section class="slide" data-ch="3">
+  <div class="lead full">
+    <p class="label">The guide in brief</p>
+    <h2 class="h">What the guide asks of you and your thesis</h2>
+    <div class="grid4">
+      <div>
+        <h3>The thesis</h3>
+        <p>Article style, APA references, preferably at most 12,000 words without references and appendices.</p>
+        <p class="grey">Introduction · literature review · method · results · discussion</p>
+      </div>
+      <div>
+        <h3>Grading</h3>
+        <div class="wts"><span><b>60%</b>content</span><span><b>20%</b>process</span><span><b>15%</b>defense</span><span><b>5%</b>communication</span></div>
+        <p class="grey">To pass, you need at least a 5.5 for content and a 4.5 for the defense.</p>
+      </div>
+      <div>
+        <h3>Your own planning</h3>
+        <p>You are responsible for your own planning and deadlines. Prepare an agenda for each meeting and save small questions for that meeting.</p>
+      </div>
+      <div>
+        <h3>AI tools</h3>
+        <p>You may use AI tools for brainstorming, summarizing, language, and translation. For other uses, ask me first, and report in your method section which tool you used, for what purpose, with which prompts, and when.</p>
+      </div>
+    </div>
+    <p class="src" style="margin-top:18px">Student’s guide 2026–2027, sections 2.2, 3, 4.4, and 5.2.</p>
+  </div>
+</section>
+
+<!-- 9 · Next meeting -->
+<section class="slide" data-ch="3">
+  <div class="lead" style="width:900px">
+    <p class="label">For our next meeting</p>
+    <h2 class="h">Write one page with your research question.</h2>
+    <ul class="items" style="margin-top:44px">
+      <li data-n="1">Read the five papers and note the questions they raise for you.</li>
+      <li data-n="2">Write one page with your question or questions, why they are relevant, the main concepts, and two or three key papers.</li>
+      <li data-n="3">Send it to me at least <span class="red" style="font-weight:700">three working days</span> before the meeting.</li>
+      <li data-n="4">In the meeting, we discuss each question and choose a direction.</li>
+    </ul>
+    <p class="p s grey" style="margin-top:8px">This page is the start of your research proposal, which can be your product for PE 1.</p>
+  </div>
+  <div class="drawing" style="left:1060px;top:230px;width:770px;height:732px"><img src="assets/img/writing.webp" alt="A student in red writes one page at a desk with articles and a book"></div>
+</section>
+
+<!-- 10 · Shared dataset -->
+<section class="slide" data-ch="4">
+  <div class="lead" style="width:760px">
+    <p class="label">Collecting data together</p>
+    <h2 class="h">We collect one shared survey dataset.</h2>
+    <p class="p">Employees who work in at least two teams answer the same questions about each of their teams.</p>
+    <ul class="items dash" style="margin-top:34px">
+      <li><b>A shared core:</b> the teams, workload, support, and well-being</li>
+      <li><b>Your own part:</b> the concepts in your research question</li>
+      <li><b>One dataset:</b> everyone can use all of the data</li>
+    </ul>
+  </div>
+  <div data-s="1">
+    <div class="drawing" style="left:900px;top:250px;width:930px;height:557px"><img src="assets/img/five_groups_20.webp" alt="Five groups of four people"></div>
+    <div class="abs" style="left:900px;top:830px;width:930px;text-align:center">
+      <span class="big" style="font-size:96px">5 × 40 = 200</span>
+      <p class="p s" style="margin-top:10px">Each of you recruits at least 40 respondents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Finding respondents -->
+<section class="slide" data-ch="4">
+  <div class="lead" style="width:900px">
+    <p class="label">Finding respondents</p>
+    <h2 class="h">Start now with a list of people who work in several teams.</h2>
+    <ul class="items dash" style="margin-top:44px">
+      <li>Family, friends, fellow students, and former colleagues</li>
+      <li>LinkedIn and your professional networks</li>
+      <li>Organizations where you worked or did an internship</li>
+      <li>Check that each respondent works in <b>at least two teams</b></li>
+    </ul>
+    <p class="p s grey">Start collecting names now. We send out the survey when it is ready.</p>
+  </div>
+  <div class="drawing" style="left:1150px;top:170px;width:680px;height:792px"><img src="assets/img/recruiting.webp" alt="A student in red stands beside a family member who fills in a survey on a phone"></div>
+</section>
+
+<!-- 12 · Next steps -->
+<section class="slide" data-ch="5">
+  <div class="lead" style="width:780px">
+    <p class="label">Next steps</p>
+    <h2 class="h">Before our next meeting</h2>
+    <ul class="items" style="margin-top:44px">
+      <li data-n="1">Read the five papers</li>
+      <li data-n="2">Write one page with your research question</li>
+      <li data-n="3">Send it three working days before the meeting</li>
+      <li data-n="4">Start a list of possible respondents</li>
+    </ul>
+    <p class="p" style="margin-top:44px">Questions? <span class="red">h.j.van.de.brake@rug.nl</span></p>
+  </div>
+  <div class="drawing" style="left:900px;top:220px;width:930px;height:744px"><img src="assets/img/group.webp" alt="Five students in red and a supervisor around a table"></div>
+  <p class="abs" style="left:92px;bottom:100px;font-size:16px;color:var(--grey)">Images by OpenAI; presentation made with Claude</p>
+</section>
+
+<div id="chrome"><div id="chapter"></div><div id="rail"></div><div id="count"></div></div>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous" title="Previous (←)">‹</button><button id="next" aria-label="Next" title="Next (→)">›</button><button id="fs" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+
+<script>
+const CHAPTERS = ['', '1 · Multiple team membership', '2 · Our focus', '3 · The thesis', '4 · Collecting data together', 'Next steps'];
+const NS = 'http://www.w3.org/2000/svg';
+const stage = document.getElementById('stage');
+function rnd(seed) { let x = seed * 9301 + 49297; return () => ((x = (x * 16807) % 2147483647) / 2147483647); }
+function el(tag, props, parent) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props || {})) { if (k === 'style') Object.assign(e.style, v); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } if (parent) parent.appendChild(e); return e; }
+function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; }
+
+// smooth closed curve through slightly jittered points: a hand-drawn circle
+function wobblyCircle(cx, cy, r, seed) {
+  const R = rnd(seed), n = 14, pts = [];
+  const start = R() * Math.PI * 2;
+  for (let i = 0; i <= n + 1; i++) { const a = start + i / n * Math.PI * 2 * 1.04; const rr = r * (1 + (R() - .5) * .035); pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length - 1; i++) { const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1]; const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2; d += ` Q${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`; }
+  return d;
+}
+function wobblyLine(x1, y1, x2, y2, seed) {
+  const R = rnd(seed), n = 8; let d = `M${x1},${y1}`;
+  for (let i = 1; i <= n; i++) { const t = i / n; d += ` L${(x1 + (x2 - x1) * t).toFixed(1)},${(y1 + (y2 - y1) * t + (i < n ? (R() - .5) * 5 : 0)).toFixed(1)}`; }
+  return d;
+}
+// straight ink lines
+document.querySelectorAll('svg.ink path[data-line]').forEach(p => { const [a, b, c, d] = p.dataset.line.split(',').map(Number); p.setAttribute('d', wobblyLine(a, b, c, d, +p.dataset.seed || 1)); p.setAttribute('pathLength', 1); });
+
+// timeline: [when, what, step, kind] · kind 1 = fixed date from the guide, 2 = now
+(function () {
+  const T = document.getElementById('timeline'); if (!T) return;
+  const S = [['Now – January', 'Research question and proposal', 0, 2], ['1 February', 'Official start', 0, 1],
+             ['PE 1', 'Proposal or introduction', 1, 0], ['PE 2', 'Literature review', 1, 0], ['PE 3', 'Method and data', 1, 0], ['PE 4', 'Full draft', 1, 0],
+             ['31 May', 'Last day to ask for an extension', 2, 1], ['21 June', 'Submission', 2, 1], ['10 working days', 'I check the final version', 2, 0], ['July', 'Defense', 2, 0]];
+  const x0 = 170, x1 = 1720, y = 540;
+  S.forEach(([w, t, step, kind], i) => {
+    const x = x0 + (x1 - x0) * i / (S.length - 1);
+    const dot = el('div', { class: 'dot' + (kind === 2 ? ' red' : ''), style: { left: (x - 11) + 'px', top: (y - 11) + 'px' } }, T);
+    const up = i % 2 === 0;
+    const d = el('div', { class: 'tl' + (kind === 1 ? ' fixed' : ''), html: `<span class="when">${w}</span>${t}`, style: { left: (x - 115) + 'px', top: (up ? y - 132 : y + 34) + 'px' } }, T);
+    if (step) { dot.dataset.s = step; d.dataset.s = step; }
+  });
+})();
+
+// steps
+let SLIDES = [], STEPS = [], cur = -1;
+function build() {
+  SLIDES = [...document.querySelectorAll('.slide')];
+  STEPS = [];
+  SLIDES.forEach((s, si) => {
+    const n = Math.max(0, ...[...s.querySelectorAll('[data-s]')].map(e => +e.dataset.s || 0));
+    for (let k = 0; k <= n; k++) STEPS.push([si, k]);
+  });
+  const rail = document.getElementById('rail'); rail.innerHTML = '';
+  SLIDES.forEach(() => el('i', {}, rail));
+  const want = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(want) ? Math.max(0, STEPS.findIndex(([si]) => si === want - 1)) : (cur < 0 ? 0 : cur), { instant: true });
+}
+function go(i, opt = {}) {
+  i = Math.max(0, Math.min(STEPS.length - 1, i));
+  const [si, k] = STEPS[i], prev = cur >= 0 ? STEPS[cur] : null;
+  SLIDES.forEach((s, j) => {
+    if (j === si) { if (!prev || prev[0] !== si) { s.classList.add('jump'); s.querySelectorAll('[data-s]').forEach(e => e.classList.remove('on')); void s.offsetWidth; s.classList.remove('jump'); } s.classList.add('on'); }
+    else s.classList.remove('on');
+  });
+  const s = SLIDES[si];
+  s.querySelectorAll('[data-s]').forEach(e => { const v = +e.dataset.s; e.classList.toggle('on', v <= k); });
+  cur = i;
+  const ch = +s.dataset.ch;
+  document.getElementById('chapter').textContent = CHAPTERS[ch] || '';
+  document.getElementById('chrome').classList.toggle('hide', si === 0);
+  document.getElementById('count').textContent = (si + 1) + ' / ' + SLIDES.length;
+  [...document.getElementById('rail').children].forEach((r, j) => { r.className = j < si ? 'done' : j === si ? 'cur' : ''; });
+  history.replaceState(null, '', '#' + (si + 1));
+}
+function next() { go(cur + 1); }
+function prev() { go(cur - 1); }
+function toggleFull() { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement)?.catch?.(() => {}); else document.exitFullscreen(); }
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(STEPS.length - 1);
+  else if (e.key === 'f' || e.key === 'F') toggleFull();
+});
+let wheelLock = 0;
+addEventListener('wheel', e => { const t = Date.now(); if (t < wheelLock || Math.abs(e.deltaY) < 12) return; wheelLock = t + 650; e.deltaY > 0 ? next() : prev(); }, { passive: true });
+stage.addEventListener('click', e => { if (e.target.closest('a,button')) return; next(); });
+document.getElementById('next').onclick = next; document.getElementById('prev').onclick = prev; document.getElementById('fs').onclick = toggleFull;
+function fit() { const z = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.zoom = z; document.body.style.backgroundSize = (1536 * z) + 'px'; }
+addEventListener('resize', fit); fit();
+build();
+</script>
+</body>
+</html>
