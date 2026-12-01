@@ -345,7 +345,7 @@ dialog.photo-dialog::backdrop { background: #0c1716da; }
 .dest-guide { font-weight: 720; }
 .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
 .option-card { display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.option-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--paper); }
+.option-photos { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 3px; background: var(--paper); }
 .option-photos a { display: block; overflow: hidden; background: #dce5d8; }
 .option-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .option-photos .main { grid-column: 1 / -1; aspect-ratio: 3/2; }
@@ -1765,6 +1765,7 @@ function optionCard(o){
   const photos=stayPhotos[photoAliases[o.name]||o.name]||[];
   if(photos.length){
     const wrap=node('div','','option-photos');
+    wrap.style.setProperty('--n',String(Math.max(1,Math.min(4,photos.length-1))));
     photos.forEach((p,i)=>{
       const a=node('a','','photo-open '+(i===0?'main':'thumb')+(i>4?' extra':''));
       a.href=p.href||o.link;a.target='_blank';a.rel='noopener noreferrer';
