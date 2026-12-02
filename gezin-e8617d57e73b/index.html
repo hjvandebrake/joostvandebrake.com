@@ -825,7 +825,7 @@ function fillVoteRow(row) {
 function refreshVotes() { document.querySelectorAll('.vrow').forEach(fillVoteRow); drawBar(); if (season === 'stemmen') renderVotes(); }
 
 // De balk wordt één keer gebouwd en daarna alleen bijgewerkt, zodat een klik op "Stem opslaan" na het typen van je naam niet verloren gaat.
-let B = null;
+let B = null, saving = false;
 function buildBar() {
   const bar = el('div', 'vbar'); bar.id = 'vbar';
   const list = el('div', 'vlist'); const title = el('strong'); const chips = el('span', 'vchips'); list.append(title, chips);
@@ -846,12 +846,12 @@ function buildBar() {
   save.addEventListener('click', async () => {
     const name = nameIn.value.trim(); if (!name) { msg.textContent = 'Vul eerst je naam in.'; nameIn.focus(); return; }
     if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één reis.'; return; }
-    msg.textContent = ''; save.disabled = true; save.textContent = 'Bezig…';
+    msg.textContent = ''; saving = true; save.disabled = true; save.textContent = 'Bezig…';
     try {
       const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify({ name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') }) });
       const j = await res.json(); if (!j.ok) throw new Error(j.error || 'mislukt');
-      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); msg.textContent = 'Opgeslagen.'; refreshVotes();
-    } catch (e) { save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
+      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); saving = false; msg.textContent = 'Opgeslagen.'; refreshVotes();
+    } catch (e) { saving = false; save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
   });
   sw.addEventListener('click', () => { myName = ''; draft = ['', '', '']; setDirty(false); localStorage.removeItem('vk-name'); localStorage.removeItem('vk-draft'); nameIn.value = ''; msg.textContent = ''; refreshVotes(); nameIn.focus(); });
   return { bar, title, chips, nameIn, save, msg, sw, see };
@@ -864,7 +864,7 @@ function drawBar() {
   if (document.activeElement !== B.nameIn) B.nameIn.value = myName;
   const typed = B.nameIn.value.trim();
   const saved = !dirty && !!myName && typed === myName && votes.some(v => v.name.toLowerCase() === myName.toLowerCase());
-  if (B.save.textContent !== 'Bezig…') { B.save.textContent = saved ? 'Opgeslagen' : 'Stem opslaan'; B.save.disabled = saved; }
+  if (!saving) { B.save.textContent = saved ? 'Opgeslagen' : 'Stem opslaan'; B.save.disabled = saved; }
   if (dirty) B.msg.textContent = '';
   B.sw.hidden = !myName;
   B.see.hidden = dirty;
