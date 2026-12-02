@@ -893,7 +893,7 @@ function renderVotes() {
   }
   const per = el('div', 'vper'); per.append(el('h2', null, 'Per persoon'));
   votes.forEach(v => { const p = el('p'); p.append(el('strong', null, v.name + ': ')); p.append(document.createTextNode(v.ids.map((id, i) => id && ITEMS[id] ? (i + 1) + '. ' + ITEMS[id].name : '').filter(Boolean).join(' · ') || 'geen keuze')); per.append(p); });
-  root.append(per);
+  if (votes.length) root.append(per);
 }
 
 async function loadVotes() {
