@@ -790,6 +790,106 @@ const ext = (text, url) => { const a = el('a', null, text); a.href = url; a.targ
 const checked = (() => { const d = new Date(D.checked + 'T12:00:00'); return d.getDate() + ' ' + ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][d.getMonth()] + ' ' + d.getFullYear(); })();
 const TABS = { kerst: D.seasons.kerst.tab, mei: D.seasons.mei.tab, zomer: 'Zomer 2027', stemmen: 'Stemmen' };
 let season = 'kerst';
+// ===== Stemmen =====
+const VOTE_URL = D.voteUrl || '';
+const SEASON_NAME = { kerst: 'Kerst 2026', mei: 'Mei 2027', zomer: 'Zomer 2027' };
+const ITEMS = {};
+D.options.forEach(o => { ITEMS[o.id] = { label: o.name + ' · ' + D.dests[o.dest].name + ' · ' + SEASON_NAME[o.season], name: o.name, where: D.dests[o.dest].name, season: o.season, price: o.rows[o.primary].total, img: o.imgs[0], hash: o.season }; });
+D.proposals.forEach(p => { ITEMS['P-' + p.id] = { label: p.name + ' · ' + SEASON_NAME.zomer + ' (voorstel)', name: p.name, where: 'Voorstel', season: 'zomer', price: null, img: p.photo || D.propPhotos[p.id], hash: 'zomer' }; });
+let votes = [];
+let myName = localStorage.getItem('vk-name') || '';
+let draft = JSON.parse(localStorage.getItem('vk-draft') || 'null') || ['', '', ''];
+let dirty = localStorage.getItem('vk-dirty') === '1';
+const setDirty = v => { dirty = v; if (v) localStorage.setItem('vk-dirty', '1'); else localStorage.removeItem('vk-dirty'); };
+function picksOf(name) { const v = votes.find(x => x.name.toLowerCase() === name.toLowerCase()); const d = v ? v.ids.slice(0, 3) : []; while (d.length < 3) d.push(''); return d; }
+const POINTS = [3, 2, 1];
+
+function voteRow(id) {
+  const row = el('div', 'vrow'); row.dataset.vote = id;
+  fillVoteRow(row);
+  return row;
+}
+function fillVoteRow(row) {
+  const id = row.dataset.vote; row.replaceChildren();
+  if (!VOTE_URL) return;
+  const pick = el('div', 'vpick'); pick.append(el('span', null, 'Mijn keuze'));
+  [0, 1, 2].forEach(i => { const b = el('button', null, String(i + 1)); b.type = 'button'; b.title = 'Maak dit mijn keuze ' + (i + 1); b.setAttribute('aria-pressed', String(draft[i] === id));
+    b.addEventListener('click', () => { const was = draft[i] === id; draft = draft.map(x => x === id ? '' : x); if (!was) draft[i] = id; setDirty(true); localStorage.setItem('vk-draft', JSON.stringify(draft)); refreshVotes(); }); pick.append(b); });
+  row.append(pick);
+  const tags = el('div', 'vtags');
+  votes.forEach(v => { const r = v.ids.indexOf(id); if (r >= 0) tags.append(el('span', 'vtag r' + (r + 1), v.name + ': keuze ' + (r + 1))); });
+  row.append(tags);
+}
+function refreshVotes() { document.querySelectorAll('.vrow').forEach(fillVoteRow); drawBar(); if (season === 'stemmen') renderVotes(); }
+
+function drawBar() {
+  let bar = document.getElementById('vbar');
+  if (!VOTE_URL) { bar?.remove(); return; }
+  if (!bar) { bar = el('div', 'vbar'); bar.id = 'vbar'; document.body.append(bar); }
+  bar.replaceChildren();
+  const list = el('div', 'vlist');
+  list.append(el('strong', null, myName ? 'Stem van ' + myName : 'Jouw stem'));
+  draft.forEach((id, i) => list.append(el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'))));
+  bar.append(list);
+  const right = el('div', 'vact');
+  const nameIn = el('input'); nameIn.type = 'text'; nameIn.placeholder = 'Je naam'; nameIn.value = myName; nameIn.maxLength = 30; nameIn.setAttribute('aria-label', 'Je naam');
+  const save = el('button', 'primary', dirty ? 'Stem opslaan' : 'Opgeslagen'); save.type = 'button'; save.disabled = !dirty && !!myName;
+  nameIn.addEventListener('input', () => { save.disabled = false; save.textContent = 'Stem opslaan'; });
+  nameIn.addEventListener('change', () => { const nm = nameIn.value.trim(); if (!nm || nm === myName) return; myName = nm; localStorage.setItem('vk-name', nm);
+    if (!dirty) { draft = picksOf(nm); localStorage.setItem('vk-draft', JSON.stringify(draft)); } refreshVotes(); });
+  const msg = el('span', 'vmsg');
+  save.addEventListener('click', async () => {
+    const name = nameIn.value.trim(); if (!name) { msg.textContent = 'Vul eerst je naam in.'; nameIn.focus(); return; }
+    if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één optie.'; return; }
+    save.disabled = true; save.textContent = 'Bezig…';
+    try {
+      const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify({ name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') }) });
+      const j = await res.json(); if (!j.ok) throw new Error(j.error || 'mislukt');
+      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); refreshVotes();
+    } catch (e) { save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
+  });
+  right.append(nameIn, save, msg);
+  if (myName) { const sw = el('button', 'vswitch', 'Andere persoon'); sw.type = 'button';
+    sw.addEventListener('click', () => { myName = ''; draft = ['', '', '']; setDirty(false); localStorage.removeItem('vk-name'); localStorage.removeItem('vk-draft'); refreshVotes(); document.querySelector('#vbar input')?.focus(); }); right.append(sw); }
+  if (!dirty) { const ch = el('a', 'vsee', 'Bekijk de stand'); ch.href = '#stemmen'; right.append(ch); }
+  bar.append(right);
+}
+
+function renderVotes() {
+  const root = $('season-root'); root.replaceChildren();
+  const head = el('div', 's-head'); const l = el('div');
+  l.append(el('h1', null, 'Stemmen'), el('div', 'when', 'Eén vakantie, vier stemmen'),
+    el('p', 'intro', 'Kies bij de reizen jouw keuze 1, 2 en 3, over alle seizoenen heen, en sla je stem op met je naam. Je kunt je stem later nog aanpassen.'));
+  const box = el('div', 'howto'); box.innerHTML = '<strong>Zo telt het.</strong> Keuze 1 is 3 punten, keuze 2 is 2 punten en keuze 3 is 1 punt. De optie met de meeste punten staat bovenaan.';
+  head.append(l, box); root.append(head);
+  if (!VOTE_URL) { root.append(el('p', 'empty2', 'Stemmen is nog niet aangezet.')); return; }
+  if (!votes.length) { root.append(el('p', 'empty2', 'Er is nog niet gestemd.')); }
+  const score = {};
+  votes.forEach(v => v.ids.forEach((id, i) => { if (!id || !ITEMS[id]) return; (score[id] = score[id] || { pts: 0, by: [] }).pts += POINTS[i]; score[id].by.push(v.name + ' (' + (i + 1) + ')'); }));
+  const ranked = Object.entries(score).sort((a, b) => b[1].pts - a[1].pts);
+  if (ranked.length) {
+    const t = el('table', 'vtable'); t.innerHTML = '<thead><tr><th></th><th>Optie</th><th>Wanneer</th><th>Punten</th><th>Gekozen door</th></tr></thead>';
+    const tb = el('tbody');
+    ranked.forEach(([id, s], i) => { const it = ITEMS[id]; const tr = el('tr');
+      const c0 = el('td'); if (it.img) { const im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy'; c0.append(im); }
+      const c1 = el('td'); const a = el('a', null, it.name); a.href = '#' + it.hash; c1.append(a, el('div', 'sub', it.where + (it.price ? ' · ' + eur(it.price) : '')));
+      tr.append(c0, c1, el('td', null, SEASON_NAME[it.season]), el('td', 'pts', String(s.pts)), el('td', null, s.by.join(', '))); tb.append(tr); });
+    t.append(tb); root.append(t);
+  }
+  const per = el('div', 'vper'); per.append(el('h2', null, 'Per persoon'));
+  votes.forEach(v => { const p = el('p'); p.append(el('strong', null, v.name + ': ')); p.append(document.createTextNode(v.ids.map((id, i) => id && ITEMS[id] ? (i + 1) + '. ' + ITEMS[id].name : '').filter(Boolean).join(' · ') || 'geen keuze')); per.append(p); });
+  root.append(per);
+}
+
+async function loadVotes() {
+  if (!VOTE_URL) return;
+  try { const j = await (await fetch(VOTE_URL)).json(); votes = j.votes || [];
+    if (myName && !dirty && votes.some(v => v.name.toLowerCase() === myName.toLowerCase())) { draft = picksOf(myName); localStorage.setItem('vk-draft', JSON.stringify(draft)); }
+  } catch (e) { /* stemmen tijdelijk niet beschikbaar */ }
+  refreshVotes();
+}
+drawBar(); loadVotes();
+
 
 function tripLink(o, r) {
   if (o.provider === 'TUI') return o.tuiLink;
@@ -980,105 +1080,6 @@ dialog?.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preven
 dialog?.addEventListener('close', () => { dialog.querySelector('img').removeAttribute('src'); ret?.focus(); });
 
 
-// ===== Stemmen =====
-const VOTE_URL = D.voteUrl || '';
-const SEASON_NAME = { kerst: 'Kerst 2026', mei: 'Mei 2027', zomer: 'Zomer 2027' };
-const ITEMS = {};
-D.options.forEach(o => { ITEMS[o.id] = { label: o.name + ' · ' + D.dests[o.dest].name + ' · ' + SEASON_NAME[o.season], name: o.name, where: D.dests[o.dest].name, season: o.season, price: o.rows[o.primary].total, img: o.imgs[0], hash: o.season }; });
-D.proposals.forEach(p => { ITEMS['P-' + p.id] = { label: p.name + ' · ' + SEASON_NAME.zomer + ' (voorstel)', name: p.name, where: 'Voorstel', season: 'zomer', price: null, img: p.photo || D.propPhotos[p.id], hash: 'zomer' }; });
-let votes = [];
-let myName = localStorage.getItem('vk-name') || '';
-let draft = JSON.parse(localStorage.getItem('vk-draft') || 'null') || ['', '', ''];
-let dirty = localStorage.getItem('vk-dirty') === '1';
-const setDirty = v => { dirty = v; if (v) localStorage.setItem('vk-dirty', '1'); else localStorage.removeItem('vk-dirty'); };
-function picksOf(name) { const v = votes.find(x => x.name.toLowerCase() === name.toLowerCase()); const d = v ? v.ids.slice(0, 3) : []; while (d.length < 3) d.push(''); return d; }
-const POINTS = [3, 2, 1];
-
-function voteRow(id) {
-  const row = el('div', 'vrow'); row.dataset.vote = id;
-  fillVoteRow(row);
-  return row;
-}
-function fillVoteRow(row) {
-  const id = row.dataset.vote; row.replaceChildren();
-  if (!VOTE_URL) return;
-  const pick = el('div', 'vpick'); pick.append(el('span', null, 'Mijn keuze'));
-  [0, 1, 2].forEach(i => { const b = el('button', null, String(i + 1)); b.type = 'button'; b.title = 'Maak dit mijn keuze ' + (i + 1); b.setAttribute('aria-pressed', String(draft[i] === id));
-    b.addEventListener('click', () => { const was = draft[i] === id; draft = draft.map(x => x === id ? '' : x); if (!was) draft[i] = id; setDirty(true); localStorage.setItem('vk-draft', JSON.stringify(draft)); refreshVotes(); }); pick.append(b); });
-  row.append(pick);
-  const tags = el('div', 'vtags');
-  votes.forEach(v => { const r = v.ids.indexOf(id); if (r >= 0) tags.append(el('span', 'vtag r' + (r + 1), v.name + ': keuze ' + (r + 1))); });
-  row.append(tags);
-}
-function refreshVotes() { document.querySelectorAll('.vrow').forEach(fillVoteRow); drawBar(); if (season === 'stemmen') renderVotes(); }
-
-function drawBar() {
-  let bar = document.getElementById('vbar');
-  if (!VOTE_URL) { bar?.remove(); return; }
-  if (!bar) { bar = el('div', 'vbar'); bar.id = 'vbar'; document.body.append(bar); }
-  bar.replaceChildren();
-  const list = el('div', 'vlist');
-  list.append(el('strong', null, myName ? 'Stem van ' + myName : 'Jouw stem'));
-  draft.forEach((id, i) => list.append(el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'))));
-  bar.append(list);
-  const right = el('div', 'vact');
-  const nameIn = el('input'); nameIn.type = 'text'; nameIn.placeholder = 'Je naam'; nameIn.value = myName; nameIn.maxLength = 30; nameIn.setAttribute('aria-label', 'Je naam');
-  const save = el('button', 'primary', dirty ? 'Stem opslaan' : 'Opgeslagen'); save.type = 'button'; save.disabled = !dirty && !!myName;
-  nameIn.addEventListener('input', () => { save.disabled = false; save.textContent = 'Stem opslaan'; });
-  nameIn.addEventListener('change', () => { const nm = nameIn.value.trim(); if (!nm || nm === myName) return; myName = nm; localStorage.setItem('vk-name', nm);
-    if (!dirty) { draft = picksOf(nm); localStorage.setItem('vk-draft', JSON.stringify(draft)); } refreshVotes(); });
-  const msg = el('span', 'vmsg');
-  save.addEventListener('click', async () => {
-    const name = nameIn.value.trim(); if (!name) { msg.textContent = 'Vul eerst je naam in.'; nameIn.focus(); return; }
-    if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één optie.'; return; }
-    save.disabled = true; save.textContent = 'Bezig…';
-    try {
-      const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify({ name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') }) });
-      const j = await res.json(); if (!j.ok) throw new Error(j.error || 'mislukt');
-      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); refreshVotes();
-    } catch (e) { save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
-  });
-  right.append(nameIn, save, msg);
-  if (myName) { const sw = el('button', 'vswitch', 'Andere persoon'); sw.type = 'button';
-    sw.addEventListener('click', () => { myName = ''; draft = ['', '', '']; setDirty(false); localStorage.removeItem('vk-name'); localStorage.removeItem('vk-draft'); refreshVotes(); document.querySelector('#vbar input')?.focus(); }); right.append(sw); }
-  if (!dirty) { const ch = el('a', 'vsee', 'Bekijk de stand'); ch.href = '#stemmen'; right.append(ch); }
-  bar.append(right);
-}
-
-function renderVotes() {
-  const root = $('season-root'); root.replaceChildren();
-  const head = el('div', 's-head'); const l = el('div');
-  l.append(el('h1', null, 'Stemmen'), el('div', 'when', 'Eén vakantie, vier stemmen'),
-    el('p', 'intro', 'Kies bij de reizen jouw keuze 1, 2 en 3, over alle seizoenen heen, en sla je stem op met je naam. Je kunt je stem later nog aanpassen.'));
-  const box = el('div', 'howto'); box.innerHTML = '<strong>Zo telt het.</strong> Keuze 1 is 3 punten, keuze 2 is 2 punten en keuze 3 is 1 punt. De optie met de meeste punten staat bovenaan.';
-  head.append(l, box); root.append(head);
-  if (!VOTE_URL) { root.append(el('p', 'empty2', 'Stemmen is nog niet aangezet.')); return; }
-  if (!votes.length) { root.append(el('p', 'empty2', 'Er is nog niet gestemd.')); }
-  const score = {};
-  votes.forEach(v => v.ids.forEach((id, i) => { if (!id || !ITEMS[id]) return; (score[id] = score[id] || { pts: 0, by: [] }).pts += POINTS[i]; score[id].by.push(v.name + ' (' + (i + 1) + ')'); }));
-  const ranked = Object.entries(score).sort((a, b) => b[1].pts - a[1].pts);
-  if (ranked.length) {
-    const t = el('table', 'vtable'); t.innerHTML = '<thead><tr><th></th><th>Optie</th><th>Wanneer</th><th>Punten</th><th>Gekozen door</th></tr></thead>';
-    const tb = el('tbody');
-    ranked.forEach(([id, s], i) => { const it = ITEMS[id]; const tr = el('tr');
-      const c0 = el('td'); if (it.img) { const im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy'; c0.append(im); }
-      const c1 = el('td'); const a = el('a', null, it.name); a.href = '#' + it.hash; c1.append(a, el('div', 'sub', it.where + (it.price ? ' · ' + eur(it.price) : '')));
-      tr.append(c0, c1, el('td', null, SEASON_NAME[it.season]), el('td', 'pts', String(s.pts)), el('td', null, s.by.join(', '))); tb.append(tr); });
-    t.append(tb); root.append(t);
-  }
-  const per = el('div', 'vper'); per.append(el('h2', null, 'Per persoon'));
-  votes.forEach(v => { const p = el('p'); p.append(el('strong', null, v.name + ': ')); p.append(document.createTextNode(v.ids.map((id, i) => id && ITEMS[id] ? (i + 1) + '. ' + ITEMS[id].name : '').filter(Boolean).join(' · ') || 'geen keuze')); per.append(p); });
-  root.append(per);
-}
-
-async function loadVotes() {
-  if (!VOTE_URL) return;
-  try { const j = await (await fetch(VOTE_URL)).json(); votes = j.votes || [];
-    if (myName && !dirty && votes.some(v => v.name.toLowerCase() === myName.toLowerCase())) { draft = picksOf(myName); localStorage.setItem('vk-draft', JSON.stringify(draft)); }
-  } catch (e) { /* stemmen tijdelijk niet beschikbaar */ }
-  refreshVotes();
-}
-drawBar(); loadVotes();
 </script>
 </body>
 </html>
