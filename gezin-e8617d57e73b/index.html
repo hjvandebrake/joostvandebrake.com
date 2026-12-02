@@ -548,6 +548,8 @@ body { padding-bottom: 76px; }
 .vper { margin-top: 22px; }
 .vper p { margin: .35em 0; }
 @media (max-width: 600px) { .vtable th:nth-child(3), .vtable td:nth-child(3) { display: none !important; } .vact input { width: 7.5rem; } body { padding-bottom: 120px; } }
+.vchips { display: contents; }
+.vact [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -822,37 +824,50 @@ function fillVoteRow(row) {
 }
 function refreshVotes() { document.querySelectorAll('.vrow').forEach(fillVoteRow); drawBar(); if (season === 'stemmen') renderVotes(); }
 
-function drawBar() {
-  let bar = document.getElementById('vbar');
-  if (!VOTE_URL) { bar?.remove(); return; }
-  if (!bar) { bar = el('div', 'vbar'); bar.id = 'vbar'; document.body.append(bar); }
-  bar.replaceChildren();
-  const list = el('div', 'vlist');
-  list.append(el('strong', null, myName ? 'Stem van ' + myName : 'Jouw stem'));
-  draft.forEach((id, i) => list.append(el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'))));
-  bar.append(list);
+// De balk wordt één keer gebouwd en daarna alleen bijgewerkt, zodat een klik op "Stem opslaan" na het typen van je naam niet verloren gaat.
+let B = null;
+function buildBar() {
+  const bar = el('div', 'vbar'); bar.id = 'vbar';
+  const list = el('div', 'vlist'); const title = el('strong'); const chips = el('span', 'vchips'); list.append(title, chips);
   const right = el('div', 'vact');
-  const nameIn = el('input'); nameIn.type = 'text'; nameIn.placeholder = 'Je naam'; nameIn.value = myName; nameIn.maxLength = 30; nameIn.setAttribute('aria-label', 'Je naam');
-  const save = el('button', 'primary', dirty ? 'Stem opslaan' : 'Opgeslagen'); save.type = 'button'; save.disabled = !dirty && !!myName;
-  nameIn.addEventListener('input', () => { save.disabled = false; save.textContent = 'Stem opslaan'; });
-  nameIn.addEventListener('change', () => { const nm = nameIn.value.trim(); if (!nm || nm === myName) return; myName = nm; localStorage.setItem('vk-name', nm);
-    if (!dirty) { draft = picksOf(nm); localStorage.setItem('vk-draft', JSON.stringify(draft)); } refreshVotes(); });
+  const nameIn = el('input'); nameIn.type = 'text'; nameIn.placeholder = 'Je naam'; nameIn.maxLength = 30; nameIn.setAttribute('aria-label', 'Je naam');
+  const save = el('button', 'primary'); save.type = 'button';
   const msg = el('span', 'vmsg');
+  const sw = el('button', 'vswitch', 'Andere persoon'); sw.type = 'button';
+  const see = el('a', 'vsee', 'Bekijk de stand'); see.href = '#stemmen';
+  right.append(nameIn, save, msg, sw, see); bar.append(list, right); document.body.append(bar);
+  nameIn.addEventListener('input', () => { msg.textContent = ''; save.disabled = false; save.textContent = 'Stem opslaan'; });
+  nameIn.addEventListener('change', () => {
+    const nm = nameIn.value.trim(); if (!nm || nm === myName) return;
+    myName = nm; localStorage.setItem('vk-name', nm);
+    if (!dirty && votes.some(v => v.name.toLowerCase() === nm.toLowerCase())) { draft = picksOf(nm); localStorage.setItem('vk-draft', JSON.stringify(draft)); }
+    refreshVotes();
+  });
   save.addEventListener('click', async () => {
     const name = nameIn.value.trim(); if (!name) { msg.textContent = 'Vul eerst je naam in.'; nameIn.focus(); return; }
-    if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één optie.'; return; }
-    save.disabled = true; save.textContent = 'Bezig…';
+    if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één reis.'; return; }
+    msg.textContent = ''; save.disabled = true; save.textContent = 'Bezig…';
     try {
       const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify({ name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') }) });
       const j = await res.json(); if (!j.ok) throw new Error(j.error || 'mislukt');
-      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); refreshVotes();
+      myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); msg.textContent = 'Opgeslagen.'; refreshVotes();
     } catch (e) { save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
   });
-  right.append(nameIn, save, msg);
-  if (myName) { const sw = el('button', 'vswitch', 'Andere persoon'); sw.type = 'button';
-    sw.addEventListener('click', () => { myName = ''; draft = ['', '', '']; setDirty(false); localStorage.removeItem('vk-name'); localStorage.removeItem('vk-draft'); refreshVotes(); document.querySelector('#vbar input')?.focus(); }); right.append(sw); }
-  if (!dirty) { const ch = el('a', 'vsee', 'Bekijk de stand'); ch.href = '#stemmen'; right.append(ch); }
-  bar.append(right);
+  sw.addEventListener('click', () => { myName = ''; draft = ['', '', '']; setDirty(false); localStorage.removeItem('vk-name'); localStorage.removeItem('vk-draft'); nameIn.value = ''; msg.textContent = ''; refreshVotes(); nameIn.focus(); });
+  return { bar, title, chips, nameIn, save, msg, sw, see };
+}
+function drawBar() {
+  if (!VOTE_URL) { document.getElementById('vbar')?.remove(); return; }
+  if (!B) B = buildBar();
+  B.title.textContent = myName ? 'Stem van ' + myName : 'Jouw stem';
+  B.chips.replaceChildren(...draft.map((id, i) => el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'))));
+  if (document.activeElement !== B.nameIn) B.nameIn.value = myName;
+  const typed = B.nameIn.value.trim();
+  const saved = !dirty && !!myName && typed === myName && votes.some(v => v.name.toLowerCase() === myName.toLowerCase());
+  if (B.save.textContent !== 'Bezig…') { B.save.textContent = saved ? 'Opgeslagen' : 'Stem opslaan'; B.save.disabled = saved; }
+  if (dirty) B.msg.textContent = '';
+  B.sw.hidden = !myName;
+  B.see.hidden = dirty;
 }
 
 function renderVotes() {
