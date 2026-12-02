@@ -1,7 +1,8 @@
-/* AI in research at FEB: interactive version 4 in the ink-on-paper look (30 November 2026).
-   The presentation has five numbered parts and a conclusion; each part opens with a divider. The title slide lets the
-   viewer choose the full presentation or a short version, which selects steps from the full one (see CUTS below);
-   the address then ends in ?short.
+/* AI in research at FEB: interactive version 6 in the ink-on-paper look (2 December 2026).
+   One presentation in six numbered parts and a conclusion; each part opens with a divider. The survey results come
+   before the tensions, each tension ends with the proposal and the recommendations that the Faculty Board decides on,
+   part 5 adds the coordinator, the costs, the funding, and a timeline with all fifteen recommendations, and part 6 looks
+   at the years after 2027.
    Each composition (comp) declares its steps; set(k) puts every element into its state for step k. A step forward builds
    that state; a step back or a jump fades calmly to it (the .calm class), so that moving both ways behaves the same.
    Text fades in whole blocks. Bars reveal a fixed watercolour texture at one constant speed. */
@@ -29,6 +30,8 @@ function on(e, v = true) { if (e) e.classList.toggle('on', !!v); }
 const fmt = n => n.toFixed(1), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rich = t => esc(t).replace(/\*([^*]+)\*/g, '<span class="red">$1</span>');
+/* the numbers of the recommendations in a decision line are red, so that they match the timeline */
+const decide = t => { const [a, b] = t.split(' in Table'); return esc(a).replace(/\d+/g, '<span class="red">$&</span>') + (b != null ? ' in Table' + esc(b) : ''); };
 
 function wobble(pts, seed, amp = 1.0) {
   const r = rnd(seed); let d = '';
@@ -83,6 +86,18 @@ function Slip(parent, q, who, width, rot, seed) {
   h('div', { class: 'q', text: '“' + q + '”' }, e); h('div', { class: 'who', text: who }, e);
   return e;
 }
+/* numbered columns under thin ink rules (the coordinator’s tasks, the funding, the strategic questions); each element
+   keeps its entrance delay in data-d, so that a later step can dim the columns at once */
+function Columns(c, g, items, y, w, gap, d0, dd, seed) {
+  return items.flatMap((t, i) => {
+    const x = 92 + i * (w + gap), e = h('div', { class: 'part task' }, c.el); pos(e, x, y + 18, w);
+    h('div', { class: 'num', text: String(i + 1) }, e); h('div', { class: 'body', text: t }, e);
+    const rule = Ink(g, [[x, y], [x + w, y]], seed + i, 'thin');
+    e.dataset.d = d0 + .2 + i * dd; rule.dataset.d = d0 + i * dd;
+    return [rule, e];
+  });
+}
+const keepDelay = (els, fresh) => els.forEach(x => { x.style.transitionDelay = fresh ? x.dataset.d + 's' : '0s'; });
 
 /* ---------- compositions ---------- */
 const COMPS = [];
@@ -129,7 +144,7 @@ function Ring(c, words, d0) {
   return [ring, ...labs];
 }
 
-/* title: the researcher without direction */
+/* title: the researcher without direction, and one button to start */
 {
   const c = Comp('title', '', 1, { notes: [N('0')] });
   const d = Drawing(c.el, 'n9_lost_a', 220, -40, 1700);
@@ -138,11 +153,8 @@ function Ring(c, words, d0) {
     T(c.el, 92, 600, 560, 'p', B('0').small, { delay: 1.8 }),
     T(c.el, 92, 730, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 2.3 }),
     T(c.el, 92, 994, 1000, 'hint', B('0').extra[0], { delay: 3.2 })];
-  /* the choice between the full presentation and the short version */
-  B('0').choices.forEach((label, i) => {
-    const b = delay(h('button', { class: 'btn choice', text: label }, c.el), 2.6 + i * .25); pos(b, 92, 830 + i * 72);
-    b.onclick = ev => { ev.stopPropagation(); choose(i ? 'short' : 'full'); }; t1.push(b);
-  });
+  const b = delay(h('button', { class: 'btn start', text: B('0').button }, c.el), 2.6); pos(b, 92, 850);
+  b.onclick = ev => { ev.stopPropagation(); go(1); }; t1.push(b);
   c.set = () => { on(d.el); t1.forEach(x => on(x)); };
 }
 
@@ -160,7 +172,7 @@ Divider(1, '1.0');
   c.set = k => { on(d.el); on(lab[0], k === 0); on(lab[1], k === 1); q1.forEach(x => on(x, k === 0)); q2.forEach(x => on(x, k === 1)); ring.forEach(x => on(x, k === 1)); on(d.red.all, k === 1); };
 }
 
-/* part 2: what the survey shows */
+/* part 2: how researchers at FEB use AI, how they get access to it, and what concerns them */
 Divider(2, '2.0');
 {
   const c = Comp('survey', PARTS[1], 1, { notes: [N('2.1')] });
@@ -184,7 +196,7 @@ Divider(2, '2.0');
   const DX = 385, DY = 330, DW = 1150;
   const d = Drawing(c.el, 'stats_tasks', DX, DY, DW, { a: 'inset(0 65.5% 0 0)', b: 'inset(0 34% 0 34.5%)', c: 'inset(0 0 0 66%)' });
   const els = [T(c.el, 92, 196, 900, 'label', 'The research cycle', { delay: .2 }),
-    T(c.el, 92, 236, 1700, 'h m', 'Researchers use AI most for *programming* and least for theory.', { delay: .4 }),
+    T(c.el, 92, 236, 1700, 'h m', B('2.2').headline.replace('programming', '*programming*'), { delay: .4 }),
     T(c.el, 92, 302, 1200, 'p s grey', B('2.2').small, { delay: 1.2, size: 24 })];
   const g = chartSvg(c.el), base = 566, pxp = 2.9;
   const bl = Ink(g, [[DX + 30, base], [DX + DW - 40, base]], 5); delay(bl, 1.8); els.push(bl);
@@ -197,81 +209,13 @@ Divider(2, '2.0');
   });
   c.set = () => { on(d.el); els.forEach(x => on(x)); };
 }
-
-/* a faint miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”), so that the
-   speaker can say that the faculty already teaches this; it is meant to be barely visible (Joost, 1 December 2026) */
-function Grid2(parent, x, y, w) {
-  const e = h('div', { class: 't grid2' }, parent); pos(e, x, y, w);
-  h('div', { class: 'g2cap', text: 'Workshop for PhD candidates' }, e);
-  const g = h('div', { class: 'g2' }, e);
-  [['', ''], ['You cannot yet judge the output', 'g2c'], ['You can judge the output', 'g2c'],
-   ['Core skill for you', 'g2r'], ['Learn it yourself first', 'g2q'], ['Work with AI, stay in the lead', 'g2q g2v'],
-   ['Not a core skill', 'g2r g2ink'], ['Risk: errors you will not see', 'g2q g2h red'], ['Delegate and check', 'g2q g2v g2h']]
-    .forEach(([t, cls]) => h('div', { class: cls, html: t ? '<span>' + esc(t) + '</span>' : '' }, g));
-  return e;
-}
-
-/* part 3: four tensions. Overview, then each tension with the drawing on the right and the text column on the left */
-Divider(3, '3.0');
+/* paying for AI tools */
 {
-  const TN = [['t1l_adapt', '3.2'], ['t2o_delegate', '3.3'], ['t3f_learn', '3.4'], ['t4d_sovereign', '3.5']];
-  const HL = { '3.2': [[0], [1], [1], [2]], '3.3': [[0, 1], [2], [3], [4]], '3.4': [[0], [1], [1, 2], [3]], '3.5': [[0, 1], [2], [3], [4]] };
-  const notes = [N('3.1')]; TN.forEach(([, b]) => HL[b].forEach(hl => notes.push(N(b, hl)))); notes.push(N('3.6'));
-  const c = Comp('tensions', PARTS[2], 18, { notes });
-  const CW = 560, VIS = .25, cell = i => { const col = i % 2, row = Math.floor(i / 2), bx = 680 + col * 620, by = 236 + row * 364; return [bx, by - VIS * CW * 2 / 3, CW, by]; };
-  const ZX = 900, ZW = 960, ZY = 236 - VIS * ZW * 2 / 3;
-  const dr = TN.map(([n], i) => { const [x, y, w] = cell(i), d = Drawing(c.el, n, x, y, w, { l: 'inset(0 50% 0 0)', r: 'inset(0 0 0 50%)' }); d.el.style.clipPath = `inset(${VIS * 100}% 0 0 0)`; return d; });
-  const names = TN.map(([, b], i) => { const [x, , w, by] = cell(i), t = T(c.el, x, by + (1 - VIS) * CW * 2 / 3 + 12, w, 'p', '', { delay: .8 + i * .3, align: 'center' }); t.innerHTML = vs(B(b).headline); t.style.fontWeight = '700'; return t; });
-  const ov = Stack(c.el, 92, 236, 520), ovEls = [St(ov, 'label', 'Four tensions', { delay: .2 }), St(ov, 'h m', B('3.1').headline.replace('four tensions', '*four tensions*'), { delay: .4, mt: 18 }), St(ov, 'p s', B('3.1').small, { delay: 1.4, mt: 30 })];
-  const en = Stack(c.el, 92, 236, 520), enEls = [St(en, 'label', 'Four tensions', { delay: 0 }), St(en, 'h m', B('3.6').headline.replace('on their own', '*on their own*'), { delay: .4, mt: 18 }), St(en, 'p s', B('3.6').small, { delay: 1.4, mt: 30 })];
-  const cols = TN.map(([, b], i) => {
-    const bt = B(b), st = Stack(c.el, 92, 236, 740);
-    const lab = St(st, 'label', `Tension ${i + 1} of 4`), title = St(st, 'h', '', { mt: 14 }); title.innerHTML = vs(bt.headline);
-    const def = St(st, 'p', bt.def, { mt: 22 });
-    const side = (l, t) => { const e = St(st, 'side', '', { mt: 34 }); h('div', { class: 'mini', text: l }, e); h('div', { class: 'stxt', html: rich(markNum(t)) }, e); return e; };
-    const A = side(bt.left_label, bt.left), Bs = side(bt.right_label, bt.right);
-    const ps = Stack(c.el, ZX, 768, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
-    const P = [pl, pp];
-    if (b === '3.4') { ps.style.width = '690px'; P.push(Grid2(c.el, 1598, 792, 230)); }    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
-    return { head: [lab, title, def], A, B: Bs, P };
-  });
-  const tOf = k => (k >= 1 && k <= 16 ? Math.floor((k - 1) / 4) : -1);
-  const place = (i, z) => { if (z) dr[i].place(ZX, ZY, ZW); else { const [x, y, w] = cell(i); dr[i].place(x, y, w); } };
-  c.set = (k, mode, prev) => {
-    c.clear();
-    const t = tOf(k), sub = t >= 0 ? (k - 1) % 4 : -1, overview = t < 0, prevT = tOf(prev);
-    const newT = mode === 'build' && t >= 0 && t !== prevT, hop = newT && prevT >= 0;      // entering a tension; from one tension to the next
-    const enter = newT ? (hop ? 3.4 : 1.8) : .25;                                            // text waits until the drawing has arrived
-    ovEls.forEach(x => on(x, k === 0)); enEls.forEach(x => on(x, k === 17)); names.forEach(n => on(n, overview));
-    cols.forEach((o, i) => {
-      const me = i === t;
-      o.head.forEach((x, j) => { if (me && newT) delay(x, enter + j * .35); on(x, me); });
-      const late = me && newT ? enter + 1.2 : .25;      // a short version shows the sides and the proposal in one step, one after another
-      delay(o.A, late); delay(o.B, late + (newT ? .9 : 0)); o.P.forEach((x, j) => delay(x, late + (newT ? 1.8 : 0) + j * .3));
-      on(o.A, me && sub >= 1); o.A.classList.toggle('dim', me && sub === 2 && !newT); on(o.B, me && sub >= 2); o.P.forEach(x => on(x, me && sub === 3));
-    });
-    dr.forEach((d, i) => {
-      const all = k === 17; on(d.red.l, all || (i === t && sub >= 1)); on(d.red.r, all || (i === t && sub >= 2));
-      d.red.l.classList.toggle('dim', i === t && sub === 2);    // the first side steps back while the other side speaks
-      d.red.l.style.transitionDelay = d.red.r.style.transitionDelay = all ? (.3 + i * .3) + 's' : '0s';
-      d.el.style.transitionDelay = (prev < 0 && mode === 'build') ? (.4 + i * .35) + 's' : '0s';
-    });
-    const apply = () => dr.forEach((d, i) => { on(d.el, overview || i === t); place(i, i === t); });
-    if (hop) {      // back to the overview, then into the next tension
-      dr.forEach((d, i) => { d.el.classList.add('quick'); on(d.el); place(i, false); });
-      c.later(apply, 1.6);
-    } else { dr.forEach(d => d.el.classList.toggle('quick', prev >= 0)); apply(); }
-  };
-}
-
-/* part 4: access to AI tools */
-Divider(4, '4.0');
-{
-  const c = Comp('pay', PARTS[3], 1, { notes: [N('4.1')] });
+  const c = Comp('pay', PARTS[1], 1, { notes: [N('2.3')] });
   const g = chartSvg(c.el), x0 = 520, pxp = 11;
   const els = [T(c.el, 92, 250, 900, 'label', 'Paying for AI tools', { delay: .2 }),
-    T(c.el, 92, 292, 1300, 'h', 'Most researchers pay for AI with their *own money*.', { delay: .4 }),
-    T(c.el, 92, 430, 900, 'p s grey', B('4.1').small, { delay: 1.1, size: 24 })];
+    T(c.el, 92, 292, 1300, 'h', B('2.3').headline.replace('own money', '*own money*'), { delay: .4 }),
+    T(c.el, 92, 430, 900, 'p s grey', B('2.3').small, { delay: 1.1, size: 24 })];
   const ax = Ink(g, [[x0, 500], [x0, 840]], 8); delay(ax, 1.5); els.push(ax);
   let t0 = 2.0, lastV = 0;
   [['Own money', 68, 'PhD candidates 77%'], ['Research budget or grant', 10], ['University licence', 20]].forEach(([name, v, extra], i) => {
@@ -285,7 +229,7 @@ Divider(4, '4.0');
 }
 /* many voices: the approved quote scene */
 {
-  const c = Comp('voices', PARTS[3], 1, { notes: [N('4.2')] });
+  const c = Comp('voices', PARTS[1], 1, { notes: [N('2.4')] });
   const CX = 478, CY = 376, CW = 1044.5, CH = CW * 2 / 3;
   const d = Drawing(c.el, 'crowd30b', CX, CY, CW, {});
   const figs = (D.crowd || []).map(b => { const im = h('img', { src: `${AS}assets/img/crowd_r${String(b.i).padStart(2, '0')}.webp`, class: 'r fig', alt: '' }, d.el); Object.assign(im.style, { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }); return im; });
@@ -313,11 +257,11 @@ Divider(4, '4.0');
 }
 /* Mistral */
 {
-  const c = Comp('mistral', PARTS[3], 1, { notes: [N('4.3')] });
+  const c = Comp('mistral', PARTS[1], 1, { notes: [N('2.5')] });
   const g = chartSvg(c.el), x0 = 330, pxp = 7.2;
   const els = [T(c.el, 92, 250, 800, 'label', 'Mistral', { delay: .2 }),
     T(c.el, 92, 292, 880, 'h', 'Few researchers use *Mistral Vibe*, which is the AI tool that the university offers.', { delay: .4 }),
-    T(c.el, 92, 512, 700, 'p s grey', B('4.3').small, { delay: 1.1, size: 24 })];
+    T(c.el, 92, 512, 700, 'p s grey', B('2.5').small, { delay: 1.1, size: 24 })];
   const ax = Ink(g, [[x0, 570], [x0, 900]], 8); delay(ax, 1.5); els.push(ax);
   let t0 = 2.0, last = 0, lastV = 0;
   [['ChatGPT', 70], ['Claude', 68], ['Mistral Vibe', 21]].forEach(([name, v], i) => {
@@ -331,8 +275,8 @@ Divider(4, '4.0');
 }
 /* an independent index: why respondents want the leading models */
 {
-  const c = Comp('bench', PARTS[3], 1, { notes: [N('4.4')] });
-  const g = chartSvg(c.el), base = 770, pxp = 6.8, bt = B('4.4');
+  const c = Comp('bench', PARTS[1], 1, { notes: [N('2.6')] });
+  const g = chartSvg(c.el), base = 770, pxp = 6.8, bt = B('2.6');
   const st = Stack(c.el, 92, 236, 760);
   const els = [St(st, 'label', 'An independent index', { delay: .2 }), St(st, 'h m', bt.headline.replace('lags far behind', '*lags far behind*'), { delay: .4, mt: 18 }), St(st, 'p s', bt.small, { delay: 1.2, mt: 26 })];
   const col = h('div', { class: 'col' }, st); col.style.position = 'relative'; col.style.marginTop = '34px';
@@ -348,20 +292,110 @@ Divider(4, '4.0');
   D.quotes.bench.forEach((q, i) => els.push(delay(Slip(col, q.q, q.who, 640, [-1.0, .8][i], 140 + i), last + .3 + i * 1.3)));
   c.set = () => els.forEach(x => on(x));
 }
-/* shadow IT: a smaller drawing beside the three risks */
+/* the concerns that respondents chose most often: each concern above its bar, so that long names stay on one line */
 {
-  const c = Comp('shadow', PARTS[3], 1, { notes: [N('4.5')] });
-  const bt = B('4.5'), d = Drawing(c.el, 'n2_shadow', 560, 150, 1300);
-  const els = [T(c.el, 92, 250, 700, 'label', 'Shadow IT', { delay: .2 }),
-    T(c.el, 92, 292, 720, 'h', 'Private subscriptions put research data *at risk* and make access unequal.', { delay: .4 })];
-  [bt.small, ...bt.extra].forEach((r, i) => els.push(T(c.el, 92, 548 + i * 124, 60, 'big', String(i + 1), { delay: 2.4 + i * 1.6, size: 46 }), T(c.el, 152, 554 + i * 124, 620, 'p s', r, { delay: 2.4 + i * 1.6 })));
+  const c = Comp('concerns', PARTS[1], 1, { notes: [N('2.7')] });
+  const g = chartSvg(c.el), bt = B('2.7'), x0 = 92, pxp = 24;
+  const els = [T(c.el, 92, 196, 900, 'label', 'Concerns', { delay: .2 }),
+    T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('loss of research skills', '*loss of research skills*'), { delay: .4 }),
+    T(c.el, 92, 324, 1400, 'p s grey', bt.small, { delay: 1.1, size: 24 })];
+  let t0 = 1.8, lastV = 0;
+  bt.extra.forEach((x, i) => {
+    const [, name, val] = x.match(/^(.*) (\d+)%$/), v = +val, y = 404 + i * 128;
+    const b = Bar(c.el, g, x0, y + 44, v * pxp, 46, 500 + i * 13, true), end = (lastV = Math.max(b.at(t0), lastV + .45));   // values appear in the order of the bars
+    els.push(T(c.el, x0, y, 1600, 'p', name, { delay: t0, size: 28 }), ...b.els, T(c.el, x0 + v * pxp + 22, y + 40, 200, 'big', v + '%', { delay: end, size: 54 }));
+    t0 += .7;
+  });
+  c.set = () => els.forEach(x => on(x));
+}
+
+/* a faint miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”), so that the
+   speaker can say that the faculty already teaches this; it is meant to be barely visible (Joost, 1 December 2026) */
+function Grid2(parent, x, y, w) {
+  const e = h('div', { class: 't grid2' }, parent); pos(e, x, y, w);
+  h('div', { class: 'g2cap', text: 'Workshop for PhD candidates' }, e);
+  const g = h('div', { class: 'g2' }, e);
+  [['', ''], ['You cannot yet judge the output', 'g2c'], ['You can judge the output', 'g2c'],
+   ['Core skill for you', 'g2r'], ['Learn it yourself first', 'g2q'], ['Work with AI, stay in the lead', 'g2q g2v'],
+   ['Not a core skill', 'g2r g2ink'], ['Risk: errors you will not see', 'g2q g2h red'], ['Delegate and check', 'g2q g2v g2h']]
+    .forEach(([t, cls]) => h('div', { class: cls, html: t ? '<span>' + esc(t) + '</span>' : '' }, g));
+  return e;
+}
+
+/* part 3: four tensions. Overview, then each tension with the drawing on the right and the text column on the left;
+   the fourth step of a tension adds the proposal and the recommendations that the Faculty Board decides on */
+Divider(3, '3.0');
+{
+  const TN = [['t1l_adapt', '3.2'], ['t2o_delegate', '3.3'], ['t3f_learn', '3.4'], ['t4d_sovereign', '3.5']];
+  const HL = { '3.2': [[0], [1], [1], [2, 3, 4]], '3.3': [[0, 1], [2], [3], [4, 5, 6]], '3.4': [[0], [1], [1, 2], [3, 4, 5]], '3.5': [[0, 1], [2], [3], [4, 5, 6]] };
+  const notes = [N('3.1')]; TN.forEach(([, b]) => HL[b].forEach(hl => notes.push(N(b, hl)))); notes.push(N('3.6'));
+  const c = Comp('tensions', PARTS[2], 18, { notes });
+  const CW = 560, VIS = .25, cell = i => { const col = i % 2, row = Math.floor(i / 2), bx = 680 + col * 620, by = 236 + row * 364; return [bx, by - VIS * CW * 2 / 3, CW, by]; };
+  const ZX = 900, ZW = 960, ZY = 236 - VIS * ZW * 2 / 3;
+  const dr = TN.map(([n], i) => { const [x, y, w] = cell(i), d = Drawing(c.el, n, x, y, w, { l: 'inset(0 50% 0 0)', r: 'inset(0 0 0 50%)' }); d.el.style.clipPath = `inset(${VIS * 100}% 0 0 0)`; return d; });
+  const names = TN.map(([, b], i) => { const [x, , w, by] = cell(i), t = T(c.el, x, by + (1 - VIS) * CW * 2 / 3 + 12, w, 'p', '', { delay: .8 + i * .3, align: 'center' }); t.innerHTML = vs(B(b).headline); t.style.fontWeight = '700'; return t; });
+  const ov = Stack(c.el, 92, 236, 520), ovEls = [St(ov, 'label', 'Four tensions', { delay: .2 }), St(ov, 'h m', B('3.1').headline.replace('four tensions', '*four tensions*'), { delay: .4, mt: 18 }), St(ov, 'p s', B('3.1').small, { delay: 1.4, mt: 30 })];
+  const en = Stack(c.el, 92, 236, 520), enEls = [St(en, 'label', 'Four tensions', { delay: 0 }), St(en, 'h m', B('3.6').headline.replace('on their own', '*on their own*'), { delay: .4, mt: 18 }), St(en, 'p s', B('3.6').small, { delay: 1.4, mt: 30 })];
+  const cols = TN.map(([, b], i) => {
+    const bt = B(b), st = Stack(c.el, 92, 236, 740);
+    const lab = St(st, 'label', `Tension ${i + 1} of 4`), title = St(st, 'h', '', { mt: 14 }); title.innerHTML = vs(bt.headline);
+    const def = St(st, 'p', bt.def, { mt: 22 });
+    const side = (l, t) => { const e = St(st, 'side', '', { mt: 34 }); h('div', { class: 'mini', text: l }, e); h('div', { class: 'stxt', html: rich(markNum(t)) }, e); return e; };
+    const A = side(bt.left_label, bt.left), Bs = side(bt.right_label, bt.right);
+    const ps = Stack(c.el, ZX, 742, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
+    const pd = St(ps, 'p decide', '', { mt: 14 }); pd.innerHTML = decide(bt.decision);
+    const P = [pl, pp, pd];
+    if (b === '3.4') P.push(Grid2(c.el, 92, 780, 230));    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
+    return { head: [lab, title, def], A, B: Bs, P };
+  });
+  const tOf = k => (k >= 1 && k <= 16 ? Math.floor((k - 1) / 4) : -1);
+  const place = (i, z) => { if (z) dr[i].place(ZX, ZY, ZW); else { const [x, y, w] = cell(i); dr[i].place(x, y, w); } };
+  const PD = [0, .3, 1.5, 2.1];      // the label, the proposal, the decision line, and the faint 2 × 2
+  c.set = (k, mode, prev) => {
+    c.clear();
+    const t = tOf(k), sub = t >= 0 ? (k - 1) % 4 : -1, overview = t < 0, prevT = tOf(prev);
+    const newT = mode === 'build' && t >= 0 && t !== prevT, hop = newT && prevT >= 0;      // entering a tension; from one tension to the next
+    const enter = newT ? (hop ? 3.4 : 1.8) : .25;                                            // text waits until the drawing has arrived
+    ovEls.forEach(x => on(x, k === 0)); enEls.forEach(x => on(x, k === 17)); names.forEach(n => on(n, overview));
+    cols.forEach((o, i) => {
+      const me = i === t;
+      o.head.forEach((x, j) => { if (me && newT) delay(x, enter + j * .35); on(x, me); });
+      const late = me && newT ? enter + 1.2 : .25;
+      delay(o.A, late); delay(o.B, late + (newT ? .9 : 0)); o.P.forEach((x, j) => delay(x, late + (newT ? 1.8 : 0) + PD[j]));
+      on(o.A, me && sub >= 1); o.A.classList.toggle('dim', me && sub === 2 && !newT); on(o.B, me && sub >= 2); o.P.forEach(x => on(x, me && sub === 3));
+    });
+    dr.forEach((d, i) => {
+      const all = k === 17; on(d.red.l, all || (i === t && sub >= 1)); on(d.red.r, all || (i === t && sub >= 2));
+      d.red.l.classList.toggle('dim', i === t && sub === 2);    // the first side steps back while the other side speaks
+      d.red.l.style.transitionDelay = d.red.r.style.transitionDelay = all ? (.3 + i * .3) + 's' : '0s';
+      d.el.style.transitionDelay = (prev < 0 && mode === 'build') ? (.4 + i * .35) + 's' : '0s';
+    });
+    const apply = () => dr.forEach((d, i) => { on(d.el, overview || i === t); place(i, i === t); });
+    if (hop) {      // back to the overview, then into the next tension
+      dr.forEach((d, i) => { d.el.classList.add('quick'); on(d.el); place(i, false); });
+      c.later(apply, 1.6);
+    } else { dr.forEach(d => d.el.classList.toggle('quick', prev >= 0)); apply(); }
+  };
+}
+
+/* part 4: access to AI tools. Shadow IT first: the three risks, then why forbidding would not remove them */
+Divider(4, '4.0');
+{
+  const c = Comp('shadow', PARTS[3], 2, { notes: [N('4.1'), N('4.2')] });
+  const bt = B('4.1'), b2 = B('4.2'), d = Drawing(c.el, 'n2_shadow', 560, 150, 1300);
+  const st = Stack(c.el, 92, 250, 720);
+  const head = [St(st, 'label', 'Shadow IT', { delay: .2 }), St(st, 'h', 'Private subscriptions put research data *at risk* and make access unequal.', { delay: .4, mt: 13 }),
+    St(st, 'p s', bt.small, { delay: 1.6, mt: 24 })];
+  const RY = 636;      // the three risks, and in the second step the two sentences in their place
+  const risks = bt.extra.flatMap((r, i) => [T(c.el, 92, RY + i * 118, 60, 'big', String(i + 1), { delay: 2.8 + i * 1.6, size: 46 }), T(c.el, 152, RY + 6 + i * 118, 620, 'p s', r, { delay: 2.8 + i * 1.6 })]);
+  const s2 = Stack(c.el, 92, RY, 700), two = [St(s2, 'p', b2.small, { delay: .3 }), St(s2, 'p prop', b2.extra[0], { delay: 1.8, mt: 26 })];
   delay(d.red.all, 1.8);
-  c.set = () => { on(d.el); on(d.red.all); els.forEach(x => on(x)); };
+  c.set = k => { on(d.el); on(d.red.all); head.forEach(x => on(x)); risks.forEach(x => on(x, k === 0)); two.forEach(x => on(x, k === 1)); };
 }
 /* other universities */
 {
-  const c = Comp('others', PARTS[3], 1, { notes: [N('4.6')] });
-  const T6 = Object.fromEntries(D.table6.map(r => [r.name, r])), bt = B('4.6');
+  const c = Comp('others', PARTS[3], 1, { notes: [N('4.3')] });
+  const T6 = Object.fromEntries(D.table6.map(r => [r.name, r])), bt = B('4.3');
   const els = [T(c.el, 92, 196, 900, 'label', 'Other universities', { delay: .2 }),
     T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('leading models', '*leading models*'), { delay: .4 })];
   const hA = T(c.el, 92, 378, 840, 'p colh', bt.small, { delay: 1.0 }), hA2 = T(c.el, 92, 416, 820, 'p s grey', bt.extra[0], { delay: 1.1, size: 21 }), hB = T(c.el, 1010, 378, 820, 'p colh', bt.extra[1], { delay: 1.3 });
@@ -374,27 +408,27 @@ Divider(4, '4.0');
   };
   c.el.addEventListener('click', ev => { if (card && !card.contains(ev.target) && !ev.target.closest('.inst')) { card.remove(); card = null; } });
   const Y0 = 488, DY = 62;      // names only; the details of Table 6 open on a click
-  const inst = (list, x, d0) => list.forEach(([name, desc], i) => {
+  const inst = (list, x, d0) => list.forEach((name, i) => {
     const e = delay(h('div', { class: 'inst' }, c.el), d0 + i * .3); pos(e, x, Y0 + i * DY, 820);
     h('div', { class: 'n', text: name.replace(' (Faculty of Governance and Global Affairs)', ' (FGGA)') }, e);
     e.onclick = ev => { ev.stopPropagation(); showCard(T6[name], x + 40, Y0 + i * DY + 50); }; els.push(e);
   });
-  inst([['Tilburg University', 'Own platform Tilly, with models of OpenAI, Anthropic, and Mistral'], ['University of Amsterdam', 'Own platform UvA AI Chat'], ['Utrecht University', 'Own platform UU AI-Chat'], ['Wageningen University', 'WUR AI Chat, adapted from Amsterdam'], ['Erasmus University Rotterdam', 'Platform Desidera, in beta'], ['Leiden University (Faculty of Governance and Global Affairs)', 'Secure tool LUChat']], 92, 1.5);
-  inst([['Copenhagen Business School', '500 licences for ChatGPT Edu'], ['University of Mannheim', 'ChatGPT after a learning module'], ['Lund University', 'ChatGPT Edu for researchers and teachers'], ['Harvard University', 'AI sandbox with models of OpenAI, Anthropic, and Google'], ['Wharton School', 'ChatGPT Edu and Claude']], 1010, 1.7);
-  const g = chartSvg(c.el), rule = Ink(g, [[92, 924], [1828, 924]], 77, 'thin'); delay(rule, 4.0); els.push(rule);
-  const ug = delay(h('div', { class: 'inst' }, c.el), 4.4); pos(ug, 92, 942, 1700); els.push(ug);
-  h('span', { class: 'n red', text: 'University of Groningen' }, ug); h('span', { class: 'd', text: '   Mistral Vibe through the university licence, and its own AI platform in preparation', style: { fontSize: '24px', color: 'var(--grey)' } }, ug);
+  inst(['Tilburg University', 'University of Amsterdam', 'Utrecht University', 'Wageningen University', 'Erasmus University Rotterdam', 'Leiden University (Faculty of Governance and Global Affairs)'], 92, 1.5);
+  inst(['Copenhagen Business School', 'University of Mannheim', 'Lund University', 'Harvard University', 'Wharton School'], 1010, 1.7);
+  const g = chartSvg(c.el), rule = Ink(g, [[92, 880], [1828, 880]], 77, 'thin'); delay(rule, 4.0); els.push(rule);
+  const ug = delay(h('div', { class: 'inst' }, c.el), 4.4); pos(ug, 92, 898, 1740); ug.style.textWrap = 'balance'; els.push(ug);     // one sentence: “The University of Groningen offers …”
+  h('span', { class: 'n red', text: 'The University of Groningen' }, ug); h('span', { class: 'd', text: ' ' + bt.ug, style: { fontSize: '24px', color: 'var(--grey)' } }, ug);
   ug.onclick = ev => { ev.stopPropagation(); showCard(T6['University of Groningen'], 400, 700); };
   c.set = () => els.forEach(x => on(x));
 }
 
-/* part 5: what the faculty should do. First why the report gives no advice on particular tools */
+/* part 5: what the faculty should do in 2027. First why the report gives no advice on particular tools */
 Divider(5, '5.0');
 {
   const c = Comp('shelf', PARTS[4], 1, { notes: [N('5.1')] });
   const g = chartSvg(c.el), base = 780, pxp = 6.4, bt = B('5.1');
   const st = Stack(c.el, 92, 236, 800);
-  const els = [St(st, 'label', 'A field that changes quickly', { delay: .2 }), St(st, 'h m', bt.headline.replace('no advice on particular AI tools', '*no advice on particular AI tools*'), { delay: .4, mt: 18 }),
+  const els = [St(st, 'label', 'A field that changes quickly', { delay: .2 }), St(st, 'h m', bt.headline.replace('no advice', '*no advice*'), { delay: .4, mt: 18 }),
     St(st, 'p', markNum(bt.small), { delay: 1.4, mt: 34 })];
   const bl = Ink(g, [[1040, base], [1820, base]], 13); delay(bl, 1.8); els.push(bl);
   let t0 = 2.3, last = 0, lastV = 0;
@@ -410,7 +444,7 @@ Divider(5, '5.0');
 /* four parts of the ecosystem: one content slide, one column a step */
 {
   const ids = ['5.2', '5.3', '5.4', '5.5'];
-  const c = Comp('parts', PARTS[4], 5, { notes: [...ids.map(b => N(b)), { beat: '5.2', more: ['5.3', '5.4', '5.5'] }] }); c.full = 4;
+  const c = Comp('parts', PARTS[4], 4, { notes: ids.map(b => N(b)) });
   const g = chartSvg(c.el);
   const head = [T(c.el, 92, 196, 900, 'label', 'Four parts of the research ecosystem', { delay: .2 }),
     T(c.el, 92, 236, 1700, 'h m', 'The faculty should strengthen *four parts* of the research ecosystem.', { delay: .4 })];
@@ -425,73 +459,130 @@ Divider(5, '5.0');
   c.set = (k, mode, prev) => {
     head.forEach(x => on(x));
     cols.forEach((o, i) => {
-      const all = k === 4, fresh = mode === 'build' && (i === k || (all && prev < 0));
-      o.e.style.transitionDelay = o.rule.style.transitionDelay = fresh ? (all ? (1.2 + i * .6) + 's' : prev < 0 ? '1.2s' : '.2s') : '0s';
-      on(o.e, i <= k); on(o.rule, i <= k); o.e.classList.toggle('past', !all && i < k);
+      const fresh = mode === 'build' && i === k;
+      o.e.style.transitionDelay = o.rule.style.transitionDelay = fresh ? (prev < 0 ? '1.2s' : '.2s') : '0s';
+      on(o.e, i <= k); on(o.rule, i <= k); o.e.classList.toggle('past', i < k);
     });
   };
 }
-/* timeline */
+/* the AI coordinator: three tasks, then the contact persons and the choice for the Faculty Board */
 {
-  const c = Comp('timeline', PARTS[4], 1, { notes: [N('5.6')] });
-  const g = chartSvg(c.el), y = 520;
+  const c = Comp('coordinator', PARTS[4], 2, { notes: [N('5.6'), N('5.7')] });
+  const g = chartSvg(c.el), b1 = B('5.6'), b2 = B('5.7');
+  const head = [T(c.el, 92, 196, 900, 'label', 'The AI coordinator', { delay: .2 }),
+    T(c.el, 92, 236, 1700, 'h m', b1.headline.replace('AI coordinator', '*AI coordinator*'), { delay: .4 })];
+  const tasks = Columns(c, g, b1.items, 390, 540, 58, 1.3, 1.0, 720);
+  const rule2 = delay(Ink(g, [[92, 706], [1828, 706]], 777, 'thin'), .1);
+  const two = [[b2.left_label, b2.left, 92], [b2.right_label, b2.right, 1002]].flatMap(([l, t, x], i) => {
+    const st = Stack(c.el, x, 732, 826);
+    return [St(st, 'label', l, { delay: .5 + i * 1.4 }), St(st, 'p s', t, { delay: .7 + i * 1.4, mt: 10 })];
+  });
+  c.set = (k, mode, prev) => {
+    head.forEach(x => on(x)); keepDelay(tasks, prev < 0 && mode === 'build');
+    tasks.forEach(x => { on(x); x.classList.toggle('past', k === 1); });
+    on(rule2, k === 1); two.forEach(x => on(x, k === 1));
+  };
+}
+/* the costs: Table 8 in short */
+{
+  const c = Comp('costs', PARTS[4], 1, { notes: [N('5.8')] });
+  const bt = B('5.8');
+  const els = [T(c.el, 92, 196, 900, 'label', 'Costs', { delay: .2 }),
+    T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('five recommendations', '*five recommendations*'), { delay: .4 })];
+  const money = t => esc(t).replace(/€[\d,]+/g, '<span class="red">$&</span>');
+  let html = '<table><tr><th>Recommendation</th><th>Estimate per year</th></tr>', grp = '';
+  bt.rows.forEach(([gn, what, est]) => {
+    if (gn !== grp) { html += `<tr class="grp"><td colspan="2">${esc(gn)}</td></tr>`; grp = gn; }
+    html += `<tr><td>${esc(what)}</td><td>${money(est)}</td></tr>`;
+  });
+  const tb = delay(h('div', { class: 't costs', html: html + '</table>' }, c.el), 1.2); pos(tb, 92, 372, 1736);
+  const st = Stack(c.el, 92, 0, 1736); st.style.top = 'auto'; st.style.bottom = '96px';     // the last line stands at a fixed distance above the progress bar
+  els.push(tb, St(st, 'p s grey', bt.after, { delay: 2.4 }));
+  c.set = () => els.forEach(x => on(x));
+}
+/* the funding: three ways, and the Strategic Plan on the short-term costs */
+{
+  const c = Comp('funding', PARTS[4], 1, { notes: [N('5.9')] });
+  const g = chartSvg(c.el), bt = B('5.9');
+  const els = [T(c.el, 92, 196, 900, 'label', 'Funding', { delay: .2 }),
+    T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('tight budgets', '*tight budgets*'), { delay: .4 }),
+    ...Columns(c, g, bt.items, 390, 540, 58, 1.3, 1.1, 740)];
+  els.forEach(x => { if (x.dataset.d) delay(x, +x.dataset.d); });
+  const st = Stack(c.el, 92, 732, 1500);      // below a thin rule, as on the slide of the AI coordinator
+  els.push(delay(Ink(g, [[92, 706], [1828, 706]], 778, 'thin'), 4.9), St(st, 'p', bt.extra[0], { delay: 5.2 }));
+  c.set = () => els.forEach(x => on(x));
+}
+/* timeline: six moments in time order, each recommendation with its number from Table 1 */
+{
+  const c = Comp('timeline', PARTS[4], 1, { notes: [N('5.10')] });
+  const g = chartSvg(c.el), y = 456, bt = B('5.10');
   const els = [T(c.el, 92, 200, 900, 'label', 'Timeline', { delay: .2 }),
     T(c.el, 92, 240, 1700, 'h m', 'The faculty can take the first steps in the *first half of 2027*.', { delay: .4 })];
-  const ln = Ink(g, [[150, y], [1770, y]], 61); ln.style.transitionDuration = '2.0s'; delay(ln, 1.2); els.push(ln);
-  [['As soon as possible', ['The Faculty Board evaluates whether Mistral Vibe is worth its costs.', 'Researchers may pay for AI tools from their research budgets.', 'A short procedure records which tool is used for which data.']],
-   ['Before March 2027', ['The Faculty Board asks the university to assess the commercial AI tools that most researchers use.', 'An AI coordinator and a contact person in each department start.']],
-   ['From 1 July 2027', ['Every researcher who wants it gets approved access to the leading models after a short training, PhD candidates first.']],
-   ['2027–2028', ['PhD candidates follow an obligatory course on responsible AI use.']],
-   ['End of 2027', ['The working group updates the report and writes FEB guidelines with the research staff.']]].forEach(([when, what], i) => {
-    const cx = 230 + i * 365, d0 = 1.8 + i * .7;
-    const dot = delay(h('div', { class: 'dot' }, c.el), d0); pos(dot, cx - 14, y - 14, 28, 28);
-    const e = delay(h('div', { class: 'tl' }, c.el), d0 + .1); pos(e, cx - 170, y - 92, 340); h('div', { class: 'when', text: when }, e);
-    const w2 = delay(h('div', { class: 'tl' }, c.el), d0 + .3); pos(w2, cx - 170, y + 40, 340); const wd = h('div', { class: 'what' }, w2); what.forEach(t => h('div', { text: t }, wd));
+  const ln = Ink(g, [[110, y], [1810, y]], 61); ln.style.transitionDuration = '2.0s'; delay(ln, 1.2); els.push(ln);
+  bt.moments.forEach(([when, note, items], i) => {
+    const cx = 236 + i * 290, d0 = 1.8 + i * .6;
+    const dot = delay(h('div', { class: 'dot' }, c.el), d0); pos(dot, cx - 13, y - 13, 26, 26);
+    const e = delay(h('div', { class: 'tl tlw' }, c.el), d0 + .1); pos(e, cx - 140, y - 132, 280, 108);
+    h('div', { class: 'when', html: esc(when).replace(/ (\d{4}–\d{4})$/, '<br>$1') }, e); if (note) h('div', { class: 'note', text: note }, e);     // “Academic year” above “2027–2028”
+    const w2 = delay(h('div', { class: 'tl' }, c.el), d0 + .3); pos(w2, cx - 140, y + 34, 280);
+    const wd = h('div', { class: 'what' }, w2); items.forEach(([no, t]) => h('div', { html: `<span class="no">${no}</span> ${esc(t)}` }, wd));
     els.push(dot, e, w2);
   });
-  const btn = delay(h('button', { class: 'btn', text: 'All 15 recommendations' }, c.el), 5.6); pos(btn, 1500, 930); btn.onclick = ev => { ev.stopPropagation(); showTable(); }; els.push(btn);
+  const btn = delay(h('button', { class: 'btn', text: 'All 15 recommendations' }, c.el), 6.0); pos(btn, 1530, 950); btn.onclick = ev => { ev.stopPropagation(); showTable(); }; els.push(btn);
+  c.set = () => els.forEach(x => on(x));
+}
+
+/* part 6: the years after 2027. What AI means for research itself, then the strategic questions */
+Divider(6, '6.0');
+{
+  const c = Comp('research', PARTS[5], 1, { notes: [N('6.1')] });
+  const bt = B('6.1');
+  const st = Stack(c.el, 92, 196, 1700);
+  const els = [St(st, 'label', 'Research itself', { delay: .2 }),
+    St(st, 'h', bt.headline.replace('write a full manuscript', '*write a full manuscript*'), { delay: .4, mt: 18 }),
+    St(st, 'src', bt.extra[2], { delay: 1.2, mt: 14 }),
+    St(st, 'p', bt.small, { delay: 1.8, mt: 44 })];
+  const row = St(st, 'bigrow', '', { delay: 3.0, mt: 30 }); row.innerHTML = `<span class="big">${esc(bt.big)}</span><span class="p">${esc(bt.extra[0])}</span>`;
+  els.push(row, St(st, 'p prop', bt.extra[1], { delay: 4.4, mt: 44 }));
+  c.set = () => els.forEach(x => on(x));
+}
+{
+  const c = Comp('questions', PARTS[5], 1, { notes: [N('6.2')] });
+  const g = chartSvg(c.el), bt = B('6.2');
+  const els = [T(c.el, 92, 196, 900, 'label', 'Strategic questions', { delay: .2 }),
+    T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('strategic questions', '*strategic questions*'), { delay: .4 }),
+    ...Columns(c, g, bt.items, 390, 400, 40, 1.3, .8, 760)];
+  els.forEach(x => { if (x.dataset.d) delay(x, +x.dataset.d); });
+  const st = Stack(c.el, 92, 732, 1500);
+  els.push(delay(Ink(g, [[92, 706], [1828, 706]], 779, 'thin'), 4.5), St(st, 'p', bt.small, { delay: 4.8 }));
+  const pd = St(st, 'p decide', '', { delay: 5.6, mt: 16 }); pd.innerHTML = decide(bt.decision); els.push(pd);
   c.set = () => els.forEach(x => on(x));
 }
 
 /* conclusion: the opening drawing returns, now with the four parts around the researcher; then the end card */
 {
-  const c = Comp('close', ['Conclusion', ''], 2, { notes: [N('6.1'), N('7')] });
+  const c = Comp('close', ['Conclusion', ''], 2, { notes: [N('7.1'), N('8')] });
   const d = Drawing(c.el, 'n9_lost_a', 220, -40, 1700);
-  const lab = T(c.el, 92, 250, 640, 'label', 'Conclusion', { delay: .2 });
-  const hh = T(c.el, 92, 292, 640, 'h', 'The faculty should strengthen the *research ecosystem* around its researchers.', { delay: .4 });
+  const st = Stack(c.el, 92, 250, 640);
+  const lab = St(st, 'label', 'Conclusion', { delay: .2 });
+  const hh = St(st, 'h', 'The faculty should strengthen the *research ecosystem* around its researchers.', { delay: .4, mt: 13 });
+  const sm = St(st, 'p s', B('7.1').small, { delay: 3.4, mt: 30 });
   const ring = Ring(c, [['Tools', -125, 200], ['Training', -55, 240], ['Coordinator', 55, 300], ['Guidelines', 125, 260]], 1.4);
   const end = [T(c.el, 92, 330, 640, 'h xl', 'AI in research at *FEB*', { delay: .5 }),
-    T(c.el, 92, 560, 560, 'p', B('7').small, { delay: 1.1 }),
+    T(c.el, 92, 560, 560, 'p', B('8').small, { delay: 1.1 }),
     T(c.el, 92, 690, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 1.5 }),
-    T(c.el, 92, 1000, 640, 'credit', B('7').extra[0], { delay: 1.9 })];
+    T(c.el, 92, 1000, 640, 'credit', B('8').extra[0], { delay: 1.9 })];
   delay(d.red.all, .4);
-  c.set = k => { on(d.el); on(d.red.all); on(lab, k === 0); on(hh, k === 0); ring.forEach(x => on(x, k === 0)); end.forEach(x => on(x, k === 1)); };
+  c.set = k => { on(d.el); on(d.red.all); [lab, hh, sm].forEach(x => on(x, k === 0)); ring.forEach(x => on(x, k === 0)); end.forEach(x => on(x, k === 1)); };
 }
 
 /* ---------- the engine ---------- */
-/* the full version shows every step; the short version selects steps (a third element 'all' highlights the whole beat in the notes) */
-const CUTS = {
-  short: [['title'], ['intro', [1]], ['survey'], ['tensions', [0, 4, 8, 12, 16, 17], 'all'], ['pay'], ['voices'], ['mistral'], ['bench'], ['shadow'], ['others'], ['parts', [4]], ['timeline'], ['close', [0, 1]]]
-};
-const byId = Object.fromEntries(COMPS.map(c => [c.id, c]));
 const rail = document.getElementById('rail'), chapEl = document.getElementById('chapter'), countEl = document.getElementById('count'), chrome = document.getElementById('chrome');
-let cut = new URLSearchParams(location.search).has('short') ? 'short' : 'full', STEPS = [], CHAPTERS = [], railSegs = [];
+const STEPS = [];
+COMPS.forEach(c => { for (let k = 0; k < c.n; k++) STEPS.push({ c, k, note: c.notes[k] }); });
 const chapterOf = i => STEPS[i].c.chapter(STEPS[i].k) || '';
-function build() {
-  STEPS = [];
-  if (CUTS[cut]) CUTS[cut].forEach(([id, ks, all]) => { const c = byId[id]; (ks || [...Array(c.full || c.n).keys()]).forEach(k => STEPS.push({ c, k, note: all ? { beat: c.notes[k].beat } : c.notes[k] })); });
-  else COMPS.forEach(c => { for (let k = 0; k < (c.full || c.n); k++) STEPS.push({ c, k, note: c.notes[k] }); });
-  CHAPTERS = []; STEPS.forEach((_, i) => { const ch = chapterOf(i); if (ch && !CHAPTERS.includes(ch)) CHAPTERS.push(ch); });
-  rail.innerHTML = '';
-  railSegs = CHAPTERS.map(ch => { const dv = h('div', { title: ch }, rail); h('i', {}, dv); dv.onclick = () => go(STEPS.findIndex((_, i) => chapterOf(i) === ch)); return dv; });
-  document.querySelectorAll('.btn.choice').forEach((b, i) => b.classList.toggle('cur', (i ? 'short' : 'full') === cut));
-}
-build();
-/* the title slide is the first step of both versions, so a choice rebuilds the steps and moves on from there */
-function choose(c2) {
-  if (c2 !== cut) { cut = c2; build(); history.replaceState(null, '', location.pathname + (cut === 'short' ? '?short' : '') + '#1'); }
-  go(1);
-}
+const CHAPTERS = []; STEPS.forEach((_, i) => { const ch = chapterOf(i); if (ch && !CHAPTERS.includes(ch)) CHAPTERS.push(ch); });
+const railSegs = CHAPTERS.map(ch => { const dv = h('div', { title: ch }, rail); h('i', {}, dv); dv.onclick = () => go(STEPS.findIndex((_, i) => chapterOf(i) === ch)); return dv; });
 const partNo = ch => { const n = PARTS.indexOf(ch); return n >= 0 ? (n + 1) + ' · ' : ''; };
 let cur = -1, t0 = null, calmTimer = null;
 
@@ -508,7 +599,7 @@ function go(i, opt = {}) {
   const ch = chapterOf(i); chapEl.textContent = partNo(ch) + ch; chrome.style.visibility = ch ? 'visible' : 'hidden';
   railSegs.forEach((sg, j) => { const idx = STEPS.map((_, n) => n).filter(n => chapterOf(n) === CHAPTERS[j]); sg.firstChild.style.width = (100 * idx.filter(n => n <= i).length / idx.length) + '%'; });
   countEl.textContent = (i + 1) + ' / ' + STEPS.length;
-  cur = i; history.replaceState(null, '', '#' + (i + 1));
+  cur = i; history.replaceState(null, '', location.pathname + '#' + (i + 1));
   if (t0 === null && i > 0) t0 = Date.now();
   renderNotes();
 }
