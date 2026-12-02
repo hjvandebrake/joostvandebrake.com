@@ -69,8 +69,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 .wash.hz { -webkit-mask-image: linear-gradient(to right, #000 0, #000 50%, transparent 54%, transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 50%, transparent 54%, transparent 100%);
   -webkit-mask-size: 200% 100%; mask-size: 200% 100%; -webkit-mask-position: 110% 0; mask-position: 110% 0; transition-property: -webkit-mask-position, mask-position; }
 .wash.hz.on { -webkit-mask-position: 0 0; mask-position: 0 0; }
-.dot { position: absolute; border-radius: 50%; background: url('assets/img/wash.webp') 0 0 / 720px auto; mix-blend-mode: multiply; opacity: 0; transition: opacity .8s ease; }
-.dot.on { opacity: 1; }
 
 /* lines drawn in code */
 svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; mix-blend-mode: multiply; }
@@ -101,19 +99,18 @@ svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 .card b { display: block; font-size: 27px; margin-bottom: 8px; }
 .card .x { position: absolute; right: 14px; top: 8px; cursor: pointer; color: var(--grey); font-size: 26px; }
 
-/* the four parts */
-.part { position: absolute; width: 400px; opacity: 0; transition: opacity .9s ease; }
-.part.on { opacity: 1; }
-.part.on.past { opacity: .42; }
-.part .num { font-size: 58px; font-weight: 700; color: var(--red); line-height: 1; }
-.part .ttl { font-size: 29px; font-weight: 700; line-height: 1.18; margin-top: 10px; text-wrap: balance; }
-.part .body { font-size: 24px; line-height: 1.34; margin-top: 14px; }
-.part .body div + div { margin-top: 10px; }
-.part .when { margin-top: 18px; font-size: 24px; }
-.part .when b { display: block; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-bottom: 2px; }
-/* numbered columns without a title: the coordinator’s tasks, the funding, the strategic questions */
-.part.task .body { font-size: 26px; line-height: 1.38; margin-top: 12px; }
-
+/* numbered lines one below the other: the most urgent recommendations, the coordinator’s tasks, the strategic questions
+   (Joost, 2 December 2026: not three or four things from left to right on slide after slide) */
+.num2 { display: grid; grid-template-columns: 46px 1fr; column-gap: 12px; align-items: baseline; }
+.num2 .n { font-size: 30px; font-weight: 700; color: var(--red); text-align: right; }
+.num2 .tx { font-size: 27px; line-height: 1.36; text-wrap: balance; }
+.num2.wide { grid-template-columns: 56px 1fr; column-gap: 16px; }
+.num2.wide .n { font-size: 38px; }
+.num2.wide .tx { font-size: 30px; line-height: 1.38; }
+.t.num2.on.dim, .t.mom.on.dim { opacity: .38; }
+/* a moment on the line of the most urgent recommendations; its dot sits on the ink line */
+.mom { font-size: 27px; font-weight: 700; color: var(--red); line-height: 1.25; }
+.mom .mdot { position: absolute; left: -55px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: url('assets/img/wash.webp') 0 0 / 720px auto; mix-blend-mode: multiply; }
 /* the decision line under a proposal: the numbers of the recommendations are red */
 .p.decide { font-size: 25px; line-height: 1.35; color: var(--grey); }
 .p.decide .red { font-weight: 700; }
@@ -131,17 +128,6 @@ svg.chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; 
 .bigrow .big { font-size: 150px; flex: none; }
 .bigrow .p { font-size: 36px; }
 
-/* timeline */
-.tl { position: absolute; width: 330px; text-align: center; opacity: 0; transition: opacity .8s ease; }
-.tl.on { opacity: 1; }
-.tl .when { font-size: 28px; font-weight: 700; color: var(--red); }
-.tl .what { font-size: 23px; line-height: 1.32; margin-top: 10px; }
-.tl .what div + div { margin-top: 10px; }
-.tl .what .no { color: var(--red); font-weight: 700; }
-/* the moment sits on the line, however many lines its name takes */
-.tl.tlw { display: flex; flex-direction: column; justify-content: flex-end; }
-.tl.tlw .when { font-size: 27px; line-height: 1.15; }
-.tl .note { font-size: 21px; color: var(--grey); margin-top: 4px; }
 .btn { position: absolute; font: inherit; font-size: 24px; font-weight: 700; color: var(--red); background: transparent; border: 2px solid var(--red); padding: 10px 22px; cursor: pointer; opacity: 0; transition: opacity .8s; }
 .btn.on { opacity: 1; }
 .btn:hover { background: rgba(158,21,47,.07); }
@@ -184,7 +170,7 @@ body.fs:hover #nav { opacity: .5; }
 #help h3 { margin: 0 0 8px; color: var(--red); }
 
 /* whatever disappears goes at once, without waiting for its entrance delay */
-.t:not(.on), .prow:not(.on), .fade:not(.on), .slip:not(.on), .inst:not(.on), .part:not(.on), .tl:not(.on), .btn:not(.on), .dot:not(.on),
+.t:not(.on), .prow:not(.on), .fade:not(.on), .slip:not(.on), .inst:not(.on), .btn:not(.on),
 .drawing img.r:not(.on), .wash:not(.on), .ink:not(.on) { transition-delay: 0s !important; transition-duration: .45s !important; }
 /* a step back or a jump: every element fades to its final state at the same calm speed */
 .calm, .calm * { transition-delay: 0s !important; transition-duration: .6s !important; animation: none !important; }
