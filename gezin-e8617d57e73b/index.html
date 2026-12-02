@@ -550,6 +550,9 @@ body { padding-bottom: 76px; }
 @media (max-width: 600px) { .vtable th:nth-child(3), .vtable td:nth-child(3) { display: none !important; } .vact input { width: 7.5rem; } body { padding-bottom: 120px; } }
 .vchips { display: contents; }
 .vact [hidden] { display: none !important; }
+.vchip { display: inline-flex; align-items: center; gap: 4px; }
+.vchip .vx { border: 0; background: rgba(255,255,255,.22); color: #fff; width: 20px; height: 20px; border-radius: 50%; padding: 0; font: inherit; font-weight: 800; line-height: 1; cursor: pointer; }
+.vchip .vx:hover { background: rgba(255,255,255,.4); }
 </style>
 </head>
 <body>
@@ -803,6 +806,7 @@ let myName = localStorage.getItem('vk-name') || '';
 let draft = JSON.parse(localStorage.getItem('vk-draft') || 'null') || ['', '', ''];
 let dirty = localStorage.getItem('vk-dirty') === '1';
 const setDirty = v => { dirty = v; if (v) localStorage.setItem('vk-dirty', '1'); else localStorage.removeItem('vk-dirty'); };
+function markChanged() { localStorage.setItem('vk-draft', JSON.stringify(draft)); setDirty(myName ? draft.join('|') !== picksOf(myName).join('|') : draft.some(Boolean)); }
 function picksOf(name) { const v = votes.find(x => x.name.toLowerCase() === name.toLowerCase()); const d = v ? v.ids.slice(0, 3) : []; while (d.length < 3) d.push(''); return d; }
 const POINTS = [3, 2, 1];
 
@@ -815,8 +819,8 @@ function fillVoteRow(row) {
   const id = row.dataset.vote; row.replaceChildren();
   if (!VOTE_URL) return;
   const pick = el('div', 'vpick'); pick.append(el('span', null, 'Mijn keuze'));
-  [0, 1, 2].forEach(i => { const b = el('button', null, String(i + 1)); b.type = 'button'; b.title = 'Maak dit mijn keuze ' + (i + 1); b.setAttribute('aria-pressed', String(draft[i] === id));
-    b.addEventListener('click', () => { const was = draft[i] === id; draft = draft.map(x => x === id ? '' : x); if (!was) draft[i] = id; setDirty(true); localStorage.setItem('vk-draft', JSON.stringify(draft)); refreshVotes(); }); pick.append(b); });
+  [0, 1, 2].forEach(i => { const b = el('button', null, String(i + 1)); b.type = 'button'; b.title = draft[i] === id ? 'Tik nog eens om keuze ' + (i + 1) + ' weg te halen' : 'Maak dit mijn keuze ' + (i + 1); b.setAttribute('aria-pressed', String(draft[i] === id));
+    b.addEventListener('click', () => { const was = draft[i] === id; draft = draft.map(x => x === id ? '' : x); if (!was) draft[i] = id; markChanged(); localStorage.setItem('vk-draft', JSON.stringify(draft)); refreshVotes(); }); pick.append(b); });
   row.append(pick);
   const tags = el('div', 'vtags');
   votes.forEach(v => { const r = v.ids.indexOf(id); if (r >= 0) tags.append(el('span', 'vtag r' + (r + 1), v.name + ': keuze ' + (r + 1))); });
@@ -845,10 +849,11 @@ function buildBar() {
   });
   save.addEventListener('click', async () => {
     const name = nameIn.value.trim(); if (!name) { msg.textContent = 'Vul eerst je naam in.'; nameIn.focus(); return; }
-    if (!draft.some(Boolean)) { msg.textContent = 'Kies eerst minstens één reis.'; return; }
+    const hasSaved = votes.some(v => v.name.toLowerCase() === name.toLowerCase());
+    if (!draft.some(Boolean) && !hasSaved) { msg.textContent = 'Kies eerst minstens één reis.'; return; }
     msg.textContent = ''; saving = true; save.disabled = true; save.textContent = 'Bezig…';
     try {
-      const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify({ name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') }) });
+      const res = await fetch(VOTE_URL, { method: 'POST', body: JSON.stringify(draft.some(Boolean) ? { name, ids: draft, labels: draft.map(id => id && ITEMS[id] ? ITEMS[id].label : '') } : { name, remove: true }) });
       const j = await res.json(); if (!j.ok) throw new Error(j.error || 'mislukt');
       myName = name; localStorage.setItem('vk-name', name); votes = j.votes || votes; setDirty(false); saving = false; msg.textContent = ''; refreshVotes();
     } catch (e) { saving = false; save.disabled = false; save.textContent = 'Stem opslaan'; msg.textContent = 'Opslaan lukte niet. Probeer het zo nog eens.'; }
@@ -860,11 +865,16 @@ function drawBar() {
   if (!VOTE_URL) { document.getElementById('vbar')?.remove(); return; }
   if (!B) B = buildBar();
   B.title.textContent = myName ? 'Stem van ' + myName : 'Jouw stem';
-  B.chips.replaceChildren(...draft.map((id, i) => el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'))));
+  B.chips.replaceChildren(...draft.map((id, i) => {
+    const c = el('span', id ? 'vchip' : 'vchip empty', (i + 1) + '. ' + (id && ITEMS[id] ? ITEMS[id].name : 'nog kiezen'));
+    if (id) { const x = el('button', 'vx', '×'); x.type = 'button'; x.title = 'Haal keuze ' + (i + 1) + ' weg'; x.setAttribute('aria-label', 'Haal keuze ' + (i + 1) + ' weg');
+      x.addEventListener('click', () => { draft[i] = ''; markChanged(); refreshVotes(); }); c.append(x); }
+    return c; }));
   if (document.activeElement !== B.nameIn) B.nameIn.value = myName;
   const typed = B.nameIn.value.trim();
   const saved = !dirty && !!myName && typed === myName && votes.some(v => v.name.toLowerCase() === myName.toLowerCase());
-  if (!saving) { B.save.textContent = saved ? 'Opgeslagen' : 'Stem opslaan'; B.save.disabled = saved; }
+  const wipe = !draft.some(Boolean) && !!myName && votes.some(v => v.name.toLowerCase() === myName.toLowerCase());
+  if (!saving) { B.save.textContent = saved ? 'Opgeslagen' : wipe ? 'Stem wissen' : 'Stem opslaan'; B.save.disabled = saved; }
   if (dirty) B.msg.textContent = '';
   B.sw.hidden = !myName;
   B.see.hidden = dirty || season === 'stemmen';
