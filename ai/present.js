@@ -1,8 +1,9 @@
-/* AI in research at FEB: interactive version 7 in the ink-on-paper look (2 December 2026).
+/* AI in research at FEB: interactive version 8 in the ink-on-paper look (7 December 2026).
    One presentation in six numbered parts and a conclusion; each part opens with a divider. The survey results come
-   before the tensions, each tension ends with the proposal and the recommendations that the Faculty Board decides on,
-   part 5 shows the six most urgent of the fifteen recommendations, the AI coordinator, and the costs and their funding,
-   and part 6 looks at the years after 2027. Version 7 shortens version 6 (Joost: “it’s now very long”).
+   before the three tensions, each tension ends with the proposal and the recommendations that the working group advises
+   the Faculty Board to adopt, part 5 shows the six most urgent of the fifteen recommendations, the AI coordinator, and
+   the costs and their funding, and part 6 looks at the years after 2027. Version 8 follows the report of 7 December
+   (three tensions in a new order, advice instead of decisions); version 7 shortened version 6.
    Each composition (comp) declares its steps; set(k) puts every element into its state for step k. A step forward builds
    that state; a step back or a jump fades calmly to it (the .calm class), so that moving both ways behaves the same.
    Text fades in whole blocks. Bars reveal a fixed watercolour texture at one constant speed. */
@@ -266,6 +267,7 @@ Divider(2, '2.0');
     els.push(...b.els, T(c.el, 72, y + 8, 240, 'p', name, { delay: t0, align: 'right' }), T(c.el, x0 + v * pxp + 18, y - 4, 200, 'big', v + '%', { delay: end, size: 54 }));
     els[els.length - 2].style.fontWeight = '700'; t0 += .7; last = end;
   });
+  els.push(T(c.el, 92, 900, 900, 'p s grey', B('2.5').extra[3], { delay: last + .3, size: 24 }));      // the licences of the faculty
   const COLS = [[1060, 168, 380], [1480, 214, 360]], cols = COLS.map(([x, y]) => pos(h('div', { class: 'col' }, c.el), x, y));
   D.quotes.mistral.forEach((q, i) => { const sl = delay(Slip(cols[i % 2], q.q, q.who, COLS[i % 2][2], [-1.2, 1.0, .8, -.9][i], 120 + i), last + .3 + i * 1.3); if (i >= 2) sl.style.marginTop = '26px'; els.push(sl); });
   c.set = () => els.forEach(x => on(x));
@@ -319,32 +321,34 @@ function Grid2(parent, x, y, w) {
   return e;
 }
 
-/* part 3: four tensions. Overview, then each tension with the drawing on the right and the text column on the left;
-   the fourth step of a tension adds the proposal and the recommendations that the Faculty Board decides on */
+/* part 3: three tensions, in the order of the report of 7 December 2026. Overview, then each tension with the drawing on
+   the right and the text column on the left; the fourth step of a tension adds the proposal and the recommendations
+   that the working group advises the Faculty Board to adopt */
 Divider(3, '3.0');
 {
-  const TN = [['t1l_adapt', '3.2'], ['t2o_delegate', '3.3'], ['t3f_learn', '3.4'], ['t4d_sovereign', '3.5']];
-  const HL = { '3.2': [[0], [1], [1], [2, 3, 4]], '3.3': [[0, 1], [2], [3], [4, 5, 6]], '3.4': [[0], [1], [1, 2], [3, 4, 5]], '3.5': [[0, 1], [2], [3], [4, 5, 6]] };
+  const TN = [['t4d_sovereign', '3.2'], ['t3f_learn', '3.3'], ['t2o_delegate', '3.4']];
+  const HL = { '3.2': [[0, 1], [2, 3], [4], [5, 6, 7]], '3.3': [[0], [1], [1, 2, 3], [4, 5, 6]], '3.4': [[0, 1], [2], [3, 4], [5, 6, 7]] };
+  const NT = TN.length;
   const notes = [N('3.1')]; TN.forEach(([, b]) => HL[b].forEach(hl => notes.push(N(b, hl))));
-  const c = Comp('tensions', PARTS[2], 17, { notes });
-  const CW = 560, VIS = .25, cell = i => { const col = i % 2, row = Math.floor(i / 2), bx = 680 + col * 620, by = 236 + row * 364; return [bx, by - VIS * CW * 2 / 3, CW, by]; };
+  const c = Comp('tensions', PARTS[2], 1 + 4 * NT, { notes });
+  const CW = 560, VIS = .25, cell = i => { const col = i % 2, row = Math.floor(i / 2), bx = (i === 2 && NT === 3) ? 990 : 680 + col * 620, by = 236 + row * 364; return [bx, by - VIS * CW * 2 / 3, CW, by]; };
   const ZX = 900, ZW = 960, ZY = 236 - VIS * ZW * 2 / 3;
   const dr = TN.map(([n], i) => { const [x, y, w] = cell(i), d = Drawing(c.el, n, x, y, w, { l: 'inset(0 50% 0 0)', r: 'inset(0 0 0 50%)' }); d.el.style.clipPath = `inset(${VIS * 100}% 0 0 0)`; return d; });
   const names = TN.map(([, b], i) => { const [x, , w, by] = cell(i), t = T(c.el, x, by + (1 - VIS) * CW * 2 / 3 + 12, w, 'p', '', { delay: .8 + i * .3, align: 'center' }); t.innerHTML = vs(B(b).headline); t.style.fontWeight = '700'; return t; });
-  const ov = Stack(c.el, 92, 236, 520), ovEls = [St(ov, 'label', 'Four tensions', { delay: .2 }), St(ov, 'h m', B('3.1').headline.replace('four tensions', '*four tensions*'), { delay: .4, mt: 18 }), St(ov, 'p s', B('3.1').small, { delay: 1.4, mt: 30 })];
+  const ov = Stack(c.el, 92, 236, 520), ovEls = [St(ov, 'label', 'Three tensions', { delay: .2 }), St(ov, 'h m', B('3.1').headline.replace('three tensions', '*three tensions*'), { delay: .4, mt: 18 }), St(ov, 'p s', B('3.1').small, { delay: 1.4, mt: 30 })];
   const cols = TN.map(([, b], i) => {
     const bt = B(b), st = Stack(c.el, 92, 236, 740);
-    const lab = St(st, 'label', `Tension ${i + 1} of 4`), title = St(st, 'h', '', { mt: 14 }); title.innerHTML = vs(bt.headline);
+    const lab = St(st, 'label', `Tension ${i + 1} of ${NT}`), title = St(st, 'h', '', { mt: 14 }); title.innerHTML = vs(bt.headline);
     const def = St(st, 'p', bt.def, { mt: 22 });
     const side = (l, t) => { const e = St(st, 'side', '', { mt: 34 }); h('div', { class: 'mini', text: l }, e); h('div', { class: 'stxt', html: rich(markNum(t)) }, e); return e; };
     const A = side(bt.left_label, bt.left), Bs = side(bt.right_label, bt.right);
     const ps = Stack(c.el, ZX, 742, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
     const pd = St(ps, 'p decide', '', { mt: 14 }); pd.innerHTML = decide(bt.decision);
     const P = [pl, pp, pd];
-    if (b === '3.4') P.push(Grid2(c.el, 92, 780, 230));    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
+    if (b === '3.3') P.push(Grid2(c.el, 92, 808, 230));    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
     return { head: [lab, title, def], A, B: Bs, P };
   });
-  const tOf = k => (k >= 1 && k <= 16 ? Math.floor((k - 1) / 4) : -1);
+  const tOf = k => (k >= 1 && k <= 4 * NT ? Math.floor((k - 1) / 4) : -1);
   const place = (i, z) => { if (z) dr[i].place(ZX, ZY, ZW); else { const [x, y, w] = cell(i); dr[i].place(x, y, w); } };
   const PD = [0, .3, 1.5, 2.1];      // the label, the proposal, the decision line, and the faint 2 × 2
   c.set = (k, mode, prev) => {
@@ -437,7 +441,7 @@ Divider(5, '5.0');
   els.push(St(st, 'p s', bt.extra[0], { delay: last + .4, mt: 30 }));
   c.set = () => els.forEach(x => on(x));
 }
-/* the recommendations: the report asks the Faculty Board to decide on fifteen, and the six most urgent stand on a line
+/* the recommendations: the working group advises the Faculty Board to adopt fifteen, and the six most urgent stand on a line
    that runs down the right (Joost, 2 December 2026: “Here are the most pressing ones”); the second step turns to the AI
    coordinator of recommendations 5 and 6 and its tasks, while the other four recommendations step back */
 {
@@ -590,7 +594,7 @@ setInterval(() => { if (pw && !pw.closed && t0) { const s2 = Math.floor((Date.no
 
 const overlay = document.getElementById('overlay');
 function showTable() {
-  overlay.innerHTML = `<span class="close">Close ×</span><h2>Recommendations for the Faculty Board</h2><div class="sub">Table 1 of the interim report, from the most urgent to the latest. Proposals until the Faculty Board decides.</div>
+  overlay.innerHTML = `<span class="close">Close ×</span><h2>Recommendations for the Faculty Board</h2><div class="sub">Table 1 of the interim report, from the most urgent to the latest. The working group advises the Faculty Board to adopt them.</div>
     <table><tr><th>No.</th><th>What</th><th>Who</th><th>When</th></tr>${D.table1.map(r => `<tr><td>${r.no}</td><td>${r.what}</td><td>${r.who}</td><td>${r.when}</td></tr>`).join('')}</table>`;
   overlay.hidden = false; overlay.querySelector('.close').onclick = () => { overlay.hidden = true; };
 }
