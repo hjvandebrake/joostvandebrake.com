@@ -252,7 +252,7 @@ window.DATA = {
    "right_label": "Learning",
    "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns, more than any other concern.",
    "proposal": "The FEB Research Institute decides, together with the Graduate School and supervisors, which skills PhD candidates must still master without AI. PhD candidates follow an obligatory course and discuss their use of AI openly with their supervisors.",
-   "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand. With the proposal, a barely visible miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”) stands at the bottom left, below the two sides, as a cue for the speaker.",
+   "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand.",
    "pages": "Section 3.2, Table 5",
    "decision": "The working group advises the Faculty Board to adopt recommendations 12 and 14 in Table 1.",
    "sentences": [
@@ -275,7 +275,7 @@ window.DATA = {
    "right_label": "Control",
    "right": "Respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation.",
    "proposal": "In the course on responsible AI use, PhD candidates and other researchers who want to take part learn to check AI output and to write down their own choice before they consult AI. Researchers who are unsure can ask the AI coordinator.",
-   "visual": "t2o_delegate: two scenes. Left (delegation), the researcher leans back while a page goes into a closed black box (AI); right (control), with no box, the researcher studies a page through a magnifying glass beside a pile still to check and a pile already checked.",
+   "visual": "t2o_delegate: two scenes. Left (delegation), the researcher leans back while a page goes into a closed black box (AI); right (control), with no box, the researcher studies a page through a magnifying glass beside a pile still to check and a pile already checked. With the proposal, a barely visible miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”) stands at the bottom left, below the two sides, as a cue for the speaker: this is what the course teaches (Joost, 7 December 2026; it stood beside productivity vs learning before).",
    "pages": "Section 3.3, Table 5",
    "decision": "The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
    "sentences": [

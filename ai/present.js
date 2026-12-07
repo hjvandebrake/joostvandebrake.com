@@ -345,7 +345,7 @@ Divider(3, '3.0');
     const ps = Stack(c.el, ZX, 742, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
     const pd = St(ps, 'p decide', '', { mt: 14 }); pd.innerHTML = decide(bt.decision);
     const P = [pl, pp, pd];
-    if (b === '3.3') P.push(Grid2(c.el, 92, 808, 230));    // the faint 2 × 2 of the PhD workshop, a cue for the speaker
+    if (b === '3.4') P.push(Grid2(c.el, 92, 808, 230));    // the faint 2 × 2 of the PhD workshop beside delegation vs control, which is what the course teaches (Joost, 7 December 2026)
     return { head: [lab, title, def], A, B: Bs, P };
   });
   const tOf = k => (k >= 1 && k <= 4 * NT ? Math.floor((k - 1) / 4) : -1);
