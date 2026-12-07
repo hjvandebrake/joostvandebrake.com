@@ -2,7 +2,8 @@
    One presentation in six numbered parts and a conclusion; each part opens with a divider. The survey results come
    before the three tensions, each tension ends with the proposal and the recommendations that the working group advises
    the Faculty Board to adopt, part 5 shows the six most urgent of the fifteen recommendations, the AI coordinator, and
-   the costs and their funding, and part 6 looks at the years after 2027. Version 8 follows the report of 7 December
+   the costs against the costs of the current situation and the benefits of the leading models, and part 6
+   looks at the years after 2027, when the quality of research can improve through AI. Version 8 follows the report of 7 December
    (three tensions in a new order, advice instead of decisions); version 7 shortened version 6.
    Each composition (comp) declares its steps; set(k) puts every element into its state for step k. A step forward builds
    that state; a step back or a jump fades calmly to it (the .calm class), so that moving both ways behaves the same.
@@ -442,50 +443,54 @@ Divider(5, '5.0');
   c.set = () => els.forEach(x => on(x));
 }
 /* the recommendations: the working group advises the Faculty Board to adopt fifteen, and the six most urgent stand on a line
-   that runs down the right (Joost, 2 December 2026: “Here are the most pressing ones”); the second step turns to the AI
-   coordinator of recommendations 5 and 6 and its tasks, while the other four recommendations step back */
+   that runs down the right (Joost, 2 December 2026: “Here are the most pressing ones”). One step only: the coordinator
+   step looked like a second slide with the same title (Joost, 7 December 2026), so the advice on the coordinator is
+   one line on the left */
 {
-  const c = Comp('recs', PARTS[4], 2, { notes: [N('5.2'), N('5.3')] });
-  const g = chartSvg(c.el), b1 = B('5.2'), b2 = B('5.3');
+  const c = Comp('recs', PARTS[4], 1, { notes: [N('5.2')] });
+  const g = chartSvg(c.el), b1 = B('5.2');
   const st = Stack(c.el, 92, 196, 820);
-  const head = [St(st, 'label', 'Recommendations', { delay: .2 }), St(st, 'h m', b1.headline.replace('fifteen recommendations', '*fifteen recommendations*'), { delay: .4, mt: 18 })];
-  const box = h('div', { style: { position: 'relative', marginTop: '34px' } }, st);      // the two sentences, or in their place the coordinator
-  const s1 = pos(h('div', { class: 'stack' }, box), 0, 0, 820), s2 = pos(h('div', { class: 'stack' }, box), 0, 0, 820);
-  const intro = [St(s1, 'p', b1.small, { delay: 1.2 }), St(s1, 'p', b1.extra[0], { delay: 1.9, mt: 24 })];
-  const coord = [St(s2, 'label', b2.title, { delay: .3 }),
-    ...b2.items.map((x, i) => NumLine(s2, i + 1, x, '', { delay: .7 + i * .6, mt: i ? 20 : 16 }))];
-  const pd = St(s2, 'p decide', b2.decision, { delay: 2.7, mt: 30 }); coord.push(pd);
-  const LX = 1048, R = Stack(c.el, 1090, 236, 738), rows = [];
+  const els = [St(st, 'label', 'Recommendations', { delay: .2 }), St(st, 'h m', b1.headline.replace('fifteen recommendations', '*fifteen recommendations*'), { delay: .4, mt: 18 }),
+    St(st, 'p', b1.small, { delay: 1.2, mt: 34 }), St(st, 'p', b1.extra[0], { delay: 1.9, mt: 24 }), St(st, 'p decide', b1.decision, { delay: 2.6, mt: 34 })];
+  const LX = 1048, R = Stack(c.el, 1090, 236, 738);
   let d0 = 1.5;
   b1.moments.forEach(([when, , items], gi) => {
-    const m = St(R, 'mom', when, { delay: d0, mt: gi ? 46 : 0 }); h('span', { class: 'mdot' }, m); m.dataset.d = d0;
-    rows.push([m, gi, 0]); d0 += .4;
-    items.forEach(([no, x], j) => { rows.push([NumLine(R, no, x, '', { delay: d0, mt: j ? 16 : 14 }), gi, no]); d0 += .45; });
+    const m = St(R, 'mom', when, { delay: d0, mt: gi ? 46 : 0 }); h('span', { class: 'mdot' }, m); els.push(m); d0 += .4;
+    items.forEach(([no, x], j) => { els.push(NumLine(R, no, x, '', { delay: d0, mt: j ? 16 : 14 })); d0 += .45; });
     d0 += .25;
   });
-  const line = Ink(g, [[LX, 252], [LX, 900]], 63); line.style.transitionDuration = '1.6s'; delay(line, 1.1);
-  c.enter = () => { const last = rows[rows.length - 1][0]; line.setAttribute('d', wobble([[LX, 252], [LX, 236 + last.offsetTop + last.offsetHeight - 14]], 63)); };
-  const btn = delay(h('button', { class: 'btn', text: b1.button }, c.el), 2.4); pos(btn, 92, 936);
+  const line = Ink(g, [[LX, 252], [LX, 900]], 63); line.style.transitionDuration = '1.6s'; delay(line, 1.1); els.push(line);
+  c.enter = () => { const last = R.lastElementChild; line.setAttribute('d', wobble([[LX, 252], [LX, 236 + last.offsetTop + last.offsetHeight - 14]], 63)); };
+  const btn = delay(h('button', { class: 'btn', text: b1.button }, c.el), 2.4); pos(btn, 92, 936); els.push(btn);
   btn.onclick = ev => { ev.stopPropagation(); showTable(); };
-  const els = rows.map(r => r[0]);
-  c.set = (k, mode, prev) => {
-    [...head, line, btn].forEach(x => on(x)); keepDelay(els, prev < 0 && mode === 'build');
-    rows.forEach(([e, gi, no]) => { on(e); e.classList.toggle('dim', k === 1 && (no ? no < 5 : gi === 0)); });
-    intro.forEach(x => on(x, k === 0)); coord.forEach(x => on(x, k === 1));
-  };
+  c.set = () => els.forEach(x => on(x));
 }
-/* the costs: Table 8 in short with the five necessary recommendations, then how the faculty can fund them */
+/* costs and benefits on one slide (Joost, 7 December 2026): Table 8 in short with the five necessary recommendations, and
+   below it four figures in a row, on what the current situation costs and what the leading models offer; the funding
+   sentences are in the narration */
 {
   const c = Comp('costs', PARTS[4], 1, { notes: [N('5.4')] });
   const bt = B('5.4');
-  const els = [T(c.el, 92, 196, 900, 'label', 'Costs', { delay: .2 }),
+  const els = [T(c.el, 92, 196, 900, 'label', 'Costs and benefits', { delay: .2 }),
     T(c.el, 92, 236, 1700, 'h m', bt.headline.replace('five recommendations', '*five recommendations*'), { delay: .4 })];
   const money = t => esc(t).replace(/€[\d,]+/g, '<span class="red">$&</span>');
   const html = '<table><tr><th>Necessary recommendation</th><th>Estimate per year</th></tr>' +
     bt.rows.map(([, what, est]) => `<tr><td>${esc(what)}</td><td>${money(est)}</td></tr>`).join('') + '</table>';
-  const tb = delay(h('div', { class: 't costs', html }, c.el), 1.2); pos(tb, 92, 372, 1736);
-  const st = Stack(c.el, 92, 0, 1560); st.style.top = 'auto'; st.style.bottom = '104px';     // funding: at a fixed distance above the progress line
-  els.push(tb, St(st, 'label', 'Funding', { delay: 2.2 }), St(st, 'p s', bt.small, { delay: 2.5, mt: 12 }), St(st, 'p prop', bt.proposal, { delay: 3.3, mt: 18 }));
+  const st = Stack(c.el, 92, 372, 1736);
+  const tb = delay(h('div', { class: 't costs', html }, st), 1.2); tb.querySelector('table').style.fontSize = '21px'; els.push(tb);     // smaller than on its own slide, to leave room for the figures
+  const rel = e => { e.style.position = 'relative'; return e; };     // blocks inside the nested columns flow like a stack
+  const row = h('div', { style: { display: 'flex', gap: '56px', marginTop: '40px' } }, st);
+  bt.cols.forEach(([title, items], ci) => {
+    const grp = h('div', { style: { flex: '1 1 0' } }, row);
+    els.push(rel(St(grp, 'label', title, { delay: 2.0 + ci * 1.4 })));
+    const two = h('div', { style: { display: 'flex', gap: '36px', marginTop: '12px' } }, grp);
+    items.forEach(([key, text], i) => {
+      const one = h('div', { style: { flex: '1 1 0' } }, two), d = 2.3 + ci * 1.4 + i * .5;
+      els.push(rel(St(one, 'big', key, { delay: d, size: 50 })), rel(St(one, 'p s', text, { delay: d + .2, mt: 8, size: 22 })));
+    });
+  });
+  const sb = Stack(c.el, 92, 0, 1700); sb.style.top = 'auto'; sb.style.bottom = '104px';     // at a fixed distance above the progress line
+  els.push(St(sb, 'src', bt.extra[0], { delay: 4.8 }));
   c.set = () => els.forEach(x => on(x));
 }
 

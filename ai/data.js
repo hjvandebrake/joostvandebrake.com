@@ -156,11 +156,11 @@ window.DATA = {
   },
   "2.6": {
    "id": "2.6",
-   "narration": "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research. The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 the leading models of OpenAI, Google, and Anthropic scored 62, 61, and 59, whereas Mistral’s most capable model scored 26. Since then, Claude Fable 5.2 of Anthropic has reached 65, so the gap has grown further. The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task. The working group does not expect this gap to close soon, because Mistral is a much smaller company than the American providers.",
+   "narration": "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research. The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 the leading models of OpenAI, Google, and Anthropic scored 62, 61, and 59, whereas Mistral’s most capable model scored 26. On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65. The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task. The working group does not expect this gap to close soon, because Mistral is a much smaller company than the American providers.",
    "headline": "An independent index shows that Mistral’s best model lags far behind the leading models.",
    "small": "The index supports the judgement of the respondents who find Mistral not good enough for their research.",
    "extra": [
-    "Since then, Claude Fable 5.2 of Anthropic has reached 65, so the gap has grown further.",
+    "On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65.",
     "Source: Artificial Analysis Intelligence Index, read on 19 November and 4 December 2026"
    ],
    "visual": "Ink bars: GPT-6.2 Astra 62, Gemini 4 Neon 61, Claude Opus 5.5 59, Mistral Large 4 26; two quotes from section 5.1 on slips.",
@@ -168,7 +168,7 @@ window.DATA = {
    "sentences": [
     "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research.",
     "The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 the leading models of OpenAI, Google, and Anthropic scored 62, 61, and 59, whereas Mistral’s most capable model scored 26.",
-    "Since then, Claude Fable 5.2 of Anthropic has reached 65, so the gap has grown further.",
+    "On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65.",
     "The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task.",
     "The working group does not expect this gap to close soon, because Mistral is a much smaller company than the American providers."
    ]
@@ -303,7 +303,7 @@ window.DATA = {
   },
   "4.1": {
    "id": "4.1",
-   "narration": "The university has not approved ChatGPT and Claude, but it tolerates their use through private subscriptions, and the report calls such tools that staff arrange for themselves shadow IT. The Executive Board of the university has said that “shadow IT is a risk in the organisation”. Through private subscriptions, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use. Access is also unequal, because budgets differ from person to person.",
+   "narration": "The university has not approved ChatGPT and Claude, but it tolerates their use through private subscriptions, and the report calls such tools that staff arrange for themselves shadow IT. The Executive Board of the university has said that “shadow IT is a risk in the organisation”. Through private subscriptions, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use. The Dutch Data Protection Authority has already received several reports of data breaches in which employees entered personal data into an AI chatbot. Access is also unequal, because budgets differ from person to person.",
    "headline": "Private subscriptions put research data at risk and make access unequal.",
    "small": "The Executive Board of the university has said that “shadow IT is a risk in the organisation”.",
    "extra": [
@@ -317,6 +317,7 @@ window.DATA = {
     "The university has not approved ChatGPT and Claude, but it tolerates their use through private subscriptions, and the report calls such tools that staff arrange for themselves shadow IT.",
     "The Executive Board of the university has said that “shadow IT is a risk in the organisation”.",
     "Through private subscriptions, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use.",
+    "The Dutch Data Protection Authority has already received several reports of data breaches in which employees entered personal data into an AI chatbot.",
     "Access is also unequal, because budgets differ from person to person."
    ]
   },
@@ -392,7 +393,7 @@ window.DATA = {
   },
   "5.2": {
    "id": "5.2",
-   "narration": "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from the most urgent to the latest. As soon as possible, the Faculty Board can limit the Mistral Vibe licences to staff who use them and allow researchers to pay for AI tools from their research budgets until the university has approved the use of AI tools for all researchers. The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data. Before March 2027 the Faculty Board can ask the university to assess the leading AI tools and to offer the leading models on its own platform, appoint the AI coordinator, and ask the departments to name their contact persons. The Faculty Board can also reserve the budget for access to the leading models, although researchers receive this access only once the university agrees to their use.",
+   "narration": "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from the most urgent to the latest. As soon as possible, the Faculty Board can limit the Mistral Vibe licences to staff who use them and allow researchers to pay for AI tools from their research budgets until the university has approved the use of AI tools for all researchers. The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data. Before March 2027 the Faculty Board can ask the university to assess the leading AI tools and to offer the leading models on its own platform, appoint the AI coordinator, and ask the departments to name their contact persons. For the coordinator, the working group advises a researcher who already has current expertise in AI, because colleagues want an expert who also knows research. The Faculty Board can also reserve the budget for access to the leading models, although researchers receive this access only once the university agrees to their use.",
    "headline": "The working group advises the Faculty Board to adopt fifteen recommendations.",
    "small": "Table 1 lists the recommendations from the most urgent to the latest.",
    "extra": [
@@ -438,38 +439,20 @@ window.DATA = {
    ],
    "button": "All 15 recommendations",
    "visual": "Content slide, no drawing: the headline and two sentences on the left; on the right an ink line runs down through two moments, As soon as possible and Before March 2027, each with three recommendations and their numbers from Table 1. A button opens Table 1 in full.",
-   "pages": "Summary, Table 1, chapter 6",
+   "pages": "Summary, Table 1, sections 5.2 and 6",
+   "decision": "The working group advises that a researcher with current expertise in AI becomes the AI coordinator.",
    "sentences": [
     "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from the most urgent to the latest.",
     "As soon as possible, the Faculty Board can limit the Mistral Vibe licences to staff who use them and allow researchers to pay for AI tools from their research budgets until the university has approved the use of AI tools for all researchers.",
     "The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data.",
     "Before March 2027 the Faculty Board can ask the university to assess the leading AI tools and to offer the leading models on its own platform, appoint the AI coordinator, and ask the departments to name their contact persons.",
+    "For the coordinator, the working group advises a researcher who already has current expertise in AI, because colleagues want an expert who also knows research.",
     "The Faculty Board can also reserve the budget for access to the leading models, although researchers receive this access only once the university agrees to their use."
-   ]
-  },
-  "5.3": {
-   "id": "5.3",
-   "narration": "Recommendations 5 and 6 concern the people whom researchers can turn to. The AI coordinator answers researchers’ questions or refers them to the right person or body, such as the ethics committee or the AI Office of the university. The coordinator also organises the training and keeps an overview of how the departments work with AI. Each department names an AI contact person, who receives about 50 hours a year and passes problems on to the coordinator. The working group advises that a researcher who already has current expertise in AI takes on the role, because colleagues want an expert who also knows research and because the faculty needs the coordinator before March 2027.",
-   "title": "The AI coordinator",
-   "items": [
-    "The coordinator answers researchers’ questions or refers them to the right person or body.",
-    "The coordinator organises the training and asks researchers at every career stage which support they need.",
-    "The coordinator keeps an overview of how the departments work with AI and maintains the FEB guidelines."
-   ],
-   "decision": "The working group advises that a researcher with current expertise in AI takes on the role.",
-   "visual": "Second step of the same slide: the two sentences on the left give way to the three tasks of the AI coordinator and the choice for the Faculty Board; on the right, recommendations 5 and 6 stay and the other four step back.",
-   "pages": "Table 1, section 5.2",
-   "sentences": [
-    "Recommendations 5 and 6 concern the people whom researchers can turn to.",
-    "The AI coordinator answers researchers’ questions or refers them to the right person or body, such as the ethics committee or the AI Office of the university.",
-    "The coordinator also organises the training and keeps an overview of how the departments work with AI.",
-    "Each department names an AI contact person, who receives about 50 hours a year and passes problems on to the coordinator.",
-    "The working group advises that a researcher who already has current expertise in AI takes on the role, because colleagues want an expert who also knows research and because the faculty needs the coordinator before March 2027."
    ]
   },
   "5.4": {
    "id": "5.4",
-   "narration": "The working group separates five recommendations that it considers necessary from two that would be useful but can wait. Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first. The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year. The yearly fund for larger needs and the AI assistant can wait until the university has decided on the commercial tools. As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it. For the remaining expenses the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI.",
+   "narration": "The working group separates five recommendations that it considers necessary from two that would be useful but can wait. Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first. The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year. The Faculty Board should weigh these expenses against the costs of the current situation. The faculty now pays about 38,000 euros a year for 160 Mistral Vibe licences, whereas most researchers work with other tools. Researchers who enter personal data into a private account can also cause a data breach, and the Dutch Data Protection Authority has already received several reports of such breaches. The leading models, on the other hand, save time. In an experiment, professionals who wrote with ChatGPT needed 40 percent less time, and the quality of their work rose by 18 percent. A preliminary finding suggests that each year of progress in AI models reduces the time that professionals need for a task by a further 8 percent. As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it. For the remaining expenses the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI.",
    "headline": "The faculty can start with the five recommendations that the working group considers necessary.",
    "rows": [
     [
@@ -498,15 +481,49 @@ window.DATA = {
      "To be estimated with the Graduate School"
     ]
    ],
-   "small": "Researchers with a research budget or a grant could pay for a basic licence from it, so that the funds first go to PhD candidates.",
-   "proposal": "For the remaining expenses, the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that FEB invests significantly in AI.",
-   "visual": "Content slide, no drawing: Table 8 in short with the five necessary recommendations, then two sentences on funding.",
-   "pages": "26–27",
+   "visual": "Content slide, no drawing: Table 8 in short with the five necessary recommendations; below it four figures in a row, two on what the current situation costs (the licence costs, data breaches) and two on what the leading models offer (40% and 8% less time), and the sources. The funding sentences are in the narration only.",
+   "pages": "Section 5.5, Table 8, references 62 to 64",
+   "cols": [
+    [
+     "What the current situation costs",
+     [
+      [
+       "€38,000",
+       "a year for 160 Mistral Vibe licences, whereas most researchers use other tools."
+      ],
+      [
+       "Data breaches",
+       "when researchers enter personal data into a private account. The Dutch Data Protection Authority has received several reports."
+      ]
+     ]
+    ],
+    [
+     "What the leading models offer",
+     [
+      [
+       "40%",
+       "less time and 18 percent higher quality for professionals who wrote with ChatGPT."
+      ],
+      [
+       "8%",
+       "less time per task for each year of progress in AI models (a preliminary finding)."
+      ]
+     ]
+    ]
+   ],
+   "extra": [
+    "Sources: Autoriteit Persoonsgegevens (2024); Noy & Zhang (2023), Science; Merali (2025), preprint"
+   ],
    "sentences": [
     "The working group separates five recommendations that it considers necessary from two that would be useful but can wait.",
     "Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first.",
     "The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year.",
-    "The yearly fund for larger needs and the AI assistant can wait until the university has decided on the commercial tools.",
+    "The Faculty Board should weigh these expenses against the costs of the current situation.",
+    "The faculty now pays about 38,000 euros a year for 160 Mistral Vibe licences, whereas most researchers work with other tools.",
+    "Researchers who enter personal data into a private account can also cause a data breach, and the Dutch Data Protection Authority has already received several reports of such breaches.",
+    "The leading models, on the other hand, save time.",
+    "In an experiment, professionals who wrote with ChatGPT needed 40 percent less time, and the quality of their work rose by 18 percent.",
+    "A preliminary finding suggests that each year of progress in AI models reduces the time that professionals need for a task by a further 8 percent.",
     "As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it.",
     "For the remaining expenses the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI."
    ]
@@ -514,13 +531,14 @@ window.DATA = {
   "6.0": {
    "id": "6.0",
    "kind": "divider",
-   "narration": "The last part looks beyond 2027, because the question of what AI means for research itself becomes more pressing as AI improves.",
+   "narration": "The last part looks beyond 2027. The working group expects that the quality of research at the faculty can improve in these years, if researchers have access to the leading AI tools and learn to use them well.",
    "headline": "The years after 2027",
-   "small": "The question of what AI means for research itself becomes more pressing as AI improves.",
+   "small": "The quality of research at the faculty can improve through AI, if researchers have the leading tools and learn to use them well.",
    "visual": "Divider: part number, title, one sentence, and the list of the six parts.",
-   "pages": "28",
+   "pages": "Sections 4.4 and 6",
    "sentences": [
-    "The last part looks beyond 2027, because the question of what AI means for research itself becomes more pressing as AI improves."
+    "The last part looks beyond 2027.",
+    "The working group expects that the quality of research at the faculty can improve in these years, if researchers have access to the leading AI tools and learn to use them well."
    ]
   },
   "6.1": {
@@ -545,12 +563,12 @@ window.DATA = {
   },
   "6.2": {
    "id": "6.2",
-   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how the quality of research at the faculty develops when more researchers use AI. During 2027 the working group also advises on which parts of research remain the work of the researcher. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, on this advice and on the continuation of the working group.",
+   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research. During 2027 the working group also advises on which parts of research remain the work of the researcher. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, on this advice and on the continuation of the working group.",
    "headline": "Beyond the short term, the faculty faces strategic questions that the working group prepares for the Faculty Board.",
    "items": [
     "The skills that PhD candidates must still master without AI will change as AI improves.",
     "The faculty has to weigh the capability of the leading models against its dependence on a few providers outside Europe.",
-    "The quality of research at FEB can change when more researchers use AI.",
+    "Researchers at FEB can use AI to improve the quality of their research.",
     "The working group advises on which parts of research remain the work of the researcher."
    ],
    "decision": "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1.",
@@ -558,7 +576,7 @@ window.DATA = {
    "pages": "4, 28",
    "sentences": [
     "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board.",
-    "These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how the quality of research at the faculty develops when more researchers use AI.",
+    "These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research.",
     "During 2027 the working group also advises on which parts of research remain the work of the researcher.",
     "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, on this advice and on the continuation of the working group."
    ]
@@ -649,7 +667,6 @@ window.DATA = {
     "5.0",
     "5.1",
     "5.2",
-    "5.3",
     "5.4"
    ]
   },
@@ -846,7 +863,7 @@ window.DATA = {
   {
    "name": "Tilburg University",
    "tools": "Tilburg built its own platform, Tilly, on which users choose between models of OpenAI, Anthropic, and Mistral.",
-   "access": "All staff and students use Tilly free of charge with their university account."
+   "access": "All staff and students can use Tilly free of charge with their university account."
   },
   {
    "name": "University of Amsterdam",
