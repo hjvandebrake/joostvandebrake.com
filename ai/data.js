@@ -16,13 +16,13 @@ window.DATA = {
   "1.0": {
    "id": "1.0",
    "kind": "divider",
-   "narration": "The working group advises the Faculty Board on the research ecosystem that researchers at the faculty need to work responsibly with AI.",
+   "narration": "The working group advises the Faculty Board on how the faculty can support its researchers in working responsibly with AI.",
    "headline": "Introduction",
    "small": "The working group advises the Faculty Board on the research ecosystem that researchers need to work responsibly with AI.",
    "visual": "Divider: part number, title, one sentence, and the list of the six parts.",
    "pages": "3, 5",
    "sentences": [
-    "The working group advises the Faculty Board on the research ecosystem that researchers at the faculty need to work responsibly with AI."
+    "The working group advises the Faculty Board on how the faculty can support its researchers in working responsibly with AI."
    ]
   },
   "1.1": {
@@ -65,7 +65,7 @@ window.DATA = {
    "kind": "divider",
    "narration": "The second part describes the survey that the working group held among the researchers of the faculty, and it shows how researchers use AI, how they get access to it, and what concerns them.",
    "headline": "How researchers at FEB use AI",
-   "small": "The survey shows how researchers at FEB use AI, how they get access to it, and what concerns them.",
+   "small": "Almost all researchers who answered the survey use AI, and most of them pay for it with their own money.",
    "visual": "Divider: part number, title, one sentence, and the list of the six parts.",
    "pages": "8–12",
    "sentences": [
@@ -124,19 +124,19 @@ window.DATA = {
   },
   "2.4": {
    "id": "2.4",
-   "narration": "The survey shows that many researchers pay for AI themselves and that they want the faculty to pay instead. When the working group asked which support from the faculty would be useful, 67 percent of all respondents gave access to good tools through the university the highest rating of extremely useful.",
+   "narration": "The survey shows that many researchers pay for AI themselves and that they want the faculty to pay instead. When the working group asked which support from the faculty would be useful, 67 percent of all respondents rated access to good tools through the university as extremely useful, which is the highest rating.",
    "headline": "Many researchers want the faculty to pay for their AI tools.",
    "small": "67% of all respondents call access to good AI tools through the university extremely useful.",
    "visual": "The approved quote scene: crowd of thirty, eight real quotes on slips (pages 9 and 23), two in three of the crowd turn red.",
    "pages": "9, 23",
    "sentences": [
     "The survey shows that many researchers pay for AI themselves and that they want the faculty to pay instead.",
-    "When the working group asked which support from the faculty would be useful, 67 percent of all respondents gave access to good tools through the university the highest rating of extremely useful."
+    "When the working group asked which support from the faculty would be useful, 67 percent of all respondents rated access to good tools through the university as extremely useful, which is the highest rating."
    ]
   },
   "2.5": {
    "id": "2.5",
-   "narration": "The university does offer an AI tool, namely Mistral Vibe of the French company Mistral, but only 21 percent of users work with Mistral Vibe, against 70 percent for ChatGPT and 68 percent for Claude. The 21 percent differs slightly from the 20 percent who use the university licence, because the two figures come from different questions. In the open questions, 16 respondents write that the tools of the university are not good enough for their research or ask for the leading models, and eight of them name Mistral. The faculty currently pays about 240 euros a year for each of its 160 licences for Mistral Vibe.",
+   "narration": "The university does offer an AI tool, namely Mistral Vibe of the French company Mistral, but only 21 percent of users work with Mistral Vibe, against 70 percent for ChatGPT and 68 percent for Claude. The 21 percent differs slightly from the 20 percent who use the university licence, because the two figures come from different questions. In the open questions, 16 respondents write that the tools of the university are not good enough for their research or ask for the leading models, by which the report means the most advanced models of OpenAI, Anthropic, and Google, and eight of them name Mistral. The faculty currently pays about 240 euros a year for each of its 160 licences for Mistral Vibe.",
    "headline": "Few researchers use Mistral Vibe, which is the AI tool that the university offers.",
    "small": "Share of users who work with each tool",
    "extra": [
@@ -150,27 +150,27 @@ window.DATA = {
    "sentences": [
     "The university does offer an AI tool, namely Mistral Vibe of the French company Mistral, but only 21 percent of users work with Mistral Vibe, against 70 percent for ChatGPT and 68 percent for Claude.",
     "The 21 percent differs slightly from the 20 percent who use the university licence, because the two figures come from different questions.",
-    "In the open questions, 16 respondents write that the tools of the university are not good enough for their research or ask for the leading models, and eight of them name Mistral.",
+    "In the open questions, 16 respondents write that the tools of the university are not good enough for their research or ask for the leading models, by which the report means the most advanced models of OpenAI, Anthropic, and Google, and eight of them name Mistral.",
     "The faculty currently pays about 240 euros a year for each of its 160 licences for Mistral Vibe."
    ]
   },
   "2.6": {
    "id": "2.6",
-   "narration": "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research. The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 the leading models of OpenAI, Google, and Anthropic scored 62, 61, and 59, whereas Mistral’s most capable model scored 26. On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65. The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task. The working group does not expect this gap to close soon, because Mistral is a much smaller company than the American providers.",
-   "headline": "An independent index shows that Mistral’s best model lags far behind the leading models.",
+   "narration": "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research. The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 GPT-6.2 Astra of OpenAI scored 62, Gemini 4 Neon of Google 61, and Claude Opus 5.5 of Anthropic 59, whereas Mistral Large 4, the most capable model of Mistral, scored 26. On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65. The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task. The working group does not expect this difference to become much smaller soon, because Mistral is a much smaller company than the American providers.",
+   "headline": "An independent index shows that Mistral’s best model lags far behind the leading models of OpenAI, Google, and Anthropic.",
    "small": "The index supports the judgement of the respondents who find Mistral not good enough for their research.",
    "extra": [
-    "On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65.",
+    "On 19 November 2026, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65.",
     "Source: Artificial Analysis Intelligence Index, read on 19 November and 4 December 2026"
    ],
    "visual": "Ink bars: GPT-6.2 Astra 62, Gemini 4 Neon 61, Claude Opus 5.5 59, Mistral Large 4 26; two quotes from section 5.1 on slips.",
    "pages": "Section 5.1, Figure 4",
    "sentences": [
     "An independent index supports the judgement of the respondents who find the tools of the university not good enough for their research.",
-    "The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 the leading models of OpenAI, Google, and Anthropic scored 62, 61, and 59, whereas Mistral’s most capable model scored 26.",
+    "The Artificial Analysis Intelligence Index combines nine tests into one score, and on 19 November 2026 GPT-6.2 Astra of OpenAI scored 62, Gemini 4 Neon of Google 61, and Claude Opus 5.5 of Anthropic 59, whereas Mistral Large 4, the most capable model of Mistral, scored 26.",
     "On the same date, Claude Fable 5.2 of Anthropic, which the figure does not show, scored 65.",
     "The tests in the index are not research tasks at the faculty, and how much researchers notice the difference depends on the task.",
-    "The working group does not expect this gap to close soon, because Mistral is a much smaller company than the American providers."
+    "The working group does not expect this difference to become much smaller soon, because Mistral is a much smaller company than the American providers."
    ]
   },
   "2.7": {
@@ -207,7 +207,7 @@ window.DATA = {
   "3.1": {
    "id": "3.1",
    "narration": "The working group identified the tensions in the survey answers and afterwards compared them with the literature and with policy documents on AI. The working group calls a pair of demands a tension when both demands are valid, conflict with each other, and persist. The working group therefore expects the three tensions to remain when the AI tools improve, and it does not ask the Faculty Board to choose one side of a tension. Instead, the working group advises how the faculty can deal with each tension, and it discusses the tensions in order of their importance for the faculty.",
-   "headline": "The survey answers show three tensions between what researchers want from AI.",
+   "headline": "The survey answers show three tensions in what researchers want from AI.",
    "small": "In each tension, two valid demands conflict with each other and persist.",
    "visual": "Overview of the three tension drawings with their names: two on top, one centred below.",
    "pages": "Chapter 3",
@@ -222,7 +222,7 @@ window.DATA = {
    "id": "3.2",
    "narration": "The first tension is between what researchers want and what the university offers. Researchers want to work with the most capable AI tools, whereas the university offers tools with which it keeps control over research data and over the tools on which research depends, which the report calls sovereignty. Most respondents work with commercial tools that the university tolerates but has not approved, and 68 percent of users pay for these tools themselves. Access to good tools and a budget for tools are also the forms of support that respondents rate as most useful. At the same time, 33 percent of respondents chose privacy, confidential data, or intellectual property as one of the three greatest concerns about AI. The working group therefore proposes that every researcher who wants it gets approved use of the same tools, ideally on a shared platform of the university. Until the university approves this use, researchers record in a short procedure which tool they use for which data. The working group advises the Faculty Board to adopt recommendations 3, 4, and 7 in Table 1.",
    "headline": "Capability vs sovereignty",
-   "def": "Researchers want the most capable AI tools, whereas the university offers tools with which it keeps control over research data. The report calls this control sovereignty.",
+   "def": "Researchers want the most capable AI tools, whereas the university offers tools with which it keeps control over research data and over the tools on which research depends. The report calls this control sovereignty.",
    "left_label": "Capability",
    "left": "68% of users pay themselves for commercial tools such as ChatGPT and Claude, which the university tolerates but has not approved.",
    "right_label": "Sovereignty",
@@ -244,13 +244,13 @@ window.DATA = {
   },
   "3.3": {
    "id": "3.3",
-   "narration": "The second tension is between finishing research sooner with AI and learning how to do research. In the survey, 43 percent of respondents chose saving time on routine tasks as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns. Respondents chose this concern more often than any other, so this is the tension that researchers at the faculty experience most clearly themselves. The tension is strongest for PhD candidates, of whom 82 percent use AI regularly for programming while many of them are still learning this skill. The working group therefore proposes that the FEB Research Institute decides, together with the Graduate School and supervisors, which skills PhD candidates must still master without AI. PhD candidates also follow an obligatory course on responsible AI use and discuss their use of AI openly with their supervisors. The working group advises the Faculty Board to adopt recommendations 12 and 14 in Table 1.",
+   "narration": "The second tension is between finishing research sooner with AI and learning how to do research. In the survey, 43 percent of respondents chose saving time on routine tasks as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns. Respondents chose this concern more often than any other, so this is the tension that researchers at the faculty experience most clearly themselves. For the faculty, the tension is strongest in the supervision of PhD candidates, because 82 percent of the PhD candidates who use AI work with it regularly for programming while many of them are still learning this skill. The working group therefore proposes that the FEB Research Institute decides, together with the Graduate School and supervisors, which skills PhD candidates must still master without AI. PhD candidates also follow an obligatory course on responsible AI use and discuss their use of AI openly with their supervisors. The working group advises the Faculty Board to adopt recommendations 12 and 14 in Table 1.",
    "headline": "Productivity vs learning",
    "def": "Researchers want to finish their research sooner with AI, and they also want to learn how to do research.",
    "left_label": "Productivity",
    "left": "43% of respondents chose saving time on routine tasks as one of the three greatest benefits of AI.",
    "right_label": "Learning",
-   "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns, more than any other concern.",
+   "right": "53% of respondents chose the loss of research skills as one of the three greatest concerns, more often than any other concern.",
    "proposal": "The FEB Research Institute decides, together with the Graduate School and supervisors, which skills PhD candidates must still master without AI. PhD candidates follow an obligatory course and discuss their use of AI openly with their supervisors.",
    "visual": "t3f_learn: left, the researcher works with an AI agent on a laptop and the desk is full of finished work; right, the researcher learns from a textbook and writes exercises by hand.",
    "pages": "Section 3.2, Table 5",
@@ -259,7 +259,7 @@ window.DATA = {
     "The second tension is between finishing research sooner with AI and learning how to do research.",
     "In the survey, 43 percent of respondents chose saving time on routine tasks as one of the three greatest benefits of AI, but 53 percent chose the loss of research skills as one of the three greatest concerns.",
     "Respondents chose this concern more often than any other, so this is the tension that researchers at the faculty experience most clearly themselves.",
-    "The tension is strongest for PhD candidates, of whom 82 percent use AI regularly for programming while many of them are still learning this skill.",
+    "For the faculty, the tension is strongest in the supervision of PhD candidates, because 82 percent of the PhD candidates who use AI work with it regularly for programming while many of them are still learning this skill.",
     "The working group therefore proposes that the FEB Research Institute decides, together with the Graduate School and supervisors, which skills PhD candidates must still master without AI.",
     "PhD candidates also follow an obligatory course on responsible AI use and discuss their use of AI openly with their supervisors.",
     "The working group advises the Faculty Board to adopt recommendations 12 and 14 in Table 1."
@@ -267,7 +267,7 @@ window.DATA = {
   },
   "3.4": {
    "id": "3.4",
-   "narration": "The third tension is between handing tasks to AI and staying in control of research. For a researcher, AI works like a closed black box, because the researcher sees what goes in and what comes out but cannot easily see how AI does the work. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation. As a result, respondents hardly experience this tension as a problem, although studies suggest that it is strongly present. The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn how to check the code and references that AI produces, and to decide on their research design and interpretation before they ask AI. Researchers who are unsure can ask the AI coordinator. The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
+   "narration": "The third tension is between handing tasks to AI and staying in control of research. For a researcher, AI works like a closed black box, because the researcher sees what goes in and what comes out but cannot easily see how AI does the work. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation. Because most respondents feel able to judge AI, they hardly experience this tension as a problem, although recent studies suggest that it is strongly present. The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn to check the code and references that AI produces and to decide on their research design and interpretation before they ask AI. Researchers who are unsure can ask the AI coordinator. The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
    "headline": "Delegation vs control",
    "def": "Researchers want to hand tasks to AI and stay in control, but they cannot easily see how AI does the work.",
    "left_label": "Delegation",
@@ -283,8 +283,8 @@ window.DATA = {
     "For a researcher, AI works like a closed black box, because the researcher sees what goes in and what comes out but cannot easily see how AI does the work.",
     "Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design.",
     "To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation.",
-    "As a result, respondents hardly experience this tension as a problem, although studies suggest that it is strongly present.",
-    "The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn how to check the code and references that AI produces, and to decide on their research design and interpretation before they ask AI.",
+    "Because most respondents feel able to judge AI, they hardly experience this tension as a problem, although recent studies suggest that it is strongly present.",
+    "The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn to check the code and references that AI produces and to decide on their research design and interpretation before they ask AI.",
     "Researchers who are unsure can ask the AI coordinator.",
     "The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1."
    ]
@@ -303,48 +303,48 @@ window.DATA = {
   },
   "4.1": {
    "id": "4.1",
-   "narration": "The university has not approved ChatGPT and Claude, but it tolerates their use through private subscriptions, and the report calls such tools that staff arrange for themselves shadow IT. The Executive Board of the university has said that “shadow IT is a risk in the organisation”. Through private subscriptions, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use. The Dutch Data Protection Authority has already received several reports of data breaches in which employees entered personal data into an AI chatbot. Access is also unequal, because budgets differ from person to person.",
-   "headline": "Private subscriptions put research data at risk and make access unequal.",
-   "small": "The Executive Board of the university has said that “shadow IT is a risk in the organisation”.",
+   "narration": "The university has not approved ChatGPT and Claude, but it tolerates their use through private accounts, and the report calls such tools that staff arrange for themselves shadow IT. The Executive Board of the university has said that “shadow IT is a risk in the organisation”. Through private accounts, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use. The Dutch Data Protection Authority has already received several reports of data breaches in which employees entered personal data into an AI chatbot. Researchers also do not have equal access to AI, because budgets differ from person to person.",
+   "headline": "Private accounts put research data at risk and make access unequal.",
+   "small": "The Executive Board of the university has said that “shadow IT is a risk in the organisation”, which refers to tools that staff arrange for themselves.",
    "extra": [
-    "Research data may go into tools without a data processing agreement.",
+    "Research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data.",
     "The university cannot see which tools its researchers use.",
-    "Access is unequal, because budgets differ from person to person."
+    "Researchers do not have equal access, because budgets differ from person to person."
    ],
    "visual": "n2_shadow, smaller, to the right of the words of the Executive Board and the three risks.",
    "pages": "3, 16–17",
    "sentences": [
-    "The university has not approved ChatGPT and Claude, but it tolerates their use through private subscriptions, and the report calls such tools that staff arrange for themselves shadow IT.",
+    "The university has not approved ChatGPT and Claude, but it tolerates their use through private accounts, and the report calls such tools that staff arrange for themselves shadow IT.",
     "The Executive Board of the university has said that “shadow IT is a risk in the organisation”.",
-    "Through private subscriptions, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use.",
+    "Through private accounts, research data may go into tools without a data processing agreement, which is the contract on how a provider may use and must protect the data, and the university cannot see which tools its researchers use.",
     "The Dutch Data Protection Authority has already received several reports of data breaches in which employees entered personal data into an AI chatbot.",
-    "Access is also unequal, because budgets differ from person to person."
+    "Researchers also do not have equal access to AI, because budgets differ from person to person."
    ]
   },
   "4.2": {
    "id": "4.2",
-   "narration": "Forbidding private subscriptions would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly. The risks become smaller when researchers have a better alternative, namely approved use of the same tools for everyone, under a contract with a data processing agreement, together with instructions on responsible use. Until such approved use is possible, a short procedure can make the use of tolerated tools safer, in the same way as ethical review and informed consent make research with people possible within the rules.",
+   "narration": "Forbidding private accounts would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly. The risks become smaller when researchers have a better alternative, namely approved use of the same tools for everyone, under a contract with a data processing agreement, together with instructions on responsible use. Until such approved use is possible, a short procedure can make the use of tolerated tools safer, in the same way as ethical review and informed consent make research with people possible within the rules.",
    "headline": "",
-   "small": "Forbidding private subscriptions would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly.",
+   "small": "Forbidding private accounts would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly.",
    "extra": [
-    "The risks become smaller when researchers have a better alternative."
+    "The risks become smaller when every researcher has approved use of the same tools, with instructions on responsible use."
    ],
    "visual": "Second step of the same slide: the three risks give way to these two sentences, and the drawing stays.",
    "pages": "17",
    "sentences": [
-    "Forbidding private subscriptions would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly.",
+    "Forbidding private accounts would not remove these risks, because researchers who feel that they need the leading models would keep using them, only less visibly.",
     "The risks become smaller when researchers have a better alternative, namely approved use of the same tools for everyone, under a contract with a data processing agreement, together with instructions on responsible use.",
     "Until such approved use is possible, a short procedure can make the use of tolerated tools safer, in the same way as ethical review and informed consent make research with people possible within the rules."
    ]
   },
   "4.3": {
    "id": "4.3",
-   "narration": "Researchers at many other universities work with the leading models. Most Dutch universities that the working group looked at build an AI platform of their own. The universities and business schools abroad that the working group looked at more often have a contract with a commercial provider, such as OpenAI. The University of Groningen offers Mistral Vibe and is building its own platform, which focuses on smaller open models that run on the university’s own servers. The Executive Board has promised a “no, unless” guideline for licences outside the offer of the university, which makes the university’s own offer more important. The working group therefore advises that the Faculty Board asks the university to offer the leading models on its own platform. Without access to the leading models, researchers at the faculty risk falling behind their international peers.",
-   "headline": "Researchers at many other universities work with the leading models, whereas the University of Groningen offers only Mistral Vibe.",
-   "small": "The Dutch universities mostly build an AI platform of their own.",
+   "narration": "Researchers at many other universities work with the leading models. Most Dutch universities that the working group looked at build an AI platform of their own. The universities and business schools abroad that the working group looked at more often have a contract with a commercial provider, such as OpenAI, than Dutch universities do. The University of Groningen offers Mistral Vibe and is building its own platform, which focuses on smaller open models that run on the university’s own servers. The Executive Board has promised a “no, unless” guideline for licences outside the offer of the university, which means that such licences are not allowed unless an exception applies. This guideline makes the university’s own offer more important. The working group therefore advises that the Faculty Board asks the university to offer the leading models on its own platform. Without access to the leading models, researchers at the faculty risk falling behind their international peers.",
+   "headline": "Researchers at many other universities work with the leading models, whereas researchers at the University of Groningen have no approved access to them.",
+   "small": "Most of the Dutch universities build an AI platform of their own.",
    "extra": [
     "A platform is a website through which staff use AI models while the university keeps control over the data.",
-    "The universities abroad more often have a contract with a provider such as OpenAI."
+    "Universities abroad more often have a contract with a provider such as OpenAI than Dutch universities do."
    ],
    "visual": "Two ink columns under their headings: the Dutch universities with their own platform and the universities abroad with a contract, names only. Each institution can be opened for its details (Table 6).",
    "pages": "3, 18–20, 22",
@@ -352,9 +352,10 @@ window.DATA = {
    "sentences": [
     "Researchers at many other universities work with the leading models.",
     "Most Dutch universities that the working group looked at build an AI platform of their own.",
-    "The universities and business schools abroad that the working group looked at more often have a contract with a commercial provider, such as OpenAI.",
+    "The universities and business schools abroad that the working group looked at more often have a contract with a commercial provider, such as OpenAI, than Dutch universities do.",
     "The University of Groningen offers Mistral Vibe and is building its own platform, which focuses on smaller open models that run on the university’s own servers.",
-    "The Executive Board has promised a “no, unless” guideline for licences outside the offer of the university, which makes the university’s own offer more important.",
+    "The Executive Board has promised a “no, unless” guideline for licences outside the offer of the university, which means that such licences are not allowed unless an exception applies.",
+    "This guideline makes the university’s own offer more important.",
     "The working group therefore advises that the Faculty Board asks the university to offer the leading models on its own platform.",
     "Without access to the leading models, researchers at the faculty risk falling behind their international peers."
    ]
@@ -364,7 +365,7 @@ window.DATA = {
    "kind": "divider",
    "narration": "The fifth part describes what the working group recommends to the Faculty Board for 2027.",
    "headline": "What the faculty should do in 2027",
-   "small": "The working group recommends what the faculty should put in place in 2027.",
+   "small": "The working group makes fifteen recommendations to the Faculty Board for 2027.",
    "visual": "Divider: part number, title, one sentence, and the list of the six parts.",
    "pages": "3, 21",
    "sentences": [
@@ -377,7 +378,7 @@ window.DATA = {
    "headline": "The working group gives no advice on how to work with particular AI tools, because such advice would soon be out of date.",
    "small": "Of the widely cited findings about language models that were old enough to be measured, only 31% still held at full strength two years after publication.",
    "extra": [
-    "The working group proposes that the faculty reviews its recommendations every year.",
+    "The working group proposes that the faculty reviews the recommendations every year.",
     "After 6 months 64%",
     "After 1 year 47%",
     "After 2 years 31%",
@@ -393,9 +394,9 @@ window.DATA = {
   },
   "5.2": {
    "id": "5.2",
-   "narration": "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from the most urgent to the latest. As soon as possible, the Faculty Board can limit the Mistral Vibe licences to staff who use them and allow researchers to pay for AI tools from their research budgets until the university has approved the use of AI tools for all researchers. The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data. Before March 2027 the Faculty Board can ask the university to assess the leading AI tools and to offer the leading models on its own platform, appoint the AI coordinator, and ask the departments to name their contact persons. For the coordinator, the working group advises a researcher who already has current expertise in AI, because colleagues want an expert who also knows research. The Faculty Board can also reserve the budget for access to the leading models, although researchers receive this access only once the university agrees to their use.",
+   "narration": "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from most to least urgent. As soon as possible, the Faculty Board can pay for Mistral Vibe only for staff who use it and tell the university that Mistral Vibe does not meet the needs of most researchers at FEB. Until the university has approved the use of AI tools for all researchers, the Faculty Board can also allow researchers to pay for these tools from their research budgets. The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data. Before March 2027 the Faculty Board can ask the university to assess the leading AI tools, to offer the leading models on its own platform, and to agree to the short procedure. In the same period it can appoint the AI coordinator and ask the departments to name their contact persons. For the coordinator, the working group advises a researcher who already has current expertise in AI, because colleagues want an expert who also knows research. Once the university agrees to the use of the leading models, every researcher who wants it gets access from September 2027, and PhD candidates come first.",
    "headline": "The working group advises the Faculty Board to adopt fifteen recommendations.",
-   "small": "Table 1 lists the recommendations from the most urgent to the latest.",
+   "small": "Table 1 lists the recommendations from most to least urgent.",
    "extra": [
     "The faculty can take the first step on most of them in the first half of 2027."
    ],
@@ -410,7 +411,7 @@ window.DATA = {
       ],
       [
        2,
-       "Researchers may pay for AI tools from their research budgets."
+       "Until the university approves AI tools, researchers may pay for them from their research budgets."
       ],
       [
        3,
@@ -442,17 +443,19 @@ window.DATA = {
    "pages": "Summary, Table 1, sections 5.2 and 6",
    "decision": "The working group advises that a researcher with current expertise in AI becomes the AI coordinator.",
    "sentences": [
-    "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from the most urgent to the latest.",
-    "As soon as possible, the Faculty Board can limit the Mistral Vibe licences to staff who use them and allow researchers to pay for AI tools from their research budgets until the university has approved the use of AI tools for all researchers.",
+    "The working group advises the Faculty Board to adopt the fifteen recommendations in Table 1, which lists them from most to least urgent.",
+    "As soon as possible, the Faculty Board can pay for Mistral Vibe only for staff who use it and tell the university that Mistral Vibe does not meet the needs of most researchers at FEB.",
+    "Until the university has approved the use of AI tools for all researchers, the Faculty Board can also allow researchers to pay for these tools from their research budgets.",
     "The faculty can also introduce the short procedure in which researchers record which AI tool they use for which data.",
-    "Before March 2027 the Faculty Board can ask the university to assess the leading AI tools and to offer the leading models on its own platform, appoint the AI coordinator, and ask the departments to name their contact persons.",
+    "Before March 2027 the Faculty Board can ask the university to assess the leading AI tools, to offer the leading models on its own platform, and to agree to the short procedure.",
+    "In the same period it can appoint the AI coordinator and ask the departments to name their contact persons.",
     "For the coordinator, the working group advises a researcher who already has current expertise in AI, because colleagues want an expert who also knows research.",
-    "The Faculty Board can also reserve the budget for access to the leading models, although researchers receive this access only once the university agrees to their use."
+    "Once the university agrees to the use of the leading models, every researcher who wants it gets access from September 2027, and PhD candidates come first."
    ]
   },
   "5.4": {
    "id": "5.4",
-   "narration": "The working group separates five recommendations that it considers necessary from two that would be useful but can wait. Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first. The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year. The Faculty Board should weigh these expenses against the costs of the current situation. The faculty now pays about 38,000 euros a year for 160 Mistral Vibe licences, whereas most researchers work with other tools. Researchers who enter personal data into a private account can also cause a data breach, and the Dutch Data Protection Authority has already received several reports of such breaches. The leading models, on the other hand, save time. In an experiment, professionals who wrote with ChatGPT needed 40 percent less time, and the quality of their work rose by 18 percent. A preliminary finding suggests that each year of progress in AI models reduces the time that professionals need for a task by a further 8 percent. As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it. For the remaining expenses the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI.",
+   "narration": "The working group separates five recommendations that it considers necessary from two that would be useful but can wait, namely a yearly fund for needs beyond a basic licence and an AI assistant that answers questions about the rules for AI. Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first. The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year. The Faculty Board should weigh these expenses against the costs of the current situation. The faculty now pays about 38,000 euros a year for 160 Mistral Vibe licences, whereas most researchers work with other tools. Researchers who enter personal data into a private account can also cause a data breach, and the Dutch Data Protection Authority has already received several reports of such breaches. The leading models, on the other hand, can save time. In an experiment, professionals who wrote with ChatGPT needed 40 percent less time, and the quality of their work rose by 18 percent. A preliminary finding suggests that each year of progress in AI models reduces the time that professionals need for a task by a further 8 percent. As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it, so that the faculty’s funds first go to PhD candidates, although access then still depends on the budget of each researcher. For the remaining expenses the working group thinks that the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI.",
    "headline": "The faculty can start with the five recommendations that the working group considers necessary.",
    "rows": [
     [
@@ -515,17 +518,17 @@ window.DATA = {
     "Sources: Autoriteit Persoonsgegevens (2024); Noy & Zhang (2023), Science; Merali (2025), preprint"
    ],
    "sentences": [
-    "The working group separates five recommendations that it considers necessary from two that would be useful but can wait.",
+    "The working group separates five recommendations that it considers necessary from two that would be useful but can wait, namely a yearly fund for needs beyond a basic licence and an AI assistant that answers questions about the rules for AI.",
     "Access with basic licences costs about 260 euros a year per researcher, which is 26,000 euros for every hundred researchers, and PhD candidates come first.",
     "The coordinator costs the salary of one day a week, and the contact persons together receive about 350 hours a year.",
     "The Faculty Board should weigh these expenses against the costs of the current situation.",
     "The faculty now pays about 38,000 euros a year for 160 Mistral Vibe licences, whereas most researchers work with other tools.",
     "Researchers who enter personal data into a private account can also cause a data breach, and the Dutch Data Protection Authority has already received several reports of such breaches.",
-    "The leading models, on the other hand, save time.",
+    "The leading models, on the other hand, can save time.",
     "In an experiment, professionals who wrote with ChatGPT needed 40 percent less time, and the quality of their work rose by 18 percent.",
     "A preliminary finding suggests that each year of progress in AI models reduces the time that professionals need for a task by a further 8 percent.",
-    "As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it.",
-    "For the remaining expenses the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI."
+    "As long as the faculty cannot fund access for everyone, researchers with a research budget or a grant could pay for a basic licence from it, so that the faculty’s funds first go to PhD candidates, although access then still depends on the budget of each researcher.",
+    "For the remaining expenses the working group thinks that the Faculty Board should look for budget at the level of the faculty, because the Strategic Plan calls it crucial that the faculty invests significantly in AI."
    ]
   },
   "6.0": {
@@ -543,9 +546,9 @@ window.DATA = {
   },
   "6.1": {
    "id": "6.1",
-   "narration": "What AI means for research itself and for the profession of the researcher is a broader question, and this question becomes more pressing as AI improves. Recent AI systems have already proven able to generate research ideas, write code, run experiments, and write the full manuscript. Such systems can burden review systems that are already overwhelmed, and submissions to the journal Organization Science, for example, have risen by 42 percent since the release of ChatGPT. The faculty cannot solve this problem for academic research as a whole, but it can make sure that its own researchers do not add to the problem.",
+   "narration": "What AI means for research itself and for the profession of the researcher is a broader question, and this question becomes more pressing as AI improves. Recent AI systems have already shown that they can generate research ideas, write code, run experiments, and write a full manuscript. Such systems can add to the burden on reviewers, who are already overwhelmed. Journals also receive more submissions than before, and submissions to Organization Science have risen by 42 percent since the release of ChatGPT. The faculty cannot solve this problem for academic research as a whole, but it can make sure that its own researchers do not add to the problem.",
    "headline": "Recent AI systems can already generate research ideas, write code, run experiments, and write a full manuscript.",
-   "small": "Such systems can burden review systems that are already overwhelmed.",
+   "small": "Such systems can add to the burden on reviewers, who are already overwhelmed.",
    "big": "42%",
    "extra": [
     "more submissions reached Organization Science after the release of ChatGPT.",
@@ -556,20 +559,21 @@ window.DATA = {
    "pages": "6, 20, 28",
    "sentences": [
     "What AI means for research itself and for the profession of the researcher is a broader question, and this question becomes more pressing as AI improves.",
-    "Recent AI systems have already proven able to generate research ideas, write code, run experiments, and write the full manuscript.",
-    "Such systems can burden review systems that are already overwhelmed, and submissions to the journal Organization Science, for example, have risen by 42 percent since the release of ChatGPT.",
+    "Recent AI systems have already shown that they can generate research ideas, write code, run experiments, and write a full manuscript.",
+    "Such systems can add to the burden on reviewers, who are already overwhelmed.",
+    "Journals also receive more submissions than before, and submissions to Organization Science have risen by 42 percent since the release of ChatGPT.",
     "The faculty cannot solve this problem for academic research as a whole, but it can make sure that its own researchers do not add to the problem."
    ]
   },
   "6.2": {
    "id": "6.2",
-   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research. During 2027 the working group also advises on which parts of research remain the work of the researcher. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, on this advice and on the continuation of the working group.",
+   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research. During 2027 the working group also advises on which parts of research remain the work of the researcher. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, so that the working group continues alongside the coordinator and advises the board on these questions.",
    "headline": "Beyond the short term, the faculty faces strategic questions that the working group prepares for the Faculty Board.",
    "items": [
-    "The skills that PhD candidates must still master without AI will change as AI improves.",
-    "The faculty has to weigh the capability of the leading models against its dependence on a few providers outside Europe.",
-    "Researchers at FEB can use AI to improve the quality of their research.",
-    "The working group advises on which parts of research remain the work of the researcher."
+    "How do the skills that PhD candidates must still master without AI change as AI improves?",
+    "How does the faculty weigh the capability of the leading models against its dependence on a few providers outside Europe?",
+    "How can researchers at FEB use AI to improve the quality of their research?",
+    "Which parts of research remain the work of the researcher?"
    ],
    "decision": "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1.",
    "visual": "Content slide, no drawing: four numbered questions one below the other, then the decision line.",
@@ -578,19 +582,19 @@ window.DATA = {
     "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board.",
     "These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research.",
     "During 2027 the working group also advises on which parts of research remain the work of the researcher.",
-    "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, on this advice and on the continuation of the working group."
+    "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, so that the working group continues alongside the coordinator and advises the board on these questions."
    ]
   },
   "7.1": {
    "id": "7.1",
-   "narration": "The survey suggests that most researchers at the faculty have already made AI part of their research, mostly with tools that they chose and paid for themselves, and that they are well aware of what AI may cost them in research skills and in the quality of research. Researchers should not have to deal with these tensions on their own. The working group therefore concludes that the faculty should strengthen the research ecosystem around them, with approved use of the same AI tools for everyone, training in how to use them, an AI coordinator and contact persons, and guidelines for research at the faculty. The faculty can take the first steps in the first half of 2027.",
+   "narration": "The survey suggests that most researchers at the faculty have already made AI part of their research, mostly with tools that they chose and paid for themselves, and that they are well aware of what AI may cost them in research skills and in the quality of research. Researchers should not have to deal with the three tensions on their own. The working group therefore concludes that the faculty should strengthen the research ecosystem around them, with approved use of the same AI tools for everyone, training in how to use them, an AI coordinator and contact persons, and guidelines for research at the faculty. The faculty can take the first steps in the first half of 2027.",
    "headline": "The faculty should strengthen the research ecosystem around its researchers.",
    "visual": "The opening drawing returns as a bookend: the researcher in red inside the ring, now labelled with the four parts (Tools, Training, Coordinator, Guidelines).",
    "pages": "28–29",
    "small": "The faculty can take the first steps in the first half of 2027, and the working group prepares the strategic questions for the years after 2027.",
    "sentences": [
     "The survey suggests that most researchers at the faculty have already made AI part of their research, mostly with tools that they chose and paid for themselves, and that they are well aware of what AI may cost them in research skills and in the quality of research.",
-    "Researchers should not have to deal with these tensions on their own.",
+    "Researchers should not have to deal with the three tensions on their own.",
     "The working group therefore concludes that the faculty should strengthen the research ecosystem around them, with approved use of the same AI tools for everyone, training in how to use them, an AI coordinator and contact persons, and guidelines for research at the faculty.",
     "The faculty can take the first steps in the first half of 2027."
    ]
@@ -599,7 +603,7 @@ window.DATA = {
    "id": "8",
    "narration": "",
    "headline": "AI in research at FEB",
-   "small": "Interim report of the working group on AI in research, November 2026",
+   "small": "Interim report of the working group on AI in research, December 2026",
    "extra": [
     "Images by OpenAI; presentation made with Claude."
    ],

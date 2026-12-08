@@ -147,7 +147,7 @@ function Ring(c, words, d0) {
 {
   const c = Comp('title', '', 1, { notes: [N('0')] });
   const d = Drawing(c.el, 'n9_lost_a', 220, -40, 1700);
-  const t1 = [T(c.el, 92, 330, 700, 'label', 'Interim report · November 2026', { delay: .6 }),
+  const t1 = [T(c.el, 92, 330, 700, 'label', 'Interim report · December 2026', { delay: .6 }),
     T(c.el, 92, 378, 640, 'h xl', 'AI in research at *FEB*', { delay: 1.0 }),
     T(c.el, 92, 600, 560, 'p', B('0').small, { delay: 1.8 }),
     T(c.el, 92, 730, 560, 'p s grey', 'Faculty of Economics and Business, University of Groningen', { delay: 2.3 }),
@@ -385,10 +385,11 @@ Divider(4, '4.0');
   const c = Comp('shadow', PARTS[3], 2, { notes: [N('4.1'), N('4.2')] });
   const bt = B('4.1'), b2 = B('4.2'), d = Drawing(c.el, 'n2_shadow', 560, 150, 1300);
   const st = Stack(c.el, 92, 250, 720);
-  const head = [St(st, 'label', 'Shadow IT', { delay: .2 }), St(st, 'h', 'Private subscriptions put research data *at risk* and make access unequal.', { delay: .4, mt: 13 }),
+  const head = [St(st, 'label', 'Shadow IT', { delay: .2 }), St(st, 'h', bt.headline.replace('at risk', '*at risk*'), { delay: .4, mt: 13 }),
     St(st, 'p s', bt.small, { delay: 1.6, mt: 24 })];
   const RY = 636;      // the three risks, and in the second step the two sentences in their place
-  const risks = bt.extra.flatMap((r, i) => [T(c.el, 92, RY + i * 118, 60, 'big', String(i + 1), { delay: 2.8 + i * 1.6, size: 46 }), T(c.el, 152, RY + 6 + i * 118, 620, 'p s', r, { delay: 2.8 + i * 1.6 })]);
+  const OFF = [0, 140, 240];   // the first risk takes three lines since it explains the data processing agreement
+  const risks = bt.extra.flatMap((r, i) => [T(c.el, 92, RY + OFF[i], 60, 'big', String(i + 1), { delay: 2.8 + i * 1.6, size: 46 }), T(c.el, 152, RY + 6 + OFF[i], 620, 'p s', r, { delay: 2.8 + i * 1.6 })]);
   const s2 = Stack(c.el, 92, RY, 700), two = [St(s2, 'p', b2.small, { delay: .3 }), St(s2, 'p prop', b2.extra[0], { delay: 1.8, mt: 26 })];
   delay(d.red.all, 1.8);
   c.set = k => { on(d.el); on(d.red.all); head.forEach(x => on(x)); risks.forEach(x => on(x, k === 0)); two.forEach(x => on(x, k === 1)); };
