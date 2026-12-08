@@ -567,21 +567,20 @@ window.DATA = {
   },
   "6.2": {
    "id": "6.2",
-   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research. During 2027 the working group also advises on which parts of research remain the work of the researcher. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, so that the working group continues alongside the coordinator and advises the board on these questions.",
+   "narration": "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board. These questions include how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe and how researchers at the faculty can use AI to improve the quality of their research. During 2027 the working group also advises on which research tasks researchers should keep doing themselves. The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, so that the working group continues alongside the coordinator and advises the board on these questions.",
    "headline": "Beyond the short term, the faculty faces strategic questions that the working group prepares for the Faculty Board.",
    "items": [
-    "How do the skills that PhD candidates must still master without AI change as AI improves?",
     "How does the faculty weigh the capability of the leading models against its dependence on a few providers outside Europe?",
     "How can researchers at FEB use AI to improve the quality of their research?",
-    "Which parts of research remain the work of the researcher?"
+    "Which research tasks should researchers keep doing themselves?"
    ],
    "decision": "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1.",
    "visual": "Content slide, no drawing: four numbered questions one below the other, then the decision line.",
    "pages": "4, 28",
    "sentences": [
     "Beyond the short term, the faculty will face strategic questions, which the working group proposes to prepare for the Faculty Board.",
-    "These questions include how the skills that PhD candidates must still master without AI change as AI improves, how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe, and how researchers at the faculty can use AI to improve the quality of their research.",
-    "During 2027 the working group also advises on which parts of research remain the work of the researcher.",
+    "These questions include how the faculty weighs the capability of the leading models against its dependence on a few providers outside Europe and how researchers at the faculty can use AI to improve the quality of their research.",
+    "During 2027 the working group also advises on which research tasks researchers should keep doing themselves.",
     "The working group advises the Faculty Board to adopt recommendations 13 and 15 in Table 1, so that the working group continues alongside the coordinator and advises the board on these questions."
    ]
   },
