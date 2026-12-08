@@ -267,14 +267,14 @@ window.DATA = {
   },
   "3.4": {
    "id": "3.4",
-   "narration": "The third tension is between handing tasks to AI and staying in control of research. For a researcher, AI works like a closed black box, because the researcher sees what goes in and what comes out but cannot easily see how AI does the work. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation. As a result, respondents hardly experience this tension as a problem, although studies suggest that it is strongly present. The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn to check AI output and to write down their own choice before they consult AI. Researchers who are unsure can ask the AI coordinator. The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
+   "narration": "The third tension is between handing tasks to AI and staying in control of research. For a researcher, AI works like a closed black box, because the researcher sees what goes in and what comes out but cannot easily see how AI does the work. Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design. To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation. As a result, respondents hardly experience this tension as a problem, although studies suggest that it is strongly present. The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn how to check the code and references that AI produces, and to decide on their research design and interpretation before they ask AI. Researchers who are unsure can ask the AI coordinator. The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
    "headline": "Delegation vs control",
    "def": "Researchers want to hand tasks to AI and stay in control, but they cannot easily see how AI does the work.",
    "left_label": "Delegation",
    "left": "48% of users regularly hand tasks such as programming to AI, but not the choices that shape a study.",
    "right_label": "Control",
    "right": "Respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation.",
-   "proposal": "In the course on responsible AI use, PhD candidates and other researchers who want to take part learn to check AI output and to write down their own choice before they consult AI. Researchers who are unsure can ask the AI coordinator.",
+   "proposal": "In the course on responsible AI use, PhD candidates and other interested researchers learn to check the code and references that AI produces, and to decide on design and interpretation before they ask AI.",
    "visual": "t2o_delegate: two scenes. Left (delegation), the researcher leans back while a page goes into a closed black box (AI); right (control), with no box, the researcher studies a page through a magnifying glass beside a pile still to check and a pile already checked. With the proposal, a barely visible miniature of the 2 × 2 from the workshop for PhD candidates (“Learn with AI, learn without it”) stands at the bottom left, below the two sides, as a cue for the speaker: this is what the course teaches (Joost, 7 December 2026; it stood beside productivity vs learning before).",
    "pages": "Section 3.3, Table 5",
    "decision": "The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1.",
@@ -284,7 +284,7 @@ window.DATA = {
     "Among users, 48 percent regularly hand tasks such as programming and writing to AI, but not the choices that shape a study, such as the design.",
     "To stay in control, respondents mainly check results that they can verify, such as code, and only a few check an argument or an interpretation.",
     "As a result, respondents hardly experience this tension as a problem, although studies suggest that it is strongly present.",
-    "The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn to check AI output and to write down their own choice before they consult AI.",
+    "The course on responsible AI use is therefore largely about this tension, and in this course PhD candidates and other researchers who want to take part learn how to check the code and references that AI produces, and to decide on their research design and interpretation before they ask AI.",
     "Researchers who are unsure can ask the AI coordinator.",
     "The working group advises the Faculty Board to adopt recommendations 5 and 14 in Table 1."
    ]
@@ -462,13 +462,13 @@ window.DATA = {
     ],
     [
      "Necessary",
-     "Instructions on responsible use for everyone who receives access",
-     "Prepared by the coordinator; hours to be estimated"
+     "A faculty AI coordinator",
+     "The salary of one day a week (0.2 FTE)"
     ],
     [
      "Necessary",
-     "A faculty AI coordinator",
-     "The salary of one day a week (0.2 FTE)"
+     "Instructions on responsible use for everyone who receives access",
+     "Prepared by the coordinator; hours to be estimated"
     ],
     [
      "Necessary",
@@ -765,7 +765,7 @@ window.DATA = {
  "table1": [
   {
    "no": 1,
-   "what": "The Faculty Board pays for Mistral Vibe only for staff who use it, and tells the UG that Mistral Vibe does not meet the needs of most researchers at FEB.",
+   "what": "The Faculty Board pays for Mistral Vibe only for staff who use it, and lets the UG know that Mistral Vibe does not meet the needs of most researchers at FEB.",
    "who": "Faculty Board",
    "when": "As soon as possible"
   },
