@@ -1006,7 +1006,7 @@ function card(o, tgt, label) {
     const fl = el('div', 'flags');
     if (r.flags.length) r.flags.forEach(f => fl.append(el('span', /middernacht/.test(f) ? 'flag bad' : 'flag', f)));
     else fl.append(el('span', 'flag ok', park ? 'Korte rit, geen boot' : car ? 'Rustige terugreis' : 'Prima vliegtijden'));
-    if (o.airco) { const ac = el('span', 'flag ok', o.airco === 'ja' ? '❄ Airconditioning' : '❄ Airco als voorkeur te boeken'); ac.style.fontWeight = '700'; fl.prepend(ac); }
+    if (o.airco) { const ac = el('span', 'flag ok', o.airco === 'ja' ? '❄ Airconditioning' : '❄ Airco als voorkeur te boeken'); Object.assign(ac.style, { fontWeight: '700', background: '#0b6e8a', color: '#fff', borderColor: '#0b6e8a' }); fl.prepend(ac); }
     bd.append(fl);
     const dlist = el('dl', 'facts2');
     const add = (k, v) => { if (!v) return; dlist.append(el('dt', null, k), el('dd', null, v)); };
