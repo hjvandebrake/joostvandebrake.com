@@ -208,9 +208,10 @@
     { id: 'eu', label: 'European Union', lead: 'The European Research Council, Marie Skłodowska-Curie Actions, Horizon Europe, Erasmus+, COST, the European partnerships, and the European Central Bank.' },
     { id: 'knaw', label: 'KNAW and KHMW', lead: 'The Royal Netherlands Academy of Arts and Sciences (KNAW), its institute NIAS, and the Royal Holland Society of Sciences and Humanities (KHMW).' },
     { id: 'nl', label: 'Other Dutch and regional funders', lead: 'Ministries, De Nederlandsche Bank, the national teaching programme (NKO), the Lorentz Center, and the Northern Netherlands programmes (SNN).' },
-    { id: 'societies', label: 'Societies and foundations', lead: 'Academic societies, private foundations and institutes in the Netherlands and abroad, from project grants to dissertation awards.' }
+    { id: 'societies', label: 'Societies and foundations', lead: 'Academic societies, private foundations and institutes in the Netherlands and abroad, from project grants to dissertation awards.' },
+    { id: 'ug', label: 'University of Groningen', lead: 'Funds of the University of Groningen, its interdisciplinary schools, the ENLIGHT alliance and the Groningen university funds. Most are open only to their own staff or members; each call says who can apply.' }
   ];
-  var OLD_FUNDER = { 'dutch-public': 'nl', regional: 'nl', european: 'eu', foundation: 'societies', international: 'societies', university: 'societies', ug: 'societies', sector: 'societies' };
+  var OLD_FUNDER = { 'dutch-public': 'nl', regional: 'nl', european: 'eu', foundation: 'societies', international: 'societies', university: 'ug', sector: 'societies' };
 
   function agency(id) { return AGENCIES.filter(function (a) { return a.id === id; })[0] || null; }
 
@@ -219,6 +220,7 @@
     if (c.funderType === 'european') return 'eu';
     if (/ZonMw|\bNWO\b|Dutch Research Council|Nationale Wetenschapsagenda/.test(f) || /^(nwo|nwa)-/.test(c.id)) return 'nwo';
     if (/KNAW|KHMW/.test(f)) return 'knaw';
+    if (c.funderType === 'university') return 'ug';
     if (c.funderType === 'dutch-public' || c.funderType === 'regional' || /dinalog/.test(c.id)) return 'nl';
     return 'societies';
   }
@@ -228,7 +230,7 @@
   var GUIDE_SECTIONS = [
     { label: 'Dutch national funders', ids: ['nwo-talent', 'nwo-open-competition-ssh', 'nwo-rubicon', 'nwa', 'nwo-kic-sia', 'zonmw', 'knaw', 'open-science', 'dutch-foundations'] },
     { label: 'European funding', ids: ['erc', 'msca', 'horizon-europe', 'partnerships', 'cost', 'erasmus'] },
-    { label: 'Regional funding', ids: ['regional'] },
+    { label: 'Groningen and the north', ids: ['ug-internal', 'regional'] },
     { label: 'Teaching', ids: ['teaching'] },
     { label: 'Societies, foundations and fellowships', ids: ['society-grants', 'visiting-fellowships'] }
   ];
@@ -2052,7 +2054,7 @@
     var m = DATA.meta;
     var c = [pageHead('About this site', null)];
     c.push(h('p', null, 'This site brings together funding calls for researchers in economics and business, with a focus on the Netherlands and Europe: ' +
-      plural(DATA.calls.length, 'call', 'calls') + ', ' + plural(DATA.guides.length, 'scheme guide', 'scheme guides') + ', and ' + plural(DATA.awards.length, 'past grant', 'past grants') + ' from the last five years.'));
+      plural(DATA.calls.length, 'call', 'calls') + ', ' + plural(DATA.guides.length, 'scheme guide', 'scheme guides') + ', and ' + plural(DATA.awards.length, 'past grant', 'past grants') + ' from the last five years. Some calls come from the University of Groningen, its schools or the ENLIGHT alliance and are open only to their own staff or members; each call page says who can apply.'));
     c.push(h('h2', { class: 'group-h' }, 'Not an official source'));
     c.push(h('p', null, 'This is a personal project by ', h('a', { href: 'https://joostvandebrake.com/' }, 'H.J. van de Brake'),
       '. It is not affiliated with or endorsed by any university, faculty or funder, and funder names and logos are used only to identify their calls. The information is checked with care but can be incomplete or out of date. The funder’s own call text always governs, so check it before you apply. The maintainer accepts no liability for decisions based on this site.'));

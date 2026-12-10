@@ -1,4 +1,4 @@
-Data last checked: 2026-12-06. 177 calls.
+Data last checked: 2026-12-10. 187 calls.
 
 ## Page keys for "pages"
 find: Find a grant: seven short questions, then a list of matching calls
@@ -24,15 +24,15 @@ Disciplines: economics = Economics; management = Management; psychology = Psycho
 Applicants: single = one applicant; optional = main applicant; co-applicants allowed; required = several applicants or partners together.
 
 ## Calls by topic (call ids; a call can have several topics)
-health (Health and care): acr-ama-tcr-small-grants-2027, apf-lowman-richardson-io-research-grant-2027, apf-walsh-grant-2027, eaohp-small-grant-fund-2027, eu4h-2027-sante-01-pj-06, euroqol-joint-call-23-2027, futurefoods-call-2026, he-cl2-2027-transfo-09-two-stage, horizon-miss-2027-02-cancer-04, khmw-stimulus-mens-en-organisatie-2027, netspar-theme-grants-2027, snn-valorisatie-2026, szw-expeditie-regeling-2026, thcs-jtc-2027-workforce, zonmw-passende-zorg-consortia-zorgketen-msz-2027, zonmw-research-initiated-2-organisatie-passende-zorg, zonmw-zorg-medische-servicecentra-2027
+health (Health and care): acr-ama-tcr-small-grants-2027, aletta-health-grant-2027, apf-lowman-richardson-io-research-grant-2027, apf-walsh-grant-2027, eaohp-small-grant-fund-2027, eu4h-2027-sante-01-pj-06, euroqol-joint-call-23-2027, futurefoods-call-2026, he-cl2-2027-transfo-09-two-stage, horizon-miss-2027-02-cancer-04, khmw-stimulus-mens-en-organisatie-2027, netspar-theme-grants-2027, snn-valorisatie-2026, szw-expeditie-regeling-2026, thcs-jtc-2027-workforce, zonmw-passende-zorg-consortia-zorgketen-msz-2027, zonmw-research-initiated-2-organisatie-passende-zorg, zonmw-zorg-medische-servicecentra-2027
 work (Work and the labour market): aom-hr-division-dissertation-proposal-award-2027, apf-lowman-richardson-io-research-grant-2027, apf-walsh-grant-2027, eaohp-small-grant-fund-2027, eawop-small-group-meeting-grants-2027, eu4h-2027-sante-01-pj-06, he-cl2-2027-transfo-04, he-cl2-2027-transfo-07, he-cl2-2027-transfo-09-two-stage, horizon-cl2-2027-01-heritage-05, horizon-cl4-2027-02-digital-emerging-52, horizon-cl6-2027-circbio-04, khmw-stimulus-mens-en-organisatie-2027, knaw-instituut-gak-award-2027, netspar-theme-grants-2027, nias-instituut-gak-fellowship-2027-2028, nwo-kic-human-capital-digital-innovation-workforce-productivity-2027, rsf-core-research-grants-2027, siop-graduate-student-scholarships-2028-cycle, siop-research-grants-2028-cycle, snn-jtf-arbeidsmarkttransitie-2027, szw-expeditie-regeling-2026, thcs-jtc-2027-workforce, topsector-logistiek-ienw-call-2027, upjohn-early-career-research-awards-2027, zonmw-research-initiated-2-organisatie-passende-zorg
-digital (AI and digital): eit-hei-call-2026, eit-urban-mobility-strategic-innovation-2027, escience-open-escience-call-2027, eu4h-2027-sante-01-pj-06, far-call-research-proposals-2027, firm-call-for-proposals-2027, horizon-cl2-2027-democracy-06, horizon-cl4-2027-01-mat-prod-03, horizon-cl4-2027-01-mat-prod-42, horizon-cl4-2027-02-digital-emerging-52, jpal-digifi-africa-rfp, jpal-ifii-rfp, msi-research-grants, ngf-ciiic-pro-2027, nwo-enw-m-2026-2027, nwo-enw-xl-2027-2028, nwo-enw-xs-2027, nwo-kic-human-capital-digital-innovation-workforce-productivity-2027, snn-valorisatie-2026, topsector-logistiek-ienw-call-2027, zonmw-zorg-medische-servicecentra-2027
+digital (AI and digital): eit-hei-call-2026, eit-urban-mobility-strategic-innovation-2027, escience-open-escience-call-2027, eu4h-2027-sante-01-pj-06, far-call-research-proposals-2027, firm-call-for-proposals-2027, horizon-cl2-2027-democracy-06, horizon-cl4-2027-01-mat-prod-03, horizon-cl4-2027-01-mat-prod-42, horizon-cl4-2027-02-digital-emerging-52, jpal-digifi-africa-rfp, jpal-ifii-rfp, jts-grant-writing-fund, jts-grassroots-grants-2027, msi-research-grants, ngf-ciiic-pro-2027, nwo-enw-m-2026-2027, nwo-enw-xl-2027-2028, nwo-enw-xs-2027, nwo-kic-human-capital-digital-innovation-workforce-productivity-2027, snn-valorisatie-2026, topsector-logistiek-ienw-call-2027, zonmw-zorg-medische-servicecentra-2027
 sustainability (Energy, climate and circularity): acr-ama-tcr-small-grants-2027, banque-de-france-visiting-scholar-program-2028, cetp-joint-call-2027, clean-hydrogen-call-2027, dinalog-pps-innovatieregeling-2026-call-2, dut-call-2027, eit-urban-mobility-strategic-innovation-2027, emac-sheth-sustainability-2027, futurefoods-call-2026, he-cl2-2027-transfo-03, horizon-cl4-2027-01-mat-prod-03, horizon-cl4-2027-01-mat-prod-42, horizon-cl5-2027-01-d1-09, horizon-cl6-2027-biodiv-05-nature-positive-economy, horizon-cl6-2027-circbio-01, horizon-cl6-2027-circbio-04, horizon-miss-2027-04-cit-ccri-04, interreg-north-sea-call-6, kic-offshore-wind-circularity-2027, npg-waterstof-kennisontwikkeling-innovatie, nwo-kic-navigating-transitions-2027, snn-efro-slimme-energiesystemen-2027, snn-jtf-groene-economie-2026, snn-valorisatie-2026, topsector-logistiek-ienw-call-2027
 inclusion (Inequality and inclusion): acr-ama-tcr-small-grants-2027, gerda-henkel-forced-migration-scholarships-2027, he-cl2-2027-democracy-07, he-cl2-2027-transfo-02, he-cl2-2027-transfo-03, he-cl2-2027-transfo-04, he-cl2-2027-transfo-07, he-cl2-2027-transfo-09-two-stage, horizon-cl2-2027-01-democracy-05, horizon-cl2-2027-01-democracy-08, horizon-cl2-2027-01-heritage-05, horizon-miss-2027-02-cancer-04, jpal-digifi-africa-rfp, jpal-ifii-rfp, knaw-trailblazers-fund-2027, netspar-theme-grants-2027, nias-instituut-gak-fellowship-2027-2028, rsf-core-research-grants-2027, siop-research-grants-2028-cycle, spssi-grants-in-aid-2027
 finance (Finance, pensions and governance): acfe-research-institute-grants-2027, banque-de-france-visiting-scholar-program-2028, bis-research-fellowship-2027, bofit-visiting-researchers-2027, caiet-research-grants, caq-aaa-access-to-audit-personnel-2027, dnb-phd-internship-programme-2027, dnb-visiting-scholar-programme, ecb-lamfalussy-research-fellowship-2027, ecb-wim-duisenberg-research-fellowship-2028, far-call-research-proposals-2027, firm-call-for-proposals-2027, he-cl2-2027-democracy-07, horizon-cl6-2027-biodiv-05-nature-positive-economy, iaaer-kpmg-research-grants-round-10, iia-aramco-dissertation-scholarship-2027, inquire-europe-research-grants-spring-2027, jpal-digifi-africa-rfp, jpal-ifii-rfp, netspar-international-comparative-research-grant-2027, netspar-talent-grant-2027, netspar-theme-grants-2027, netspar-topicality-grants-2028, nias-willem-f-duisenberg-fellowship-2028-2029
 regional (Northern Netherlands): interreg-north-sea-call-6, npg-waterstof-kennisontwikkeling-innovatie, snn-efro-slimme-energiesystemen-2027, snn-jtf-arbeidsmarkttransitie-2027, snn-jtf-groene-economie-2026, snn-valorisatie-2026
 global (Development and the global economy): banque-de-france-visiting-scholar-program-2028, bofit-visiting-researchers-2027, eha-arthur-h-cole-grants-2027, ehs-initiatives-conference-fund-2027, erasmus-jean-monnet-higher-education-2027, erasmus-jean-monnet-networks-policy-debate-2027, eui-jean-monnet-fellowships-2028-2029, fid-call-for-projects, gerda-henkel-forced-migration-scholarships-2027, he-cl2-2027-transfo-04, horizon-cl2-2027-01-democracy-05, horizon-cl2-2027-01-democracy-08, horizon-widera-2027-05-era-05, igc-call-for-proposals-2027, ipa-research-funding-initiatives, jpal-digifi-africa-rfp, jpal-ifii-rfp, pedl-special-erg-phd-2027, recipe-research-grants-2027, steg-research-grants-2027, unu-wider-visiting-phd-fellowship-2027, weiss-fund-research-grants-2027
-Joint and consortium calls open to any topic: aaa-eaa-collaborative-research-2028, cost-open-call-2027, erasmus-plus-cooperation-partnerships-2027, erc-syg-2027, euroma-young-scholar-networking-grants-2027, msca-dn-2027, msca-se-2027, nwa-joint-research-2027, nwa-road-waterway-management-2027, nwa-science-communication-pioneers-2027
+Joint and consortium calls open to any topic: aaa-eaa-collaborative-research-2028, cost-open-call-2027, enlight-plus-2027, erasmus-plus-cooperation-partnerships-2027, erc-syg-2027, euroma-young-scholar-networking-grants-2027, msca-dn-2027, msca-se-2027, nwa-joint-research-2027, nwa-road-waterway-management-2027, nwa-science-communication-pioneers-2027, ug-incentive-fund-interdisciplinary-2026
 
 ## Scheme guides (page key guide:<id>)
 nwo-talent: NWO Talent Programme: Veni, Vidi, and Vici
@@ -50,6 +50,7 @@ horizon-europe: Horizon Europe collaborative projects in the Clusters and Missio
 partnerships: European partnership calls: THCS, CETPartnership, DUT, and FutureFoodS
 cost: COST Actions: open call and joining a running Action
 erasmus: Erasmus+ for higher education: Cooperation Partnerships and Jean Monnet
+ug-internal: UG and FEB internal funds
 regional: Regional and cross-border funding: SNN, Nationaal Programma Groningen, and Interreg
 teaching: Teaching innovation grants: NKO Comenius and NKO SoTL
 society-grants: Small grants, dissertation grants, and early-career grants from societies and foundations
@@ -105,6 +106,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   timing: The 2027 Doctoral Consortium at AIB 2027 Kuala Lumpur (26 to 30 June 2027) is listed as coming soon; the application deadline was 28 February 2026 in the last ...
   who: PhD students in international business who take part in the Sheth/AIB Doctoral Consortium. All participants are considered, and there is no separate application. In 2026, students at any stage of the thesis could apply, in an advanced or a beginners' stream. Earlier rounds preferred students who had defended their proposal.
   what: A yearly AIB award for the best dissertation proposal among the participants in the Sheth/AIB Doctoral Consortium at the AIB Annual Meeting. The winner receives a plaque and a scholarship to help fund the dissertation research.
+[aletta-health-grant-2027] Aletta Health Grant, next round | Aletta Jacobs School of Public Health (UG, UMCG, Hanze and NHL Stenden)
+  stages phd, early | size k5 (Up to €3,000) | funds costs, events | topics health | all fields | applicants required
+  dates (expected): Deadline expected 2027-02
+  timing: The 2026 round closed on 13 February 2026, after an extension, and has been awarded; the 2027 round has not been announced.
+  who: Junior researchers, PhD candidates and postdocs at the UMCG, UG, Hanze or NHL Stenden. The proposal fits one of the five Aletta themes, crosses disciplinary borders, and is submitted by at least two academics from different disciplines. Each person can be main applicant once a year.
+  role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
+  what: Up to €3,000 for small, short activities on public health led by junior researchers, such as workshops, outreach, visualising research, or small data collections.
+  guide: ug-internal
 [ams-building-the-bridge-2026] AMS Building the Bridge Research Grant 2026 | Academy of Marketing Science (AMS)
   stages early, mid, senior | size k25 (Up to $15,000 per project; up to three projects; overhead at most 15%) | funds costs | topics any | departments MKT | applicants optional | partners from society required or asked for
   dates (open): Proposal 2026-12-31
@@ -314,6 +323,13 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   who: Open to all researchers, including PhD students, whether or not they are EMAC members. One proposal per person per year. At least one author must present the work in person at the EMAC Conference.
   role: one main applicant; others can join as co-applicants
   what: Funds research proposals on sustainability with a clear marketing focus. A proposal of at most ten pages sets out the idea, the expected contributions, and the plan for data and analysis; the research must be less than half finished.
+[enlight-plus-2027] ENLIGHT+ call for small-scale joint initiatives (2026-2027) | ENLIGHT European University alliance (co-funded by partner universities)
+  stages phd, early, mid, senior | size k5 (Modest; at UG up to €1,500 for organisation and catering of UG-hosted events, travel at Erasmus+ rates) | funds mobility, events, teaching | topics any | all fields | applicants required
+  dates (open): Lead applicant deadline 2027-01-31
+  who: At least three ENLIGHT universities (two for virtual exchange, double degrees and microcredentials); the initiative must be new. Open to academic and non-academic staff, PhD candidates and students.
+  role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
+  what: Small grants for joint projects, events, workshops and mobility with staff and students at other ENLIGHT universities.
+  guide: ug-internal
 [epo-academic-research-programme] EPO Academic Research Programme, next call | European Patent Office (EPO), Chief Economist
   stages early, mid, senior | size k100 (Up to €50,000 per project (sixth call)) | funds costs | topics any | all fields | applicants optional
   dates (expected): Deadline expected 2027-02
@@ -489,6 +505,19 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (open): Application 2027-04-29
   who: Postdocs whose PhD was awarded no more than eight years before applying, from disciplines including economics and the social sciences, of any nationality or location. No host institution is required. The scholarship is full-time and cannot be combined with a salary or pension.
   what: Individual postdoctoral scholarships for research on forced migration, such as displacement infrastructures, South-South (im)mobility, the agency of displaced people, gender, and state influence on displacement.
+[gratama-science-award-2028] Gratama Science Award 2028 | Gratama Stichting, via the Groninger Universiteitsfonds (GUF)
+  stages early | size k25 (€20,000 for the winner; €2,500 for each of the two other nominees) | funds prize | topics any | all fields | applicants single
+  dates (expected): Nominations close expected 2028-02
+  timing: The next Groningen round is for the 2028 award: faculties are invited around 1 November 2027, and nominations close on 28 February.
+  who: UG researchers nominated by their faculty (one candidate per faculty), for research done within five years after the PhD. The nomination is made within seven years after the PhD, the candidate is no older than 40, and the nomination is written in Dutch.
+  what: An incentive award for young researchers at Groningen and Leiden whose research is innovative, societally relevant and remarkable. Groningen candidates compete in even-numbered years.
+  guide: ug-internal
+[gratama-stichting-2027] Gratama Foundation grants 2027 (via the Groninger Universiteitsfonds) | Gratama Stichting, administered by the Groninger Universiteitsfonds (GUF)
+  stages early, mid, senior | size k25 (€5,000 to €25,000 per grant; total budget about €100,000) | funds costs, teaching | topics any | all fields | applicants single
+  dates (forthcoming): Opens 2027-02-01; Deadline 2027-02-28 23:59 CET
+  who: Projects at the University of Groningen; faculties are invited to apply. The faculty, research group or chair group signs a letter of support and contributes substantially, for example with staff hours. Personnel costs of current UG staff are not paid. Applications need a Dutch summary written for a general audience.
+  what: Small grants for UG projects in teaching, pioneering research, or a specific field of application that are socially relevant and do not qualify for fundamental research funding.
+  guide: ug-internal
 [hagley-exploratory-belin-du-pont-grants-2027] Hagley Exploratory Research Grants and Henry Belin du Pont Research Grants 2027 | Hagley Museum and Library
   stages early, mid, senior | size k5 (Exploratory grant: $400 for a one-week visit. Henry Belin du Pont grant: $400 a week for up to eight weeks ...) | duration One week (exploratory) or up to eight weeks ... | funds mobility | topics any | disciplines Economics, Management | applicants single
   dates (open): Next deadline 2027-03-31
@@ -745,6 +774,20 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   who: J-PAL affiliates, J-PAL postdocs, IFII invited researchers, and PhD students advised by a J-PAL affiliate or IFII invited researcher. Proposals may include collaborators outside this network. All research takes place in Indonesia, and every project includes an Indonesian local researcher.
   role: one main applicant; others can join as co-applicants
   what: Research on digital financial services for financial inclusion in Indonesia: government-to-person transfers, digital finance and e-commerce for development, and women's digital financial inclusion.
+[jts-grant-writing-fund] JTS Grant Writing Fund | Jantina Tammes School of Digital Society, Technology and AI (UG)
+  stages early, mid, senior | size k25 (Up to €10,000 to hire a professional grant writer) | funds costs | topics digital | all fields | applicants single
+  dates (rolling): no date known
+  timing: Apply at any time with a one-page summary of the proposal to jtschool@rug.nl; JTS reviews applications once a month.
+  who: Tenure-track or tenured academic staff of the UG who will be the PI, with a focus on early-career researchers (PhD in the last 10 years). The proposal is a full proposal or a resubmission (no pre-proposals) for a collaborative grant with a research budget of at least €1 million, such as Horizon Europe Pillar 2, MSCA, NWO or NWA, or ERC Synergy, with ...
+  what: Pays for a professional grant writer for a large interdisciplinary proposal on AI, digital society or technology.
+  guide: ug-internal
+[jts-grassroots-grants-2027] JTS Grassroots Grants, next round | Jantina Tammes School of Digital Society, Technology and AI (UG)
+  stages phd, early, mid, senior | size k5 (€2,000, or exceptionally up to €4,000) | funds costs, events, teaching | topics digital | all fields | applicants single
+  dates (expected): no date known
+  timing: The latest deadline was 31 October 2026; the next one has not been announced.
+  who: Individual researchers, staff members and PhD candidates of the University of Groningen. The activity fits the School's theme and objectives.
+  what: Small grants for UG researchers, staff and PhD candidates to organise interdisciplinary activities in education, research or impact on digital society, technology and AI.
+  guide: ug-internal
 [khmw-bate-interdisciplinariteit-2027] KHMW Bate Interdisciplinariteit 2027 | KHMW (Royal Holland Society of Sciences and Humanities)
   stages phd, early | size k25 (Up to €25,000) | funds costs | topics any | all fields | applicants single
   dates (open): Deadline 2027-01-31
@@ -1185,6 +1228,34 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   who: Consortium of at least one knowledge institution, which acts as lead applicant, and two independent companies. Project costs must be at least €500,000, and the subsidy may not exceed the private contributions.
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Yearly ministry call for applied logistics research. Part A covers sustainable, competitive and safe logistics chains and freight transport; Part B covers emission reduction in construction logistics and mobile machinery.
+[uef-m20-phd-programme-2027] M20 PhD Programme 2027 (Ubbo Emmius Fonds and UG Schools for Science and Society) | Ubbo Emmius Fonds with the UG Schools for Science and Society
+  stages early, mid, senior | size m (One fully funded interdisciplinary PhD project worth €290,000) | funds phd | topics any | all fields | applicants optional
+  dates (open): Deadline 2027-02-08
+  who: UG researchers and (Research) Master students, preferably applying together with their supervisors. Full conditions are in the call for proposals and FAQ on the UEF site.
+  role: one main applicant; others can join as co-applicants
+  what: Funds interdisciplinary PhD projects at the UG that would not fit regular funding schemes.
+  guide: ug-internal
+[ug-ctl-sotl-grant-2027] UG Scholarship of Teaching and Learning (SoTL) grant 2027 | University of Groningen, Centre for Teaching and Learning (CTL)
+  stages early, mid, senior | size k5 (Up to €5,000 per project; €60,000 in total) | duration Up to 12 months | funds teaching | topics any | all fields | applicants single
+  dates (open): Deadline 2027-05-31 23:59 CEST
+  who: UG and/or UMCG contract of at least 0.5 FTE for the project period, including at least 0.2 FTE teaching, and direct responsibility for teaching with student contact. One application a year; former UG SoTL grant holders cannot apply again.
+  what: Small UG grant for teachers to study and improve their own teaching.
+  guide: teaching
+[ug-incentive-fund-interdisciplinary-2026] UG Incentive Fund for Interdisciplinary Projects | University of Groningen Executive Board
+  stages early, mid, senior | size k25 (Not stated on the public page) | funds costs, events | topics any | all fields | applicants required
+  dates (open): Deadline 2026-12-31
+  who: Researchers at the University of Groningen who set up small-scale, exploratory, interdisciplinary projects. The application must relate to a research theme of one of the four UG Schools: Jantina Tammes, Wubbo Ockels, Aletta Jacobs, or Rudolf Agricola. The full conditions are on the UG staff intranet (login required).
+  role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
+  what: Small grants from the UG Executive Board, part of the Framework Matching Horizon Europe programme, for small-scale, exploratory, interdisciplinary projects that address complex issues and should increase the societal impact of research at the University of Groningen.
+  guide: ug-internal
+[ug-umcg-public-engagement-seed-fund-2027] Public Engagement Seed Fund (UG and UMCG), next call | University of Groningen and UMCG (Open Science programme)
+  stages early, mid, senior | size k5 (Up to €5,000 per project (€30,000 in total)) | funds costs, events | topics any | all fields | applicants optional | partners from society required or asked for
+  dates (expected): no date known
+  timing: The latest call closed on 16 November 2026, with the draw in week 51; the next call has not been announced.
+  who: Research and teaching staff of the UG and the UMCG, alone or in a team; collaboration with internal and external partners is encouraged. The target group must be outside the UG and UMCG. Earlier recipients cannot apply again.
+  role: one main applicant; others can join as co-applicants
+  what: Up to €5,000 for public engagement projects in which researchers enter a two-way dialogue about their research with a specific group in society.
+  guide: ug-internal
 [unu-wider-visiting-phd-fellowship-2027] UNU-WIDER Visiting PhD Fellowship Programme 2027 | United Nations University World Institute for Development Economics Research (UNU-WIDER)
   stages phd | size k25 (€2,100 a month for time spent in Helsinki, plus a travel grant and medical insurance) | duration About three months in Helsinki | funds time, mobility | topics global | disciplines Economics | applicants single
   dates (forthcoming): March round (stay in September to November 2027) 2027-03-31 23:59 UTC+3; September round (stay in April to June 2028) 2027-09-30 23:59 UTC+3
