@@ -2057,7 +2057,7 @@
       plural(DATA.calls.length, 'call', 'calls') + ', ' + plural(DATA.guides.length, 'scheme guide', 'scheme guides') + ', and ' + plural(DATA.awards.length, 'past grant', 'past grants') + ' from the last five years. Some calls come from the University of Groningen, its schools or the ENLIGHT alliance and are open only to their own staff or members; each call page says who can apply.'));
     c.push(h('h2', { class: 'group-h' }, 'Not an official source'));
     c.push(h('p', null, 'This is a personal project by ', h('a', { href: 'https://joostvandebrake.com/' }, 'H.J. van de Brake'),
-      '. It is not affiliated with or endorsed by any university, faculty or funder, and funder names and logos are used only to identify their calls. The information is checked with care but can be incomplete or out of date. The funder’s own call text always governs, so check it before you apply. The maintainer accepts no liability for decisions based on this site.'));
+      '. Funder names and logos are used only to identify their calls. The information is checked with care but can be incomplete or out of date. The funder’s own call text always governs, so check it before you apply. The maintainer accepts no liability for decisions based on this site.'));
     c.push(h('h2', { class: 'group-h' }, 'Seven departments, treated alike'));
     c.push(h('p', null, 'Most calls are open to researchers from every department, and many projects bring several fields together, so the site does not sort calls by department. A call is listed under a department only when its funder serves that department’s field, such as an accounting or a marketing society, or when the funder works in a discipline the department’s researchers work in. The seven departments are:'));
     c.push(h('ul', { class: 'plain' }, DATA.programmes.map(function (p) { return h('li', null, p.dept); })));
@@ -2591,7 +2591,7 @@
 
   function renderFoot() {
     foot.replaceChildren(
-      h('p', null, 'A personal project by ', h('a', { href: 'https://joostvandebrake.com/' }, 'H.J. van de Brake'), ', not affiliated with or endorsed by any university or funder. Check every call on the funder’s own page. Calls last checked ' + longDate(DATA.meta.checked) + '.'),
+      h('p', null, 'A personal project by ', h('a', { href: 'https://joostvandebrake.com/' }, 'H.J. van de Brake'), '. Check every call on the funder’s own page. Calls last checked ' + longDate(DATA.meta.checked) + '.'),
       h('p', { class: 'foot-links' }, h('a', { href: '#/about' }, 'About this site')));
   }
 
