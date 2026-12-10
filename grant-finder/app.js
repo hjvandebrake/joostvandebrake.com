@@ -841,7 +841,7 @@
           'Click through ' + n + ' short questions about your career stage, field and plans, and get a list of the calls that fit. You can change your answers afterwards.',
           'Start the questions'),
         choice('#/find/ask', 'Ask the assistant',
-          'Tell an AI assistant what you are looking for, or give it your ORCID iD. It suggests calls and answers your questions about grants.',
+          'Tell an AI assistant what you are looking for, or give it your ORCID iD or university profile page. It suggests calls and answers your questions about grants.',
           'Ask the assistant', askLogo(30))),
       h('p', { class: 'aside-p' }, 'Rather browse? See ', h('a', { href: '#/calls' }, 'all grant calls'), ' or the ', h('a', { href: '#/timeline' }, 'timeline'), '.'));
   }
@@ -2090,10 +2090,20 @@
   ];
   var ASK_GREETING = 'Hello! I can help you find the grant calls on this site that fit your work, and answer your questions about research grants: ' +
     'how a scheme works, when to apply, or which grants suit the next step in your career.\n\n' +
-    'The quickest start is to paste your ORCID iD. I will read that public record and then ask about anything it does not tell me. ' +
+    'The quickest start is to paste your ORCID iD or a link to your university profile page. I will read that public page and then ask about anything it does not tell me. ' +
     'You can also just tell me what you work on and where you are in your career, or let me ask you a few questions.';
-  // An ORCID iD in a message is looked up before the message is sent.
+  // An ORCID iD, or else a link to a public page such as a university profile page, in a message is
+  // looked up before the message is sent. Links to the Grant finder itself are not.
   var ASK_PROFILE_RE = /\b\d{4}-\d{4}-\d{4}-\d{3}[\dXx]\b/i;
+  var ASK_LINK_RE = /\bhttps?:\/\/[^\s<>"'`]+/i;
+  function askProfileQuery(text) {
+    var found = text.match(ASK_PROFILE_RE);
+    if (found) return found[0];
+    var link = text.match(ASK_LINK_RE);
+    if (!link) return '';
+    var url = link[0].replace(/[).,;:!?\]]+$/, '');
+    return /^https?:\/\/([^\/]*\.)?joostvandebrake\.com\/grant-finder/i.test(url) ? '' : url;
+  }
   var ASK_PAGES = {
     find: ['Find a grant', '#/find'], calls: ['Grant calls', '#/calls'], topics: ['Calls by topic', '#/calls/topic'],
     everyone: ['Calls open to all disciplines', '#/calls/everyone'], timeline: ['Timeline', '#/timeline'],
@@ -2219,7 +2229,7 @@
       askText(m.reply),
       calls,
       askPageLinks(m.pages || []),
-      m.askProfile ? h('p', { class: 'ask-hint' }, 'You can paste your ORCID iD below.') : null
+      m.askProfile ? h('p', { class: 'ask-hint' }, 'You can paste your ORCID iD or a link to your profile page below.') : null
     ], calls ? 'has-calls' : '');
   }
 
@@ -2236,8 +2246,8 @@
     };
   }
 
-  // Part of Find a grant (#/find/ask). The assistant opens with a greeting that offers the ways to start. An ORCID iD
-  // typed in the chat is looked up first, and the visitor sees the exact text the assistant reads.
+  // Part of Find a grant (#/find/ask). The assistant opens with a greeting that offers the ways to start. An ORCID iD or
+  // a profile link typed in the chat is looked up first, and the visitor sees the exact text the assistant reads.
   function viewAsk() {
     var head = pageHead('Ask the assistant', 'Chat about research grants, or let the assistant find the calls on this site that fit you.', 'Find a grant');
     var back = h('p', { class: 'aside-p' }, 'Rather answer a few quick questions? ', h('a', { href: '#/find/survey' }, 'Go to the quick questions'), '.');
@@ -2256,7 +2266,7 @@
       if (m.removed) return h('p', { class: 'msg-note' }, 'Profile removed. The assistant no longer uses it.');
       if (m.replaced) return h('p', { class: 'msg-note' }, 'Read ' + m.label + ', later replaced by another profile.');
       return h('div', { class: 'msg-note msg-prof' },
-        h('p', null, 'Read your public profile: ', h('strong', null, m.label), '. The assistant uses it from now on.'),
+        h('p', null, /^https:\/\/orcid\.org\//.test(m.source || '') ? 'Read your public profile: ' : 'Read the page you linked: ', h('strong', null, m.label), '. The assistant uses it from now on.'),
         h('details', { class: 'ask-prof-read' }, h('summary', null, 'What the assistant reads'), h('pre', null, m.text)),
         h('p', null, h('button', {
           type: 'button', class: 'linkish', onclick: function () {
@@ -2313,7 +2323,7 @@
       }
       return go().then(function (d) {
         if (!d.profile) return d.error || 'That profile could not be read.';
-        var card = quiet && ask.profile ? ask.profile.card : { role: 'profile', label: d.profile.label, text: d.profile.text };
+        var card = quiet && ask.profile ? ask.profile.card : { role: 'profile', label: d.profile.label, source: d.profile.source, text: d.profile.text };
         if (!quiet) {
           if (ask.profile && ask.profile.card) ask.profile.card.replaced = true;
           ask.view.push(card);
@@ -2333,8 +2343,7 @@
       area.value = '';
       ask.draft = '';
       var at = ask.messages.length - 1;
-      var found = text.match(ASK_PROFILE_RE);
-      var asked = found ? found[0].replace(/[.,;:!?]+$/, '') : '';
+      var asked = askProfileQuery(text);
       var query = asked && !(ask.profile && ask.profile.query === asked) ? asked : null;
       ask.busy = query ? 'profile' : true;
       render();
