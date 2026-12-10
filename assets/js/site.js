@@ -598,6 +598,16 @@ const pages = {
               <p class="meta"><span>${T('INTERACTIVE TOOL', 'INTERACTIEVE TOOL')}</span><span>${T('TWO CASES', 'TWEE CASES')}</span><span>${T('INSTRUCTOR GUIDES', 'DOCENTENHANDLEIDINGEN')}</span><span>${T('SUPPORTED BY NWO', 'ONDERSTEUND DOOR NWO')}</span></p>
               <a class="btn btn-red" href="${U('/mtm-resources/')}">${T('Explore the MTM tools and cases', 'Bekijk de MTM-tool en cases')}</a>
             </div>
+            <div class="card resource-card" id="grant-finder">
+              <span class="card-tag teal">${T('Interactive tool', 'Interactieve tool')}</span>
+              <h3>${T('Grant finder for economics and business', 'Subsidiezoeker voor economie en bedrijfskunde')}</h3>
+              <p>${T(
+                'The grant finder lists open and upcoming research funding calls for researchers in economics and business, with a focus on the Netherlands and Europe. A short survey or an AI assistant suggests the calls that fit a career stage, field, and research topics, a timeline shows every deadline, and the scheme guides summarise the funders’ own rules. It is a personal project, not affiliated with or endorsed by any university or funder.',
+                'De subsidiezoeker toont open en komende subsidieoproepen voor onderzoekers in de economie en bedrijfskunde, vooral in Nederland en Europa. Een korte vragenlijst of een AI-assistent stelt de oproepen voor die passen bij loopbaanfase, vakgebied en onderzoeksonderwerpen, een tijdlijn toont alle deadlines, en de handleidingen vatten de regels van de financiers samen. Het is een persoonlijk project, niet verbonden aan of goedgekeurd door een universiteit of financier.'
+              )}</p>
+              <p class="meta"><span>${T('INTERACTIVE TOOL', 'INTERACTIEVE TOOL')}</span><span>${T('ENGLISH', 'ENGELSTALIG')}</span></p>
+              <a class="btn btn-red" href="/grant-finder/">${T('Open the grant finder', 'Open de subsidiezoeker')}</a>
+            </div>
             <div class="card resource-card" id="learn-with-ai">
               <span class="card-tag teal">Video</span>
               <h3>Learn with AI, learn without it</h3>
