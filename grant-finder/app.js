@@ -340,10 +340,13 @@
     return t;
   }
 
+  // A bracketed abbreviation stands for the funder ("... (NWO)"), unless it is a place or university qualifier such as
+  // (UK) or (UG), or names a sub-unit that continues after it ("Human Resources (HR) Division").
+  var FUNDER_QUALIFIERS = /^(UK|US|USA|EU|NL|UG)$/;
   function shortFunder(text) {
     var t = String(text || '');
-    var m = t.match(/^([^(]+?)\s*\(([A-Z][A-Za-z&]{1,9})\)/);
-    if (m) return m[2];
+    var m = t.match(/^([^(]+?)\s*\(([A-Z][A-Za-z&]{1,9})\)(?!\s+[A-Z])/);
+    if (m && !FUNDER_QUALIFIERS.test(m[2])) return m[2];
     t = t.split(/\s\(|,\s/)[0];
     return t.length > 44 ? t.slice(0, 44).replace(/\s+\S*$/, '') + '\u2026' : t;
   }
