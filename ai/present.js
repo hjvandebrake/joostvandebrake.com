@@ -423,6 +423,22 @@ Divider(4, '4.0');
   ug.onclick = ev => { ev.stopPropagation(); showCard(T6['University of Groningen'], 400, 700); };
   c.set = () => els.forEach(x => on(x));
 }
+/* the AI strategy of the university, which the faculty can influence (Joost, 15 December 2026): three survey figures in a
+   row, the argument on shadow IT, and the advice */
+{
+  const c = Comp('strategy', PARTS[3], 1, { notes: [N('4.4')] });
+  const bt = B('4.4'), st = Stack(c.el, 92, 196, 1700);
+  const els = [St(st, 'label', 'The AI strategy of the university', { delay: .2 }),
+    St(st, 'h m', bt.headline.replace('AI strategy', '*AI strategy*'), { delay: .4, mt: 18 })];
+  const rel = e => { e.style.position = 'relative'; return e; };
+  const row = h('div', { style: { display: 'flex', gap: '64px', marginTop: '60px' } }, st);
+  bt.cols.forEach(([key, text], i) => {
+    const one = h('div', { style: { flex: '1 1 0' } }, row), d = 1.4 + i * .7;
+    els.push(rel(St(one, 'big', key, { delay: d, size: 96 })), rel(St(one, 'p s', text, { delay: d + .2, mt: 12 })));
+  });
+  els.push(St(st, 'p', bt.small, { delay: 3.8, mt: 60 }), St(st, 'p prop', bt.extra[0], { delay: 4.8, mt: 34 }));
+  c.set = () => els.forEach(x => on(x));
+}
 
 /* part 5: what the faculty should do in 2027. First why the report gives no advice on particular tools */
 Divider(5, '5.0');

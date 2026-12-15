@@ -360,6 +360,37 @@ window.DATA = {
     "Without access to the leading models, researchers at the faculty risk falling behind their international peers."
    ]
   },
+  "4.4": {
+   "id": "4.4",
+   "narration": "The AI Council of the university is developing an AI strategy, which goes to the Executive Board in July 2027. The faculty can influence this strategy, and the survey shows what researchers at the faculty want from it. 67 percent of all respondents rated access to good tools through the university as extremely useful, 70 percent of users work with ChatGPT and 68 percent with Claude, and 68 percent of users pay for an AI tool with their own money. The university has good reasons to keep control over sensitive data, but if sovereignty comes first for all research, researchers will keep using the leading models through private accounts, and shadow IT will remain. The working group therefore advises the Faculty Board to argue for approved access to the leading models in this strategy.",
+   "headline": "The faculty can influence the AI strategy of the university, which goes to the Executive Board in July 2027.",
+   "cols": [
+    [
+     "67%",
+     "of respondents rated access to good tools through the university as extremely useful."
+    ],
+    [
+     "70%",
+     "of users work with ChatGPT and 68% with Claude, against 21% with Mistral Vibe."
+    ],
+    [
+     "68%",
+     "of users pay for an AI tool with their own money."
+    ]
+   ],
+   "small": "If sovereignty comes first for all research, researchers will keep using the leading models through private accounts, and shadow IT will remain.",
+   "extra": [
+    "The working group advises the Faculty Board to argue for approved access to the leading models in this strategy."
+   ],
+   "visual": "Content slide, no drawing: the headline, three survey figures in a row, the argument, and the advice in bold.",
+   "pages": "Sections 2.2, 3.1 and 6",
+   "sentences": [
+    "The AI Council of the university is developing an AI strategy, which goes to the Executive Board in July 2027.",
+    "The faculty can influence this strategy, and the survey shows what researchers at the faculty want from it. 67 percent of all respondents rated access to good tools through the university as extremely useful, 70 percent of users work with ChatGPT and 68 percent with Claude, and 68 percent of users pay for an AI tool with their own money.",
+    "The university has good reasons to keep control over sensitive data, but if sovereignty comes first for all research, researchers will keep using the leading models through private accounts, and shadow IT will remain.",
+    "The working group therefore advises the Faculty Board to argue for approved access to the leading models in this strategy."
+   ]
+  },
   "5.0": {
    "id": "5.0",
    "kind": "divider",
@@ -660,7 +691,8 @@ window.DATA = {
     "4.0",
     "4.1",
     "4.2",
-    "4.3"
+    "4.3",
+    "4.4"
    ]
   },
   {
