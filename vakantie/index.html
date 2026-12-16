@@ -991,7 +991,7 @@ function card(o, tgt, label) {
     else if (o.airports.length > 1) {
       const sw = el('div', 'apsw'); sw.append(el('span', null, 'Vanaf'));
       for (const ap of o.airports) { const b = el('button', null, D.apname[ap]); b.type = 'button'; b.setAttribute('aria-pressed', String(ap === r.ap));
-        b.addEventListener('click', () => { const cand = o.rows.map((x, i) => [x, i]).filter(([x]) => x.ap === ap); cand.sort((a, b) => low ? (b[0].k || 0) - (a[0].k || 0) || (b[0].date === '2027-04-24') - (a[0].date === '2027-04-24') || a[0].total - b[0].total : cmp(rank(a[0], tgt), rank(b[0], tgt))); sel = cand[0][1]; draw(); }); sw.append(b); }
+        b.addEventListener('click', () => { const cand = o.rows.map((x, i) => [x, i]).filter(([x]) => x.ap === ap); cand.sort((a, b) => low ? (b[0].k || 0) - (a[0].k || 0) || (b[0].date === '2027-04-24') - (a[0].date === '2027-04-24') || a[0].total - b[0].total : cmp(rank(a[0], tgt), rank(b[0], tgt))); sel = low && o.rows[o.primary].ap === ap ? o.primary : cand[0][1]; draw(); }); sw.append(b); }
       bd.append(sw);
     } else bd.append(el('div', 'apsw', 'Alleen vanaf ' + D.apname[r.ap]));
     const trip = el('div', 'trip');
