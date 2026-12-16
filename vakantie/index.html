@@ -604,6 +604,21 @@ body { padding-bottom: 76px; }
 .luxb h2 { color: #fff; }
 .luxb p { margin: 7px 0 0; max-width: 95ch; font-size: .92rem; line-height: 1.5; color: #e3eee6; }
 .luxj { margin: 0 2px 16px; border: 0; border-radius: 999px; padding: .55em 1.05em; font: inherit; font-size: .9rem; font-weight: 750; color: #fffef5; background: var(--forest); cursor: pointer; }
+.dagp { margin: 0 0 18px; padding: 16px 18px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.dagp h2 { font-size: 1.35rem; }
+.dagp > p { margin: 5px 0 10px; font-size: .86rem; color: var(--muted); }
+.dagp table { font-size: .95rem; }
+.dagp th, .dagp td { padding: 9px 10px 9px 0; }
+.dagp thead th { background: none; font-size: .8rem; color: var(--muted); }
+.dagp button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-align: left; cursor: pointer; }
+.dagp b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dagp b.weg { white-space: normal; }
+#overview article.c2 { scroll-margin-top: 106px; }
+.dagp .min { color: #1f6b3a; font-weight: 700; }
+.dagp .plus { color: #9a4a12; font-weight: 700; }
+@media (max-width: 600px) { .dagp { padding: 13px 12px 10px; } .dagp table { font-size: .86rem; } .dagp th, .dagp td { padding: 8px 7px 8px 0; } .dagp small { font-size: .7rem; }
+  .dagp table { display: table; table-layout: fixed; } .dagp thead { display: table-header-group; position: static; width: auto; height: auto; clip: auto; clip-path: none; } .dagp tbody { display: table-row-group; }
+  .dagp tr, .dagp tbody tr { display: table-row; margin: 0; padding: 0; border: 0; background: none; } .dagp tr > th, .dagp tr > td { display: table-cell; width: auto; min-width: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } }
 </style>
 </head>
 <body>
@@ -1063,7 +1078,7 @@ function card(o, tgt, label) {
       tbody.append(tr);
     });
     tb.append(tbody); mx.append(tb);
-    mx.append(el('p', 'note2', 'Prijzen opgehaald op ' + longDate(o.checked || D.seasons[o.season].checked) + '. ' + (park ? 'De prijs is voor het hele huis voor 2 volwassenen en 2 kinderen, met de verplichte kosten die ' + o.provider + ' meerekent.' : car ? 'De ANWB geeft een prijs per persoon voor 2 volwassenen en 2 kinderen; hier staat die keer vier.' : '“ca.” = prijs met een andere vlucht dan de goedkoopste; de aanbieder rekent het exacte bedrag bij boeken.')));
+    mx.append(el('p', 'note2', 'Prijzen opgehaald op ' + longDate(o.checked || D.seasons[o.season].checked) + '. ' + (o.daily ? 'De reizen uit “Prijzen per dag” zijn van ' + longDate(o.daily) + '. ' : '') + (park ? 'De prijs is voor het hele huis voor 2 volwassenen en 2 kinderen, met de verplichte kosten die ' + o.provider + ' meerekent.' : car ? 'De ANWB geeft een prijs per persoon voor 2 volwassenen en 2 kinderen; hier staat die keer vier.' : '“ca.” = prijs met een andere vlucht dan de goedkoopste; de aanbieder rekent het exacte bedrag bij boeken.')));
     bd.append(mx);
     tg.addEventListener('click', () => { mx.hidden = !mx.hidden; });
   }
@@ -1120,6 +1135,52 @@ function renderOverview(key) {
   root.append(sources(key));
 }
 
+// ===== Prijzen per dag =====
+let DAG = null;
+function applyDag() {
+  DAG.hotels.forEach(h => {
+    const o = D.options.find(x => x.id === h.id); if (!o) return;
+    o.daily = DAG.gemeten.slice(0, 10);
+    Object.values(h.reizen).forEach(t => {
+      const same = o.rows.filter(x => x.date === t.date && x.n === t.n && x.ap === t.ap && x.od === t.od);
+      const x = same.find(x => x.rd === t.rd) || same.find(x => x.rd < '08:00' && t.rd < '08:00'); if (!x) return;
+      x.total = t.total; x.approx = false;
+      if (t.weg) x.flags = [...x.flags, 'Op ' + dl(t.weg) + ' niet meer te boeken'];
+    });
+  });
+}
+function dagBlock() {
+  const b = el('div', 'dagp'); b.id = 'dagprijzen';
+  b.append(el('h2', null, 'Prijzen per dag'), el('p', null, 'Laatst gemeten op ' + dl(DAG.gemeten.slice(0, 10)) + ' om ' + tm(DAG.gemeten.slice(11, 16)) + ' uur. Totaal voor vier personen, 7 nachten als er niets anders staat.'));
+  const tb = el('table'); tb.innerHTML = '<thead><tr><th>Hotel</th><th>Za 24 april, Düsseldorf</th><th>Ma 26 april, Düsseldorf</th><th>Za 24 april, Eelde</th></tr></thead>';
+  const body = el('tbody');
+  const diff = (td, v) => { if (!v) return; const s = el('small'); if (v[1]) s.append(el('span', v[1] < 0 ? 'min' : 'plus', eur(Math.abs(v[1])) + (v[1] < 0 ? ' lager' : ' hoger')), ' sinds ' + dl(v[0]).slice(3)); else s.textContent = 'gelijk sinds ' + dl(v[0]).slice(3); td.append(s); };
+  DAG.hotels.forEach(h => {
+    const o = D.options.find(x => x.id === h.id); if (!o) return;
+    const tr = el('tr'), th = el('th'), bt = el('button', null, o.name); bt.type = 'button';
+    bt.addEventListener('click', () => { const c = document.getElementById('opt-' + o.id); c.scrollIntoView({ block: 'start' }); c.classList.add('hl'); setTimeout(() => c.classList.remove('hl'), 2500); });
+    th.append(bt); if (/Anne/.test(o.tier || '')) th.append(el('small', null, o.tier)); tr.append(th);
+    ['za', 'ma', 'eelde'].forEach(k => {
+      const t = h.reizen[k], td = el('td'); tr.append(td);
+      if (!t) { td.textContent = '–'; return; }
+      if (t.weg) { td.append(el('b', 'weg', 'Niet te boeken'), el('small', null, 'was ' + eur(t.total))); return; }
+      td.append(el('b', null, eur(t.total)), el('small', null, (t.n !== 7 ? t.n + ' nachten, ' : '') + 'heen ' + tm(t.od) + ', terug ' + tm(t.rd)));
+      if (t.oud) td.append(el('small', null, 'prijs van ' + dl(t.oud).slice(3)));
+      if (t.vorige && (t.vorige[1] || !t.start)) diff(td, t.vorige);
+      diff(td, t.start);
+    });
+    body.append(tr);
+  });
+  tb.append(body); b.append(tb);
+  return b;
+}
+fetch('dagprijzen.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return;
+  DAG = j; applyDag();
+  if (season !== 'mei' || (dest && dest !== 'AYT') || !guide.hidden) return;
+  const y = scrollY; route(); if (!/^#mei\/AYT\/./.test(location.hash)) scrollTo(0, y);
+}).catch(() => { /* zonder dagprijzen blijven de vaste prijzen staan */ });
+
 function destSection(code) {
   const d = D.dests[code];
   const sec = el('section', 'dest2'); sec.id = 'dest-' + code;
@@ -1150,6 +1211,7 @@ function destSection(code) {
   const best = opts.filter(o => o.rating && (o.count || 0) >= 10).sort((a, b) => b.rating - a.rating)[0]?.id;
   const TO = { Luxe: 0, Middenklasse: 1, Budget: 2 };
   opts.sort((a, b) => d.ranked ? a.ord - b.ord : d.park ? (TO[a.tier] - TO[b.tier]) || (prim(a) - prim(b)) : prim(a) - prim(b)).forEach(o => grid.append(card(o, D.seasons[o.season].target, o.id === cheap ? 'Voordeligst' : o.id === best ? 'Hoogste gastscore' : '')));
+  if (code === 'AYT' && DAG) sec.append(dagBlock());
   sec.append(grid);
   const lx = opts.filter(o => o.lux);
   if (lx.length) {
