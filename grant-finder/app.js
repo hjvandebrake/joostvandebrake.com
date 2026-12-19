@@ -855,6 +855,7 @@
     var box = h('section', { class: 'survey', 'aria-labelledby': 'survey-q' });
     function finish() {
       state.fStep = 0;
+      track('survey', { a: { stage: state.fStage, funds: state.fFunds, size: state.fSize, kind: state.fKind, field: state.fFields, topic: state.fThemes, when: state.fWhen } });
       location.hash = '#/find/results' + findQuery();
     }
     function noop() { /* answers are read when the survey ends */ }
@@ -2073,14 +2074,62 @@
     c.push(h('p', null, 'The guides summarise each funder’s own rules, guides for applicants, statistics and published advice. Each point links to its source.'));
     c.push(h('h2', { class: 'group-h' }, 'Past grants'));
     c.push(h('p', null, 'The past grants come from public announcements of the last five years: the funders’ own award lists (such as NWO, the ERC and the EU’s CORDIS database) and university news pages. They are examples, not a complete list, and not a ranking.'));
+    c.push(h('h2', { class: 'group-h' }, 'Anonymous usage counts'));
+    c.push(h('p', null, 'To learn whether and how the site is used, it counts visits without knowing who visits. Your browser keeps a random code that changes every Monday, so someone who comes back in the same week counts once, and weeks cannot be linked. The site counts the pages opened and the answers to the quick questions. For the assistant it counts the questions, whether a profile was added, a broad label for career stage, department and workplace, the calls it suggested, and whether answers were marked helpful.'));
+    c.push(h('p', null, 'It never keeps what you type, the profile you add, your name, or your IP address. There are no cookies, nothing follows you to other sites, and nothing is shared. If your browser asks sites not to track you (Global Privacy Control or Do Not Track), nothing is counted.'));
     c.push(h('h2', { class: 'group-h' }, 'Corrections'));
     c.push(h('p', null, 'Suggestions and corrections are welcome through the ', h('a', { href: 'https://joostvandebrake.com/contact/' }, 'contact page'), '.'));
     return h('div', { class: 'narrow' }, c);
   }
 
+  /* ---------- Anonymous usage counts ---------- */
+  // Joost, 19 Dec 2026: count whether and how the site is used, without knowing who uses it. The browser keeps a random code
+  // that it replaces every Monday, so one person counts once per week and weeks cannot be linked. Sent to the Worker: the
+  // section of each page opened, the answers to the quick questions (fixed options only), and Helpful / Not helpful votes on
+  // assistant answers with the ids of the calls in that answer. Never anything typed. Nothing is sent when the browser asks
+  // sites not to track (Global Privacy Control or Do Not Track).
+
+  var STORE_WEEK = 'grantfinder.week';
+  var NO_TRACK = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  var firstPage = true;
+  var memWeek = null;
+
+  function randomCode() {
+    var a = new Uint8Array(12);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  function weekCode() {
+    var w = Math.floor((Date.now() / 864e5 + 3) / 7); // weeks start on Monday (UTC), as in the Worker
+    var saved = memWeek;
+    try { saved = JSON.parse(safeGet(localStorage, STORE_WEEK) || 'null') || memWeek; } catch (e) { /* keep memWeek */ }
+    if (saved && saved.w === w && typeof saved.id === 'string') return saved.id;
+    memWeek = { w: w, id: randomCode() };
+    safeSet(localStorage, STORE_WEEK, JSON.stringify(memWeek));
+    return memWeek.id;
+  }
+
+  function track(type, data) {
+    if (NO_TRACK) return;
+    var body = { type: type, vid: weekCode() };
+    Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
+    try {
+      fetch(ASK_API + '/track', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body), keepalive: true })
+        .catch(function () { /* counts are optional */ });
+    } catch (e) { /* old browser */ }
+  }
+
+  function trackPage(name, sub) {
+    var s = name === '' ? 'home' : name === 'find' && /^(survey|results|ask)$/.test(sub || '') ? sub : routes[name] ? name : 'home';
+    track('page', { s: s, first: firstPage });
+    firstPage = false;
+  }
+
   /* ---------- Ask the grants assistant ---------- */
   // Part of Find a grant. The page talks to a small Cloudflare Worker (worker/ in the project), which adds the site data and asks
-  // Claude. The conversation lives only in this page's memory: nothing is stored in the browser or on a server.
+  // Claude. The conversation lives only in this page's memory: no text is stored in the browser or on a server. The Worker
+  // counts conversations and questions anonymously (see Anonymous usage counts above).
 
   var ASK_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8787' : 'https://feb-grants-assistant.feb-grants-assistant.workers.dev';
   var ASK_TURNSTILE_KEY = '0x4AAAAAAGfqbfK6bp8RLrk2'; // public site key of the Turnstile widget for the grants assistant
@@ -2113,7 +2162,7 @@
     guides: ['Scheme guides and tips', '#/guides'], grants: ['Past grants', '#/grants'],
     apply: ['How to apply', '#/apply'], about: ['About this site', '#/about']
   };
-  var ask = { status: null, session: null, messages: [], view: [], profile: null, turnsLeft: ASK_TURNS, busy: false, draft: '' };
+  var ask = { status: null, session: null, messages: [], view: [], profile: null, turnsLeft: ASK_TURNS, busy: false, draft: '', cid: randomCode() };
 
   function askPost(path, body) {
     return fetch(ASK_API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -2162,6 +2211,7 @@
     ask.view = [];
     ask.profile = null;
     ask.turnsLeft = ASK_TURNS;
+    ask.cid = randomCode();
   }
 
   // Plain text from the assistant: blank lines split paragraphs, lines starting with "- " make a list.
@@ -2232,8 +2282,25 @@
       askText(m.reply),
       calls,
       askPageLinks(m.pages || []),
-      m.askProfile ? h('p', { class: 'ask-hint' }, 'You can paste your ORCID iD or a link to your profile page below.') : null
+      m.askProfile ? h('p', { class: 'ask-hint' }, 'You can paste your ORCID iD or a link to your profile page below.') : null,
+      m.n ? askVote(m) : null
     ], calls ? 'has-calls' : '');
+  }
+
+  // Helpful / Not helpful under each answer; counted anonymously with the ids of the calls in that answer.
+  function askVote(m) {
+    var p = h('p', { class: 'ask-vote' });
+    function thanks() { p.replaceChildren(m.vote === 'up' ? 'Thanks, glad it helped.' : 'Thanks. This helps to improve the assistant.'); }
+    function vote(v) {
+      m.vote = v;
+      track('vote', { cid: m.cid, n: m.n, v: v, calls: m.calls || [] });
+      thanks();
+    }
+    if (m.vote) thanks();
+    else p.append('Was this helpful? ',
+      h('button', { type: 'button', class: 'linkish', onclick: function () { vote('up'); } }, 'Yes'), ' · ',
+      h('button', { type: 'button', class: 'linkish', onclick: function () { vote('down'); } }, 'No'));
+    return p;
   }
 
   // The chat panel: header with the logo, the conversation, and the message box.
@@ -2368,7 +2435,9 @@
       var tries = 0;
       function attempt() {
         return askSession(tsHolder).then(function (session) {
-          var body = { session: session, messages: ask.messages };
+          var body = { session: session, messages: ask.messages, cid: ask.cid };
+          if (NO_TRACK) body.nt = true;
+          else body.vid = weekCode();
           if (ask.profile) body.profile = { source: ask.profile.source, text: ask.profile.text, sig: ask.profile.sig, at: ask.profile.at };
           return askPost('/chat', body);
         }).then(function (d) {
@@ -2390,7 +2459,7 @@
         if (d.reply !== undefined && d.message) {
           ask.busy = false;
           ask.messages.push(d.message);
-          ask.view.push({ role: 'assistant', reply: d.reply, calls: d.calls, pages: d.pages, askProfile: d.askProfile });
+          ask.view.push({ role: 'assistant', reply: d.reply, calls: d.calls, pages: d.pages, askProfile: d.askProfile, cid: ask.cid, n: ask.messages.length - 1 });
           ask.turnsLeft = d.turnsLeft;
           render();
         } else {
@@ -2433,7 +2502,7 @@
         h('ul', { class: 'plain' },
           h('li', null, h('strong', null, 'Your messages go to the United States. '), 'Everything you type, and any public profile you add, is sent to Claude, an AI model by Anthropic, in the United States.'),
           h('li', null, h('strong', null, 'Share only public information. '), 'No unpublished research ideas, personal details, information about other people, or anything confidential.'),
-          h('li', null, h('strong', null, 'Nothing is kept on this site. '), 'The conversation disappears when you leave or reload the page.'),
+          h('li', null, h('strong', null, 'Your conversation is not kept. '), 'It disappears when you leave or reload the page. The site only counts anonymous use, such as the number of questions and a broad label for career stage and field, never what you type. See ', h('a', { href: '#/about' }, 'About this site'), '.'),
           h('li', null, h('strong', null, 'Answers can be wrong. '), 'Check the call page and the funder’s website, and contact your institution’s grants office before you apply.')),
         h('p', null, h('button', { type: 'button', class: 'btn btn-main', onclick: function () { safeSet(sessionStorage, ASK_CONSENT, '1'); route(); } }, 'I understand, start'))
       ], 'is-notice'));
@@ -2578,6 +2647,7 @@
 
     var view = routes[name] || viewHome;
     main.replaceChildren(view(path[1] ? decodeURIComponent(path[1]) : undefined, path[2] ? decodeURIComponent(path[2]) : undefined, qp));
+    trackPage(name, path[1]);
     var current = NAV[name] || name;
     var links = navList.querySelectorAll('a');
     for (var i = 0; i < links.length; i++) {

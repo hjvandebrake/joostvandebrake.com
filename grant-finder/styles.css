@@ -568,6 +568,8 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
 .ask-pages, .ask-hint { font-size: 0.93rem; }
 .ask-hint { font-style: italic; color: var(--ink-soft); }
 .ask-small { font-size: 0.85rem; color: var(--ink-soft); margin: 1.2rem 0 0; }
+.ask-vote { margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.ask-vote .linkish { font-size: inherit; }
 .ask-ts:empty { display: none; }
 .ask-ts { margin: 0 0.8rem 0.6rem; }
 .ask-count { white-space: nowrap; }
