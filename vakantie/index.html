@@ -621,16 +621,34 @@ body { padding-bottom: 76px; }
   .dagp tr, .dagp tbody tr { display: table-row; margin: 0; padding: 0; border: 0; background: none; } .dagp tr > th, .dagp tr > td { display: table-cell; width: auto; min-width: 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } }
 
 /* ===== prijsverloop ===== */
-body[data-tab=prijzen] .vbar { display: none; }
-@media (max-width: 850px) { .topbar { position: relative; } .top .season-nav button:last-child { position: absolute; right: 0; top: 6px; } }
+body[data-tab=prijzen] .vbar, body[data-tab=beste] .vbar { display: none; }
+.top3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 12px; margin: 18px 0 28px; }
+.top3 article { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--forest); border-radius: var(--radius); padding: 13px 15px; }
+.top3 h2 { font-size: .84rem; color: var(--muted); font-weight: 650; margin: 0 0 6px; }
+.top3 .t-prijs { display: block; font-size: 1.55rem; color: var(--forest); font-variant-numeric: tabular-nums; margin: 2px 0; }
+.top3 p { margin: 0; font-size: .86rem; }
+.waarom { list-style: none; margin: 7px 0 0; padding: 0; font-size: .82rem; }
+.waarom li { display: block; padding: 0; border: 0; color: var(--muted); }
+.waarom li.min { color: #1f6b3a; font-weight: 700; }
+.waarom li.plus { color: #9a4a12; font-weight: 700; }
+.vg-uitleg { margin: -6px 0 10px; color: var(--muted); font-size: .86rem; }
+.dagen-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 30px; }
+.dagen { border-collapse: collapse; width: 100%; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.dagen th, .dagen td { padding: 8px 10px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); font-weight: 400; }
+.dagen thead th { border-top: 0; color: var(--muted); }
+.dagen th:first-child { text-align: left; position: sticky; left: 0; background: var(--paper); font-weight: 650; white-space: normal; min-width: 118px; }
+.dagen td.laag { background: #dcebdf; color: #14502a; font-weight: 750; }
+.dagen small { display: block; color: var(--muted); font-size: .74rem; font-weight: 400; }
+.kleur { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 850px) { .topbar { position: relative; } .top .season-nav button:nth-last-child(-n+2) { position: absolute; right: 0; top: 6px; } .top .season-nav button:nth-last-child(2) { right: 92px; } }
 .pv-kies { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 16px; }
 .pv-kies button { border: 1px solid #aebeb6; border-radius: 8px; background: var(--paper); color: var(--ink); padding: .5em .8em; font-size: .9rem; font-weight: 650; cursor: pointer; }
 .pv-kies button[aria-pressed=true] { background: var(--forest); border-color: var(--forest); color: #fffef5; }
 .vg-balk { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 14px; }
 .vg-balk .pv-kies { margin: 0; align-items: center; }
-.vg-balk .pv-kies > span { font-size: .84rem; color: var(--muted); }
+.pv-kies { align-items: center; } .pv-kies > span { font-size: .84rem; color: var(--muted); }
 .vg { display: grid; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
-.vg li { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 16px; }
+.vg > li { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 16px; }
 .vg b { display: block; font-variant-numeric: tabular-nums; }
 .vg .vg-prijs b { font-size: 1.25rem; color: var(--forest); }
 .vg small { display: block; color: var(--muted); font-size: .8rem; }
@@ -638,7 +656,7 @@ body[data-tab=prijzen] .vbar { display: none; }
 .vg small.plus { color: #9a4a12; font-weight: 700; }
 .vg-tag { display: inline-block; font-size: .74rem; font-weight: 700; color: var(--forest); border: 1px solid #aebeb6; border-radius: 6px; padding: .05em .45em; margin-left: 6px; white-space: nowrap; }
 .pv-kop { font-size: 1.25rem; margin: 0 0 12px; }
-@media (max-width: 700px) { .vg li { grid-template-columns: minmax(0, 1fr) auto; } .vg .vg-prijs { text-align: right; grid-column: 2; grid-row: 1; } .vg .vg-vlucht, .vg .vg-cijfer { grid-column: 1; } .vg .vg-verschil { grid-column: 2; grid-row: 2 / span 2; text-align: right; align-self: start; } }
+@media (max-width: 700px) { .vg > li { grid-template-columns: minmax(0, 1fr) auto; } .vg .vg-prijs { text-align: right; grid-column: 2; grid-row: 1; } .vg .vg-vlucht, .vg .vg-cijfer { grid-column: 1; } .vg .vg-verschil { grid-column: 1 / -1; } }
 .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
 .pv { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px 12px; min-width: 0; }
 .pv h2 { font-size: 1.15rem; letter-spacing: -.02em; }
@@ -877,7 +895,7 @@ const longDate = iso => { const d = new Date(iso + 'T12:00:00'); return d.getDat
 const tm = s => s.replace(':', '.');
 const ext = (text, url) => { const a = el('a', null, text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
 const SEASONS = ['kerst', 'mei', 'zomer'];
-const TABS = { kerst: D.seasons.kerst.tab, mei: D.seasons.mei.tab, zomer: D.seasons.zomer.tab, stemmen: 'Stemmen', prijzen: 'Prijsverloop' };
+const TABS = { kerst: D.seasons.kerst.tab, mei: D.seasons.mei.tab, zomer: D.seasons.zomer.tab, stemmen: 'Stemmen', beste: 'Beste opties', prijzen: 'Prijsverloop' };
 const SEASON_NAME = { kerst: D.seasons.kerst.tab, mei: D.seasons.mei.tab, zomer: D.seasons.zomer.tab };
 let season = 'kerst', dest = null;
 
@@ -1118,7 +1136,7 @@ function card(o, tgt, label) {
       tbody.append(tr);
     });
     tb.append(tbody); mx.append(tb);
-    mx.append(el('p', 'note2', 'Prijzen opgehaald op ' + longDate(o.checked || D.seasons[o.season].checked) + '. ' + (o.daily ? 'De reizen uit “Prijzen per dag” zijn van ' + longDate(o.daily) + '. ' : '') + (park ? 'De prijs is voor het hele huis voor 2 volwassenen en 2 kinderen, met de verplichte kosten die ' + o.provider + ' meerekent.' : car ? 'De ANWB geeft een prijs per persoon voor 2 volwassenen en 2 kinderen; hier staat die keer vier.' : '“ca.” = prijs met een andere vlucht dan de goedkoopste; de aanbieder rekent het exacte bedrag bij boeken.')));
+    mx.append(el('p', 'note2', 'Prijzen opgehaald op ' + longDate(o.checked || D.seasons[o.season].checked) + '. ' + (o.nu ? 'Goedkoopste vertrek op ' + longDate(o.daily) + ': ' + o.nu + '. ' : '') + (park ? 'De prijs is voor het hele huis voor 2 volwassenen en 2 kinderen, met de verplichte kosten die ' + o.provider + ' meerekent.' : car ? 'De ANWB geeft een prijs per persoon voor 2 volwassenen en 2 kinderen; hier staat die keer vier.' : '“ca.” = prijs met een andere vlucht dan de goedkoopste; de aanbieder rekent het exacte bedrag bij boeken.')));
     bd.append(mx);
     tg.addEventListener('click', () => { mx.hidden = !mx.hidden; });
   }
@@ -1175,147 +1193,161 @@ function renderOverview(key) {
   root.append(sources(key));
 }
 
-// ===== Prijzen per dag =====
-let DAG = null;
-function applyDag() {
-  DAG.hotels.forEach(h => {
-    const o = D.options.find(x => x.id === h.id); if (!o) return;
-    o.daily = DAG.gemeten.slice(0, 10);
-    Object.values(h.reizen).forEach(t => {
-      const same = o.rows.filter(x => x.date === t.date && x.n === t.n && x.ap === t.ap && x.od === t.od);
-      const x = same.find(x => x.rd === t.rd) || same.find(x => x.rd < '08:00' && t.rd < '08:00'); if (!x) return;
-      x.total = t.total; x.approx = false;
-      if (t.weg) x.flags = [...x.flags, 'Op ' + dl(t.weg) + ' niet meer te boeken'];
-    });
-  });
-}
-function dagBlock() {
-  const b = el('div', 'dagp'); b.id = 'dagprijzen';
-  b.append(el('h2', null, 'Prijzen per dag'), el('p', null, 'Laatst gemeten op ' + dl(DAG.gemeten.slice(0, 10)) + ' om ' + tm(DAG.gemeten.slice(11, 16)) + ' uur. Totaal voor vier personen, 7 nachten als er niets anders staat.'));
-  const tb = el('table'); tb.innerHTML = '<thead><tr><th>Hotel</th><th>Za 24 april, Düsseldorf</th><th>Ma 26 april, Düsseldorf</th><th>Za 24 april, Eelde</th></tr></thead>';
-  const body = el('tbody');
-  const diff = (td, v) => { if (!v) return; const s = el('small'); if (v[1]) s.append(el('span', v[1] < 0 ? 'min' : 'plus', eur(Math.abs(v[1])) + (v[1] < 0 ? ' lager' : ' hoger')), ' sinds ' + dl(v[0]).slice(3)); else s.textContent = 'gelijk sinds ' + dl(v[0]).slice(3); td.append(s); };
-  DAG.hotels.forEach(h => {
-    const o = D.options.find(x => x.id === h.id); if (!o) return;
-    const tr = el('tr'), th = el('th'), bt = el('button', null, o.name); bt.type = 'button';
-    bt.addEventListener('click', () => { const c = document.getElementById('opt-' + o.id); c.scrollIntoView({ block: 'start' }); c.classList.add('hl'); setTimeout(() => c.classList.remove('hl'), 2500); });
-    th.append(bt); if (/Anne/.test(o.tier || '')) th.append(el('small', null, o.tier)); tr.append(th);
-    ['za', 'ma', 'eelde'].forEach(k => {
-      const t = h.reizen[k], td = el('td'); tr.append(td);
-      if (!t) { td.textContent = '–'; return; }
-      if (t.weg) { td.append(el('b', 'weg', 'Niet te boeken'), el('small', null, 'was ' + eur(t.total))); return; }
-      td.append(el('b', null, eur(t.total)), el('small', null, (t.n !== 7 ? t.n + ' nachten, ' : '') + 'heen ' + tm(t.od) + ', terug ' + tm(t.rd)));
-      if (t.oud) td.append(el('small', null, 'prijs van ' + dl(t.oud).slice(3)));
-      if (t.vorige && (t.vorige[1] || !t.start)) diff(td, t.vorige);
-      diff(td, t.start);
-    });
-    body.append(tr);
-  });
-  tb.append(body); b.append(tb);
-  const more = el('a', null, 'Bekijk het prijsverloop per hotel'); more.href = '#prijzen'; b.append(more);
-  return b;
-}
-
-// ===== Prijsverloop =====
-let reisKeuze = 'za';
-const REIZEN = { za: 'Za 24 april, Düsseldorf', ma: 'Ma 26 april, Düsseldorf', eelde: 'Za 24 april, Eelde' };
+// ===== Dagprijzen: alle vertrekdagen =====
+let DAG = null, REEKS = [];
+const VERTREK = ['2027-04-24', '2027-04-25', '2027-04-26', '2027-04-27', '2027-04-28', '2027-04-29', '2027-04-30', '2027-05-01'];
+const KLEUR = Object.fromEntries(VERTREK.map((d, i) => [d, ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'][i]]));
 const dagNr = iso => Math.floor(Date.parse(iso + 'T12:00:00Z') / 864e5);
+const nrDag = n => new Date(n * 864e5).toISOString().slice(0, 10);
 const korteDag = iso => dl(iso).slice(3);
 const verschilTekst = n => Math.abs(n) < 10 ? 'gelijk' : eur(Math.abs(n)) + (n < 0 ? ' lager' : ' hoger');
 const verschilKlas = n => Math.abs(n) < 10 ? '' : n < 0 ? 'min' : 'plus';
-let sorteer = 'nacht', groep = 'alle';
-const SORTEER = { nacht: 'Prijs per nacht', totaal: 'Totaalprijs', cijfer: 'Beoordeling', daling: 'Grootste daling' };
-const GROEP = { alle: 'Alle hotels', anne: 'Tips van Anne', lux: 'Luxe', strak: 'Tot € 4.000' };
-function knoppen(titel, opties, gekozen, zet) {
-  const k = el('div', 'pv-kies'); k.setAttribute('role', 'group'); k.setAttribute('aria-label', titel); k.append(el('span', null, titel));
-  Object.entries(opties).forEach(([w, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(w === gekozen)); b.addEventListener('click', () => { zet(w); const y = scrollY; renderPrices(); scrollTo(0, y); const n = document.querySelector('.pv-kies[aria-label="' + titel + '"] [aria-pressed=true]'); if (n) n.focus({ preventScroll: true }); }); k.append(b); });
+const laatste = r => r.p[r.p.length - 1], prijs = r => laatste(r)[1], nacht = r => prijs(r) / r.n;
+function laadDag(j) {
+  DAG = j; const b = dagNr(j.basis);
+  REEKS = j.dagen.flatMap(h => { const o = D.options.find(x => x.id === h.id); return !o ? [] : h.r.map(([v, n, eelde, ap, od, rd, p]) => ({ o, van: h.van, url: h.van === o.provider ? null : h.url, kamer: h.kamer || o.roomName, v, n, eelde: !!eelde, ap, od, rd, p: p.map(([d, t]) => [b + d, t]) })); });
+  const nu = Math.max(...REEKS.map(r => laatste(r)[0]));
+  REEKS.forEach(r => { r.oud = laatste(r)[0] < nu; r.vers = nu - laatste(r)[0] <= 3; });
+  REEKS.filter(r => !r.eelde && r.vers).sort((a, b) => nacht(b) - nacht(a)).forEach(r => { r.o.nu = reisTekst(r) + ' voor ' + eur(prijs(r)) + (r.url ? ' bij ' + r.van : ''); });
+  REEKS.filter(r => !r.url && r.vers).forEach(r => { r.o.daily = nrDag(laatste(r)[0]); r.o.rows.filter(x => x.date === r.v && x.n === r.n && x.ap === r.ap && x.od === r.od && x.rd === r.rd).forEach(x => { x.total = prijs(r); x.approx = false; }); });
+}
+const gemeten = () => dl(DAG.gemeten.slice(0, 10)) + ' om ' + tm(DAG.gemeten.slice(11, 16)) + ' uur';
+function dagBlock() {
+  const b = el('div', 'dagp'), a = el('a', null, 'Bekijk de beste opties'); b.id = 'dagprijzen'; a.href = '#beste';
+  b.append(el('h2', null, 'Goedkoopste vertrekdag per hotel'), el('p', null, 'Alle vertrekdagen van 24 april t/m 1 mei, gemeten op ' + gemeten() + '.'), a);
+  return b;
+}
+function waarom(r) {
+  const uit = [], p = r.p, nu = prijs(r), groep = REEKS.filter(x => x.o === r.o && x.van === r.van && x.n === r.n && x.eelde === r.eelde && x.vers);
+  if (p.length > 1) { const v = p[p.length - 2], d = nu - v[1]; if (Math.abs(d) >= 10) uit.push([verschilTekst(d) + ' dan ' + korteDag(nrDag(v[0])), verschilKlas(d)]); }
+  if (p.length > 2 && nu <= Math.min(...p.map(x => x[1])) && p[0][1] - nu >= 10) uit.push(['Laagste prijs sinds ' + korteDag(nrDag(p[0][0])), 'min']);
+  const za = groep.find(x => x.v === VERTREK[0]), rest = groep.filter(x => x !== r).sort((a, b) => prijs(a) - prijs(b))[0];
+  if (za && za !== r && prijs(za) - nu >= 10) uit.push([eur(prijs(za) - nu) + ' goedkoper dan ' + dl(VERTREK[0])]);
+  else if (za === r && rest && prijs(rest) - nu >= 10) uit.push([eur(prijs(rest) - nu) + ' goedkoper dan ' + dl(rest.v)]);
+  const elders = REEKS.filter(x => x.o === r.o && x.van !== r.van && x.vers && x.eelde === r.eelde).sort((a, b) => nacht(a) - nacht(b))[0];
+  if (elders && nacht(elders) - nacht(r) >= 5) uit.push([eur(nacht(elders) - nacht(r)) + ' per nacht goedkoper dan bij ' + elders.van]);
+  return uit;
+}
+function waaromLijst(r) { const u = el('ul', 'waarom'); waarom(r).forEach(([t, k]) => u.append(el('li', k || null, t))); return u; }
+function hotelLink(r) { const a = el('a', null, r.o.name); if (r.url) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + r.o.season + '/' + r.o.dest + '/' + r.o.id; return a; }
+const reisTekst = r => dl(r.v) + ' vanaf ' + D.apname[r.ap] + ', ' + r.n + ' nachten';
+function knoppen(titel, opties, gekozen, zet, teken) {
+  const k = el('div', 'pv-kies'), is = w => Array.isArray(gekozen) ? gekozen.includes(w) : w === gekozen; k.setAttribute('role', 'group'); k.setAttribute('aria-label', titel); k.append(el('span', null, titel));
+  Object.entries(opties).forEach(([w, t]) => { const b = el('button'); b.type = 'button'; if (KLEUR[w]) { const c = el('i', 'kleur'); c.style.background = KLEUR[w]; b.append(c); } b.append(t); b.dataset.w = w; b.setAttribute('aria-pressed', String(is(w)));
+    b.addEventListener('click', () => { zet(w); const y = scrollY; teken(); scrollTo(0, y); const n = document.querySelector('.pv-kies[aria-label="' + titel + '"] [data-w="' + w + '"]'); if (n) n.focus({ preventScroll: true }); }); k.append(b); });
   return k;
 }
-const sinds = t => t.start ? t.start[1] : t.vorige ? t.vorige[1] : null;
-function vergelijk(lijst) {
-  const rij = { nacht: x => x.t.total / x.t.n, totaal: x => x.t.total, cijfer: x => -(x.o.rating || 0), daling: x => sinds(x.t) ?? 1e6 }[sorteer];
-  const ul = el('ul', 'vg');
-  [...lijst].sort((a, b) => !!a.t.weg - !!b.t.weg || rij(a) - rij(b) || a.t.total - b.t.total).forEach(({ o, t, via, kamer, url }) => {
-    const li = el('li'), naam = el('div'), a = el('a', null, o.name), b = el('b');
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + o.season + '/' + o.dest + '/' + o.id;
-    b.append(a); if (/Anne/.test(o.tier || '')) b.append(el('span', 'vg-tag', 'Anne')); if (o.lux) b.append(el('span', 'vg-tag', 'Luxe'));
-    naam.append(b, el('small', null, (via || o.provider) + ' · ' + (kamer || o.roomName)));
-    const vl = el('div', 'vg-vlucht'); vl.append(el('small', null, t.n + ' nachten · heen ' + tm(t.od) + ', terug ' + tm(t.rd)));
-    const cf = el('div', 'vg-cijfer'); if (o.rating) cf.append(el('small', null, 'Beoordeling ' + String(o.rating).replace('.', ',')));
-    vl.append(cf);
-    const pr = el('div', 'vg-prijs'); pr.append(el('b', null, t.weg ? 'Niet te boeken' : eur(t.total)), el('small', null, t.weg ? 'was ' + eur(t.total) : eur(t.total / t.n) + ' per nacht'));
-    if (t.oud) pr.append(el('small', null, 'prijs van ' + korteDag(t.oud)));
-    const vs = el('div', 'vg-verschil'), d = sinds(t), van = t.start || t.vorige;
-    vs.append(d == null ? el('small', null, 'Eerste meting') : el('small', verschilKlas(d), verschilTekst(d) + ' sinds ' + korteDag(van[0])));
-    li.append(naam, vl, pr, vs); ul.append(li);
-  });
-  if (!ul.children.length) ul.append(el('li', null, 'Geen hotels in deze keuze.'));
-  return ul;
-}
-function renderPrices() {
+let groep = 'alle', sorteer = 'nacht', vliegveld = 'best', dagKeuze = null;
+const GROEP = { alle: 'Alle hotels', anne: 'Tips van Anne', negen: 'Beoordeling 9+', lux: 'Luxe' };
+const SORTEER = { nacht: 'Prijs per nacht', totaal: 'Totaalprijs', cijfer: 'Beoordeling', daling: 'Grootste daling' };
+const VELD = { best: 'Goedkoopste vliegveld', eelde: 'Alleen Eelde' };
+const inGroep = o => groep === 'anne' ? /Anne/.test(o.tier || '') : groep === 'negen' ? o.rating >= 9 : groep === 'lux' ? !!o.lux : true;
+const daling = r => r.p.length > 1 && !r.oud ? prijs(r) - r.p[r.p.length - 2][1] : 0;
+const inVeld = r => r.eelde === (vliegveld === 'eelde');
+function kop(titel, intro) {
   const root = $('season-root'); root.replaceChildren();
-  const head = el('div', 's-head'), l = el('div');
-  l.append(el('h1', null, 'Prijsverloop'), el('div', 'when', 'Turkije, mei 2027'));
-  head.append(l); root.append(head);
-  if (!DAG) { root.append(el('p', 'empty2', 'De metingen zijn nog niet geladen.')); return; }
-  l.append(el('p', 'intro', 'Elke dag gemeten, voor het laatst op ' + dl(DAG.gemeten.slice(0, 10)) + ' om ' + tm(DAG.gemeten.slice(11, 16)) + ' uur. Totaal voor vier personen.'));
-  const kies = el('div', 'pv-kies'); kies.setAttribute('role', 'group'); kies.setAttribute('aria-label', 'Vertrek');
-  Object.entries(REIZEN).forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(k === reisKeuze)); b.addEventListener('click', () => { reisKeuze = k; const y = scrollY; renderPrices(); scrollTo(0, y); root.querySelector('.pv-kies [aria-pressed=true]').focus({ preventScroll: true }); }); kies.append(b); });
-  root.append(kies);
-  const alles = [...DAG.hotels, ...(DAG.extra || [])].map(h => ({ o: D.options.find(x => x.id === h.id), t: h.reizen[reisKeuze], via: h.via, kamer: h.kamer, url: h.url })).filter(x => x.o && x.t && (x.t.verloop || []).some(p => p[1] != null));
-  const lijst = alles.filter(x => groep === 'anne' ? /Anne/.test(x.o.tier || '') : groep === 'lux' ? x.o.lux : groep === 'strak' ? x.t.total <= 4000 : true);
-  const balk = el('div', 'vg-balk'); balk.append(knoppen('Toon', GROEP, groep, w => { groep = w; }), knoppen('Sorteer op', SORTEER, sorteer, w => { sorteer = w; }));
-  root.append(balk, vergelijk(lijst)); if (!lijst.length) return;
-  root.append(el('h2', 'pv-kop', 'Verloop per hotel'));
-  const dagen = lijst.flatMap(x => x.t.verloop.map(p => dagNr(p[0])));
-  const x0 = Math.min(...dagen), x1 = Math.max(x0 + 6, ...dagen);
-  // Alle grafieken hebben dezelfde schaal, zodat een stijging overal even steil is.
-  const bereik = Math.max(300, ...lijst.map(x => { const v = x.t.verloop.map(p => p[1]).filter(v => v != null); return (Math.max(...v) - Math.min(...v)) * 1.25; }));
-  const grid = el('div', 'pv-grid'); lijst.forEach(x => grid.append(prijsKaart(x.o, x.t, x0, x1, bereik, x.via, x.url))); root.append(grid);
+  const head = el('div', 's-head'), l = el('div'); l.append(el('h1', null, titel), el('div', 'when', 'Turkije, mei 2027')); head.append(l); root.append(head);
+  if (!DAG) { root.append(el('p', 'empty2', 'De metingen zijn nog niet geladen.')); return null; }
+  l.append(el('p', 'intro', intro + ' Gemeten op ' + gemeten() + '. Totaal voor vier personen.')); return root;
 }
-function prijsKaart(o, t, x0, x1, bereik, via, url) {
-  const c = el('article', 'pv'), ok = t.verloop.filter(p => p[1] != null), eerste = ok[0], laatste = ok[ok.length - 1];
-  const h = el('h2'), a = el('a', null, o.name); if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + o.season + '/' + o.dest + '/' + o.id; h.append(a); c.append(h);
-  c.append(el('p', 'pv-sub', [via || o.provider, o.tier && /Anne/.test(o.tier) ? o.tier : '', t.n + ' nachten'].filter(Boolean).join(' · ')));
-  const nu = el('p', 'pv-nu'); nu.append(el('b', null, t.weg ? 'Niet te boeken' : eur(laatste[1])));
-  if (t.weg) nu.append(el('span', null, 'was ' + eur(laatste[1])));
-  else if (ok.length > 1) { const d = laatste[1] - eerste[1]; nu.append(el('span', verschilKlas(d), verschilTekst(d) + (Math.abs(d) < 10 ? ' sinds ' : ' dan op ') + korteDag(eerste[0]))); }
-  else nu.append(el('span', null, 'eerste meting'));
+function besteLijst(filter) {
+  const per = new Map(); REEKS.filter(r => r.vers && filter(r)).forEach(r => { const b = per.get(r.o); if (!b || nacht(r) < nacht(b)) per.set(r.o, r); });
+  return [...per.values()].sort((a, b) => nacht(a) - nacht(b));
+}
+function renderBeste() {
+  const root = kop('Beste opties', 'Elke vertrekdag van 24 april t/m 1 mei.'); if (!root) return;
+  const alles = besteLijst(r => !r.eelde), top = el('div', 'top3'), gehad = new Set();
+  const kaart = (titel, r) => { if (!r) return; const c = el('article'), h = el('b'); h.append(hotelLink(r)); c.append(el('h2', null, titel), h, el('b', 't-prijs', eur(prijs(r))), el('p', null, reisTekst(r)), el('p', null, 'Heen ' + tm(r.od) + ', terug ' + tm(r.rd) + (r.o.rating ? ' · beoordeling ' + String(r.o.rating).replace('.', ',') : ''))); c.append(waaromLijst(r)); top.append(c); };
+  kaart('Goedkoopst', alles[0]);
+  kaart('Goedkoopst met beoordeling 9 of hoger', alles.find(r => r.o.rating >= 9));
+  const d = [...alles].sort((a, b) => daling(a) - daling(b))[0]; if (d && daling(d) <= -10) kaart('Grootste daling', d);
+  kaart('Goedkoopst vanaf Eelde', besteLijst(r => r.eelde)[0]);
+  root.append(top);
+  const balk = el('div', 'vg-balk'); balk.append(knoppen('Toon', GROEP, groep, w => { groep = w; }, renderBeste), knoppen('Vertrek', VELD, vliegveld, w => { vliegveld = w; }, renderBeste), knoppen('Sorteer op', SORTEER, sorteer, w => { sorteer = w; }, renderBeste)); root.append(balk);
+  const maat = { nacht, totaal: prijs, cijfer: r => -(r.o.rating || 0), daling }[sorteer];
+  const lijst = besteLijst(r => inVeld(r) && inGroep(r.o)).sort((a, b) => maat(a) - maat(b) || nacht(a) - nacht(b));
+  const ul = el('ul', 'vg');
+  lijst.forEach(r => {
+    const li = el('li'), naam = el('div'), b = el('b'); b.append(hotelLink(r)); if (/Anne/.test(r.o.tier || '')) b.append(el('span', 'vg-tag', 'Anne')); if (r.o.lux) b.append(el('span', 'vg-tag', 'Luxe'));
+    naam.append(b, el('small', null, r.van + ' · ' + r.kamer), el('small', null, r.o.rating ? 'Beoordeling ' + String(r.o.rating).replace('.', ',') : ''));
+    const vl = el('div', 'vg-vlucht'); vl.append(el('b', null, dl(r.v)), el('small', null, D.apname[r.ap] + ' · ' + r.n + ' nachten'), el('small', null, 'Heen ' + tm(r.od) + ', terug ' + tm(r.rd)));
+    const pr = el('div', 'vg-prijs'); pr.append(el('b', null, eur(prijs(r))), el('small', null, eur(nacht(r)) + ' per nacht')); if (r.oud) pr.append(el('small', null, 'prijs van ' + korteDag(nrDag(laatste(r)[0]))));
+    const vs = el('div', 'vg-verschil'); vs.append(waaromLijst(r)); li.append(naam, vl, pr, vs); ul.append(li);
+  });
+  if (!lijst.length) ul.append(el('li', null, 'Geen hotels in deze keuze.'));
+  root.append(ul); if (!lijst.length) return;
+  root.append(el('h2', 'pv-kop', 'Prijs per vertrekdag'), el('p', 'vg-uitleg', 'Groen is de laagste prijs per nacht. Zeven nachten, tenzij er 6 n staat.'));
+  const w = el('div', 'dagen-wrap'), t = el('table', 'dagen'), hr = el('tr'), body = el('tbody'); w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Prijs per vertrekdag');
+  hr.append(el('th', null, 'Hotel')); VERTREK.forEach(v => hr.append(el('th', null, dl(v)))); const th = el('thead'); th.append(hr); t.append(th, body);
+  lijst.forEach(r => {
+    const tr = el('tr'), h = el('th', null, r.o.name); h.scope = 'row'; h.append(el('small', null, r.van)); tr.append(h);
+    const cel = VERTREK.map(v => REEKS.filter(x => x.o === r.o && x.van === r.van && x.v === v && inVeld(x) && x.vers).sort((a, b) => nacht(a) - nacht(b))[0]), laag = Math.min(...cel.filter(Boolean).map(nacht));
+    cel.forEach(x => { const td = el('td', x && nacht(x) === laag ? 'laag' : null, x ? eur(prijs(x)) : '–'); if (x) td.append(el('small', null, D.apname[x.ap] + (x.n !== 7 ? ', ' + x.n + ' n' : ''))); tr.append(td); });
+    body.append(tr);
+  });
+  w.append(t); root.append(w);
+}
+
+// ===== Prijsverloop =====
+function renderPrices() {
+  const root = kop('Prijsverloop', 'Elke kleur is een vertrekdag.'); if (!root) return;
+  const kaarten = new Map();
+  REEKS.filter(r => inVeld(r) && r.n === (r.van === 'Sunweb' ? 6 : 7)).forEach(r => { const k = r.o.id + r.van; if (!kaarten.has(k)) kaarten.set(k, []); kaarten.get(k).push(r); });
+  if (!dagKeuze) { // zaterdag 24 april plus de twee dagen die het vaakst (bijna) de goedkoopste zijn
+    const goed = v => [...kaarten.values()].filter(rs => rs.some(x => x.v === v && prijs(x) <= Math.min(...rs.map(prijs)) * 1.02)).length;
+    dagKeuze = [VERTREK[0], ...VERTREK.slice(1).sort((a, b) => goed(b) - goed(a)).slice(0, 2)];
+  }
+  root.append(knoppen('Vertrekdag', Object.fromEntries(VERTREK.map(v => [v, dl(v)])), dagKeuze, w => { dagKeuze = dagKeuze.includes(w) ? dagKeuze.filter(x => x !== w) : [...dagKeuze, w]; }, renderPrices));
+  const balk = el('div', 'vg-balk'); balk.append(knoppen('Toon', GROEP, groep, w => { groep = w; }, renderPrices), knoppen('Vertrek', VELD, vliegveld, w => { vliegveld = w; dagKeuze = null; }, renderPrices)); root.append(balk);
+  const lijst = [...kaarten.values()].filter(rs => inGroep(rs[0].o)).map(rs => rs.filter(r => dagKeuze.includes(r.v)).sort((a, b) => a.v < b.v ? -1 : 1)).filter(rs => rs.length).sort((a, b) => Math.min(...a.map(nacht)) - Math.min(...b.map(nacht)));
+  if (!lijst.length) { root.append(el('p', 'empty2', dagKeuze.length ? 'Geen metingen voor deze keuze.' : 'Kies een vertrekdag.')); return; }
+  const alleD = lijst.flat().flatMap(r => r.p.map(p => p[0])), x0 = Math.min(...alleD), x1 = Math.max(x0 + 6, ...alleD);
+  // Alle grafieken hebben dezelfde schaal, zodat een stijging overal even steil is.
+  const bereik = Math.max(300, ...lijst.map(rs => { const v = rs.flatMap(r => r.p.map(p => p[1])); return (Math.max(...v) - Math.min(...v)) * 1.2; }));
+  const grid = el('div', 'pv-grid'); lijst.forEach(rs => grid.append(prijsKaart(rs, x0, x1, bereik))); root.append(grid);
+}
+function prijsKaart(rs, x0, x1, bereik) {
+  const c = el('article', 'pv'), o = rs[0].o, best = [...rs].sort((a, b) => prijs(a) - prijs(b))[0];
+  const h = el('h2'); h.append(hotelLink(best)); c.append(h, el('p', 'pv-sub', [rs[0].van, rs[0].n + ' nachten', /Anne/.test(o.tier || '') ? o.tier : ''].filter(Boolean).join(' · ')));
+  const nu = el('p', 'pv-nu'); nu.append(el('b', null, eur(prijs(best))), el('span', null, dl(best.v)));
+  if (best.p.length > 1) { const d = prijs(best) - best.p[0][1]; nu.append(el('span', verschilKlas(d), verschilTekst(d) + (Math.abs(d) < 10 ? ' sinds ' : ' dan ') + korteDag(nrDag(best.p[0][0])))); }
   c.append(nu);
-  const W = 340, H = 150, L = 46, R = 12, T = 10, B = 24, NS = 'http://www.w3.org/2000/svg';
+  const W = 340, H = 170, L = 46, R = 34, T = 10, B = 24, NS = 'http://www.w3.org/2000/svg';
   const s = (tag, at, txt) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; return e; };
-  const v = ok.map(p => p[1]), mid = (Math.min(...v) + Math.max(...v)) / 2, y0 = mid - bereik / 2;
-  const X = iso => L + (dagNr(iso) - x0) / (x1 - x0) * (W - L - R), Y = n => H - B - (n - y0) / bereik * (H - T - B);
-  const g = s('svg', { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'img', 'aria-label': `${o.name}: van ${eur(eerste[1])} op ${korteDag(eerste[0])} naar ${eur(laatste[1])} op ${korteDag(laatste[0])}` });
+  const v = rs.flatMap(r => r.p.map(p => p[1])), y0 = (Math.min(...v) + Math.max(...v)) / 2 - bereik / 2;
+  const X = n => L + (n - x0) / (x1 - x0) * (W - L - R), Y = n => H - B - (n - y0) / bereik * (H - T - B);
+  const g = s('svg', { viewBox: `0 0 ${W} ${H}`, tabindex: 0, role: 'img', 'aria-label': o.name + ': ' + rs.map(r => dl(r.v) + ' nu ' + eur(prijs(r))).join(', ') });
   const stap = [100, 200, 250, 500, 1000, 2000].find(x => bereik / x <= 4) || 5000;
   for (let n = Math.ceil(y0 / stap) * stap; n <= y0 + bereik; n += stap) g.append(s('line', { x1: L, x2: W - R, y1: Y(n), y2: Y(n), class: 'pv-lijn' }), s('text', { x: L - 7, y: Y(n) + 4, 'text-anchor': 'end' }, n.toLocaleString('nl-NL')));
-  const iso = n => new Date(n * 864e5).toISOString().slice(0, 10);
-  [x0, Math.round((x0 + x1) / 2), x1].forEach((n, i) => g.append(s('text', { x: X(iso(n)), y: H - 6, 'text-anchor': ['start', 'middle', 'end'][i] }, korteDag(iso(n)))));
-  let pad = '', los = true;
-  t.verloop.forEach(p => { if (p[1] == null) { los = true; return; } pad += (los ? 'M' : 'L') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); los = false; });
-  g.append(s('path', { d: pad, class: 'pv-pad' }));
-  (ok.length <= 21 ? ok : [laatste]).forEach(p => g.append(s('circle', { cx: X(p[0]), cy: Y(p[1]), r: 4, class: 'pv-punt' })));
-  const kruis = s('line', { y1: T, y2: H - B, class: 'pv-kruis', visibility: 'hidden' }), stip = s('circle', { r: 5.5, class: 'pv-punt', visibility: 'hidden' }); g.append(kruis, stip);
-  const lees = el('p', 'pv-lees'); lees.setAttribute('aria-live', 'polite');
-  let i = ok.length - 1;
-  const toon = (n, actief) => { i = Math.max(0, Math.min(ok.length - 1, n)); const p = ok[i], d = i ? p[1] - ok[i - 1][1] : null;
-    lees.textContent = dl(p[0]) + ': ' + eur(p[1]) + (d == null ? ', eerste meting' : ', ' + verschilTekst(d) + (Math.abs(d) < 10 ? ' aan ' : ' dan ') + korteDag(ok[i - 1][0]));
-    kruis.setAttribute('x1', X(p[0])); kruis.setAttribute('x2', X(p[0])); stip.setAttribute('cx', X(p[0])); stip.setAttribute('cy', Y(p[1]));
-    [kruis, stip].forEach(e => e.setAttribute('visibility', actief ? 'visible' : 'hidden')); };
-  const wijs = e => { const b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W; let best = 0; ok.forEach((p, n) => { if (Math.abs(X(p[0]) - x) < Math.abs(X(ok[best][0]) - x)) best = n; }); toon(best, true); };
+  [x0, Math.round((x0 + x1) / 2), x1].forEach((n, i) => g.append(s('text', { x: X(n), y: H - 6, 'text-anchor': ['start', 'middle', 'end'][i] }, korteDag(nrDag(n)))));
+  rs.forEach(r => {
+    if (r.p.length > 1) g.append(s('path', { d: r.p.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(''), class: 'pv-pad', style: 'stroke:' + KLEUR[r.v] }));
+    (r.p.length <= 14 ? r.p : [laatste(r)]).forEach(p => g.append(s('circle', { cx: X(p[0]), cy: Y(p[1]), r: 4, class: 'pv-punt', style: 'fill:' + KLEUR[r.v] })));
+  });
+  // Dagnummer naast het laatste punt, uit elkaar geschoven als ze overlappen.
+  const lab = rs.map(r => ({ r, y: Y(prijs(r)) })).sort((a, b) => a.y - b.y); lab.forEach((l, i) => { if (i) l.y = Math.max(l.y, lab[i - 1].y + 11); });
+  const over = Math.max(0, (lab[lab.length - 1] || { y: 0 }).y - (H - B)); lab.forEach(l => g.append(s('text', { x: X(laatste(l.r)[0]) + 8, y: l.y - over + 4 }, +l.r.v.slice(8) + (l.r.v > '2027-05' ? ' mei' : ''))));
+  const kruis = s('line', { y1: T, y2: H - B, class: 'pv-kruis', visibility: 'hidden' }); g.append(kruis);
+  const md = [...new Set(rs.flatMap(r => r.p.map(p => p[0])))].sort((a, b) => a - b), op = (r, n) => (r.p.find(p => p[0] === n) || [])[1];
+  const lees = el('p', 'pv-lees'); lees.setAttribute('aria-live', 'polite'); let i = md.length - 1;
+  const toon = (n, actief) => { i = Math.max(0, Math.min(md.length - 1, n)); lees.replaceChildren(el('b', null, dl(nrDag(md[i])) + ' '));
+    rs.filter(r => op(r, md[i]) != null).forEach(r => { const sp = el('span'), k = el('i', 'kleur'); sp.style.cssText = 'display:inline-block;margin-right:10px'; k.style.background = KLEUR[r.v]; sp.append(k, korteDag(r.v) + ' ' + eur(op(r, md[i]))); lees.append(sp); });
+    kruis.setAttribute('x1', X(md[i])); kruis.setAttribute('x2', X(md[i])); kruis.setAttribute('visibility', actief ? 'visible' : 'hidden'); };
+  const wijs = e => { const b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W; let q = 0; md.forEach((d, n) => { if (Math.abs(X(d) - x) < Math.abs(X(md[q]) - x)) q = n; }); toon(q, true); };
   g.addEventListener('pointermove', wijs); g.addEventListener('pointerdown', wijs);
-  g.addEventListener('pointerleave', () => toon(ok.length - 1, false)); g.addEventListener('blur', () => toon(ok.length - 1, false));
+  g.addEventListener('pointerleave', () => toon(md.length - 1, false)); g.addEventListener('blur', () => toon(md.length - 1, false));
   g.addEventListener('keydown', e => { const r = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (r) { e.preventDefault(); toon(i + r, true); } });
-  toon(ok.length - 1, false); c.append(g, lees);
-  const alle = el('details'); alle.append(el('summary', null, 'Alle metingen')); const ul = el('ul');
-  [...t.verloop].reverse().forEach(p => { const li = el('li'); li.append(el('span', null, dl(p[0])), el('b', null, p[1] == null ? 'niet te boeken' : eur(p[1]))); ul.append(li); });
-  alle.append(ul); c.append(alle);
-  return c;
+  toon(md.length - 1, false); c.append(g, lees);
+  const alle = el('details'), ul = el('ul'); alle.append(el('summary', null, 'Alle metingen'));
+  [...md].reverse().forEach(d => { const li = el('li'); li.append(el('span', null, dl(nrDag(d))), el('span', null, rs.filter(r => op(r, d) != null).map(r => korteDag(r.v) + ': ' + eur(op(r, d))).join(' · '))); ul.append(li); });
+  alle.append(ul); c.append(alle); return c;
 }
 fetch('dagprijzen.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return;
-  DAG = j; applyDag();
+  if (!j.dagen) return;
+  laadDag(j);
   if (season === 'prijzen' && guide.hidden) { renderPrices(); return; }
+  if (season === 'beste' && guide.hidden) { renderBeste(); return; }
   if (season !== 'mei' || (dest && dest !== 'AYT') || !guide.hidden) return;
   const y = scrollY; route(); if (!/^#mei\/AYT\/./.test(location.hash)) scrollTo(0, y);
 }).catch(() => { /* zonder dagprijzen blijven de vaste prijzen staan */ });
@@ -1376,6 +1408,7 @@ function render(opt) {
   renderNav();
   if (season === 'stemmen') renderVotes();
   else if (season === 'prijzen') renderPrices();
+  else if (season === 'beste') renderBeste();
   else if (dest) renderDest(season, dest);
   else renderOverview(season);
   drawBar();
@@ -1390,7 +1423,7 @@ function route() {
   const tpl = g && document.getElementById('guide-' + g[1]);
   if (tpl) { overview.hidden = true; guide.hidden = false; guide.replaceChildren(tpl.content.cloneNode(true)); document.title = (D.guideNames[g[1]] || 'Gids') + ' · Vakantie'; scrollTo(0, 0); guide.querySelector('h1')?.focus({ preventScroll: true }); return; }
   guide.hidden = true; guide.replaceChildren(); overview.hidden = false;
-  const m = h.match(/^(kerst|mei|zomer|stemmen|prijzen)(?:\/([A-Z]{3}))?(?:\/(.+))?$/);
+  const m = h.match(/^(kerst|mei|zomer|stemmen|beste|prijzen)(?:\/([A-Z]{3}))?(?:\/(.+))?$/);
   if (m) { season = m[1]; dest = m[2] && D.seasons[season] && D.seasons[season].dests.includes(m[2]) ? m[2] : null; }
   else { dest = null; }
   document.title = dest ? D.dests[dest].name + ' · Vakantie' : 'Vakantie';
