@@ -16,6 +16,7 @@
   --wrap: 1240px;
   --pad: 32px;
   --head-h: 66px;
+  --label: 0.98rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -45,7 +46,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--red);
   outline-offset: 2px;
 }
-h1:focus, h1:focus-visible, main:focus, main:focus-visible { outline: none; }
+/* Headings and regions get focus from the script after a page change; they are not controls, so no outline. */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
 
 h1, h2, h3 { font-weight: 600; line-height: 1.2; }
 p { margin: 0 0 0.8rem; }
@@ -106,10 +108,10 @@ small { font-size: 0.85rem; }
 .narrow { max-width: 46em; }
 
 .eye {
-  font-size: 0.82rem;
+  font-size: var(--label);
   font-variant: small-caps;
   text-transform: lowercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
   margin: 0 0 0.35rem;
 }
@@ -197,19 +199,19 @@ button.linkish:hover { color: var(--red); text-decoration-color: var(--red); }
 .find-side { padding-left: 4px; }
 .find-title { font-size: 1.25rem; font-weight: 600; line-height: 1.25; margin: 0 0 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
 .side-title {
-  font-size: 0.82rem;
+  font-size: var(--label);
   font-variant: small-caps;
   text-transform: lowercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
   margin: 0 0 0.6rem;
 }
 .side-summary { display: none; }
 .side-group {
-  font-size: 0.84rem;
+  font-size: var(--label);
   font-variant: small-caps;
   text-transform: lowercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
   margin: 1.2rem 0 0.35rem;
 }
@@ -247,6 +249,7 @@ button.linkish:hover { color: var(--red); text-decoration-color: var(--red); }
   border-bottom: 1px solid var(--rule);
 }
 .item-wide { grid-template-columns: minmax(0, 1fr); }
+.item-count { margin: 0; text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .item-main > :last-child { margin-bottom: 0; }
 .item-title { font-weight: 600; font-size: 1.08rem; line-height: 1.35; text-decoration: none; }
 .item-title:hover { text-decoration: underline; text-decoration-color: var(--red); }
@@ -315,10 +318,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--red); }
 }
 .choice { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
 .choice-label {
-  font-size: 0.82rem;
+  font-size: var(--label);
   font-variant: small-caps;
   text-transform: lowercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
   margin-right: 0.1rem;
 }
@@ -337,7 +340,7 @@ label.check { display: inline-flex; align-items: baseline; gap: 0.45rem; font-si
 
 /* ---------- Home ---------- */
 
-.home-hd { margin: 0.5rem 0 2.6rem; max-width: 50em; }
+.home-hd { margin: 0.5rem 0 2.4rem; max-width: 50em; }
 .home-hd h1 { font-size: clamp(2.1rem, 1.5rem + 1.9vw, 2.9rem); }
 .home-note { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.8rem; }
 .home-cols {
@@ -347,10 +350,20 @@ label.check { display: inline-flex; align-items: baseline; gap: 0.45rem; font-si
   border-top: 1px solid var(--rule-strong);
   padding-top: 1.3rem;
 }
-.home-col h2 { font-size: 1.25rem; margin: 0 0 0.6rem; }
+.home-cols + .home-cols { margin-top: 3rem; border-top-color: var(--rule); }
+.home-col h2 { font-size: 1.3rem; margin: 0 0 0.6rem; }
 .home-col > :last-child { margin-bottom: 0; }
-.home-browse { margin-top: 3.2rem; border-top-color: var(--rule); }
-.home-contact { font-size: 0.95rem; }
+.home-wide { grid-column: span 2; }
+.home-wide .items { margin-top: 0.8rem; }
+.home-wide .item { padding: 0.65rem 0; }
+/* The three ways to start: the buttons line up at the bottom. */
+.home-start { border-top: 2px solid var(--ink); }
+.home-start .home-col { display: flex; flex-direction: column; }
+.home-start h2 { display: flex; align-items: center; gap: 0.55rem; min-height: 30px; }
+.home-start p { flex: 1; }
+.home-start .home-go { flex: none; margin: 0.2rem 0 0; }
+.home-search { display: flex; }
+.home-search input[type="search"] { flex: 1; min-width: 0; border-right: 0; }
 
 /* ---------- Find a grant ---------- */
 
@@ -358,7 +371,7 @@ label.check { display: inline-flex; align-items: baseline; gap: 0.45rem; font-si
 fieldset.q { border: 0; margin: 0 0 1.35rem; padding: 0; min-width: 0; }
 .find-intro { margin: -0.6rem 0 0.9rem; }
 .survey { margin: 0.4rem 0 0; }
-.survey-step { font-size: 0.85rem; font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 0 0 0.45rem; }
+.survey-step { font-size: var(--label); font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.05em; color: var(--ink-soft); margin: 0 0 0.45rem; }
 .survey-bar { height: 2px; background: var(--rule); margin: 0 0 1.6rem; }
 .survey-bar > span { display: block; height: 2px; background: var(--red); }
 .survey-q { font-size: 1.65rem; line-height: 1.25; font-weight: 600; margin: 0 0 0.5rem; }
@@ -512,10 +525,10 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
 .pager-next { text-align: right; }
 .pager-dir {
   display: block;
-  font-size: 0.82rem;
+  font-size: var(--label);
   font-variant: small-caps;
   text-transform: lowercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--ink-soft);
 }
 .pager-name { font-weight: 600; }
@@ -561,7 +574,7 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
 .ask-prof-read summary { cursor: pointer; font-size: 0.95rem; }
 .ask-prof-read pre { white-space: pre-wrap; font: inherit; font-size: 0.85rem; line-height: 1.4; color: var(--ink-soft); max-height: 18rem; overflow-y: auto; margin: 0.5rem 0 0; padding: 0.6rem; border: 1px solid var(--rule); background: #fff; }
 
-.ask-sub { font-size: 0.82rem; font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.ask-sub { font-size: var(--label); font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.05em; color: var(--ink-soft); }
 .ask-calls { margin: 0.7rem 0 0.3rem; }
 .ask-calls .ask-sub { margin: 0 0 0.2rem; }
 .ask-calls .items { margin-top: 0; }
@@ -698,7 +711,7 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
   .side-summary::-webkit-details-marker { display: none; }
   .side-summary::after { content: "+"; color: var(--ink-soft); font-size: 1.1rem; line-height: 1; }
   .side-box[open] > .side-summary::after { content: "\2212"; }
-  .side-summary-title { font-size: 0.82rem; font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--ink-soft); flex: none; }
+  .side-summary-title { font-size: var(--label); font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.05em; color: var(--ink-soft); flex: none; }
   .side-summary-cur { font-weight: 600; margin-left: auto; text-align: right; }
   .side-box > ul, .side-box > .side-group, .side-box > .side-fold { margin-left: 0.9rem; margin-right: 0.9rem; }
   .side-box > :last-child { margin-bottom: 0.8rem; }
@@ -715,8 +728,10 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
 
   .item { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
   .item-date { text-align: left; font-size: 0.95rem; }
+  .item-count { text-align: left; font-size: 0.95rem; }
   .item-date small { display: inline; margin-left: 0.4rem; }
   .home-cols { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .home-wide { grid-column: auto; }
   .facts > div { grid-template-columns: 7.5em minmax(0, 1fr); gap: 0.8rem; }
   dl.schemes > div, ol.plan li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .pager { grid-template-columns: minmax(0, 1fr); }
@@ -726,20 +741,16 @@ ol.plan li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 1re
 
 /* ---------- Funder logos ---------- */
 .flogo { display: inline-block; width: auto; vertical-align: middle; }
-.flogo-sm { height: 16px; max-width: 32px; object-fit: contain; margin: -2px 0.45rem 0 0; }
+.flogo-sm { height: 18px; max-width: 32px; object-fit: contain; margin: -2px 0.45rem 0 0; }
 .flogo-md { height: 26px; max-width: 52px; object-fit: contain; }
 .flogo-lg { height: 34px; max-width: 70px; object-fit: contain; }
 .eye-logo { display: flex; align-items: center; gap: 0.6rem; }
 .flogos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin: 0.2rem 0 1.2rem; }
-.home-funders { margin: 3rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid var(--rule); }
-.home-funders h2 { font-size: 0.82rem; font-weight: 600; font-variant: small-caps; text-transform: lowercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 0 0 1rem; }
-.home-funders ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: flex-end; }
-.home-funders li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--ink-soft); max-width: 8.5rem; text-align: center; line-height: 1.25; }
-.flogo-home { height: 38px; max-width: 76px; object-fit: contain; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
-.home-funders li:hover .flogo-home { filter: none; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .flogo-home { transition: none; } }
 
-.mini-call { display: block; position: relative; padding-left: 30px; }
-/* Closing soon: logos sit in their own column, so titles line up with or without a logo and wrapped lines stay under the title. */
-.mini-call .flogo-sm { position: absolute; left: 0; top: 0.2em; width: 22px; height: 18px; max-width: none; margin: 0; object-fit: contain; object-position: center; }
 .plain-links .flogo-sm, .grant-what .flogo-sm { margin-right: 0.4rem; }
+.pg-hd h1.is-long { font-size: clamp(1.55rem, 1.2rem + 1vw, 2rem); line-height: 1.2; }
+/* Logos in a column of their own, so titles line up and wrapped lines stay under the title. */
+.logo-links li { position: relative; padding-left: 32px; }
+.logo-links .flogo-sm { position: absolute; left: 0; top: 0.3em; width: 24px; max-width: none; margin: 0; object-position: center; }
+.pg-hd h1, .home-hd h1 { text-wrap: balance; }
+.home-wide > p { margin-top: 1rem; }

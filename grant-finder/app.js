@@ -89,11 +89,21 @@
     if (!url) return null;
     return h('span', { class: 'src' }, ' ', h('a', { href: url, target: '_blank', rel: 'noopener', title: host(url) }, 'source'));
   }
-  function words(q) { return String(q || '').toLowerCase().split(/\s+/).filter(Boolean); }
+  // Search words; a plural also finds the singular ("pensions" finds "pension").
+  function words(q) { return String(q || '').toLowerCase().split(/\s+/).filter(Boolean).map(function (w) { return w.length > 4 ? w.replace(/s$/, '') : w; }); }
   function hasWords(text, q) {
     var ws = words(q);
-    for (var i = 0; i < ws.length; i++) if (text.indexOf(ws[i]) < 0) return false;
+    for (var i = 0; i < ws.length; i++) if (!hasWord(text, ws[i])) return false;
     return true;
+  }
+  // Does a word in the (lower-case) text start with w? "pension" finds "pensions", not "suspension".
+  // Up to three letters it must be the whole word: "ai" does not find "aid".
+  function hasWord(text, w) {
+    var letter = /[a-z0-9\u00c0-\u024f]/;
+    for (var i = text.indexOf(w); i > -1; i = text.indexOf(w, i + 1)) {
+      if ((!i || !letter.test(text.charAt(i - 1))) && (w.length > 3 || !letter.test(text.charAt(i + w.length)))) return true;
+    }
+    return false;
   }
 
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -263,6 +273,14 @@
     return f ? (f.short || f.label) : id;
   }
 
+  // The labels of what a call pays for, as one sentence: only the first starts with a capital.
+  function fundWords(ids) {
+    return ids.map(function (f, i) {
+      var t = fundShort(f);
+      return i && !/^PhD/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+    });
+  }
+
   function fitsDept(c, id) { return (c.programmes || []).some(function (x) { return x.id === id; }); }
 
   // A call names a department only when its funder or the call itself is explicitly for that
@@ -336,15 +354,18 @@
 
   function shortAmount(text) {
     var t = String(text || '').split(/;|\s\(/)[0].trim();
+    if (/^not stated/i.test(t)) return ''; // the call page says so; a list leaves it out
     if (t.length > 56) t = t.slice(0, 56).replace(/[\s,.]+\S*$/, '') + '\u2026';
     return t;
   }
 
   // A bracketed abbreviation stands for the funder ("... (NWO)"), unless it is a place or university qualifier such as
-  // (UK) or (UG), or names a sub-unit that continues after it ("Human Resources (HR) Division").
-  var FUNDER_QUALIFIERS = /^(UK|US|USA|EU|NL|UG)$/;
+  // (UK) or (UG), the fund behind a programme (ERDF), or names a sub-unit that continues after it ("Human Resources (HR)
+  // Division"). NWO's domains and programmes all show as NWO.
+  var FUNDER_QUALIFIERS = /^(UK|US|USA|EU|NL|UG|ERDF)$/;
   function shortFunder(text) {
     var t = String(text || '');
+    if (/^NWO\b(?! and)/.test(t)) return 'NWO';
     var m = t.match(/^([^(]+?)\s*\(([A-Z][A-Za-z&]{1,9})\)(?!\s+[A-Z])/);
     if (m && !FUNDER_QUALIFIERS.test(m[2])) return m[2];
     t = t.split(/\s\(|,\s/)[0];
@@ -391,6 +412,9 @@
 
   /* ---------- data preparation ---------- */
 
+  // EU calls carry their topic code at the end of the name: "... (HORIZON-CL2-2027-01-TRANSFO-06)". Titles leave it out;
+  // the call page shows it under Call code, and the search still finds it.
+  var CODE_RE = /\s*\(((?:HORIZON|ERC|EU4H|ERASMUS)-[A-Za-z0-9-]+)\)$/;
   var GUIDES = {};
   var AWARDS_BY_GUIDE = {};
   var CALLS_BY_GUIDE = {};
@@ -405,6 +429,9 @@
     data.guides.forEach(function (g) { GUIDES[g.id] = g; CALLS_BY_GUIDE[g.id] = []; AWARDS_BY_GUIDE[g.id] = []; });
 
     data.calls.forEach(function (c) {
+      var code = c.name.match(CODE_RE);
+      c._code = code ? code[1] : '';
+      c._title = code ? c.name.slice(0, code.index) : c.name;
       var dls = (c.deadlines || []).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
       var future = dls.filter(function (d) { return parse(d.date) >= T; });
       var upcoming = future.filter(function (d) { return d.label !== 'Opens'; });
@@ -494,7 +521,7 @@
       if (!g.items.length) return;
       if (g.fold) { // a folded group opens when it holds the current page
         var d = h('details', { class: 'side-fold' }, h('summary', { class: 'side-group' }, g.label), sideList(g.items));
-        if (g.items.some(function (it) { return it.current; })) d.open = true;
+        if (g.open || g.items.some(function (it) { return it.current; })) d.open = true;
         box.appendChild(d);
         return;
       }
@@ -532,7 +559,7 @@
       h('p', { class: 'side-title' }, title), box);
   }
 
-  function callLink(c, cls) { return h('a', { class: cls || null, href: '#/call/' + encodeURIComponent(c.id) }, c.name); }
+  function callLink(c, cls) { return h('a', { class: cls || null, href: '#/call/' + encodeURIComponent(c.id) }, c._title); }
 
   function callItems(list, opts) {
     opts = opts || {};
@@ -653,24 +680,36 @@
       h('p', { class: 'lead' }, 'Open and upcoming funding calls for researchers in economics and business, with a focus on the Netherlands and Europe. With tips for the main schemes, examples of funded grants, and how to apply.'),
       h('p', { class: 'home-note' }, plural(live.length, 'call', 'calls') + ', each checked against the funder’s own page. Last check ' + longDate(DATA.meta.checked) + '.')));
 
+    // Three ways to start: the quick questions, the assistant, or a search.
+    var nq = findQuestions().length;
+    var q = h('input', { id: 'home-q', type: 'search', placeholder: 'Such as pensions', autocomplete: 'off' });
+    frag.appendChild(h('div', { class: 'home-cols home-start' },
+      h('section', { class: 'home-col' },
+        h('h2', null, 'Answer ' + nq + ' quick questions'),
+        h('p', null, 'About your career stage, what you want funded, the size and kind of grant, and your field. You get a list of the calls that fit.'),
+        h('p', { class: 'home-go' }, h('a', { class: 'btn btn-main', href: '#/find/survey' }, 'Start the questions'))),
+      h('section', { class: 'home-col' },
+        h('h2', null, askLogo(28), 'Ask the assistant'),
+        h('p', null, 'Tell an AI assistant what you are looking for, or give it your ORCID iD or profile page. It suggests calls and answers questions about grants.'),
+        h('p', { class: 'home-go' }, h('a', { class: 'btn btn-main', href: '#/find/ask' }, 'Start a chat'))),
+      h('section', { class: 'home-col' },
+        h('h2', null, 'Search the calls'),
+        h('p', null, 'Search by scheme, funder or topic, or see ', h('a', { href: '#/calls' }, 'all calls'), ' and the ', h('a', { href: '#/timeline' }, 'timeline'), '.'),
+        h('form', {
+          class: 'home-search home-go', role: 'search', onsubmit: function (e) { e.preventDefault(); state.q = q.value.trim(); location.hash = '#/calls'; }
+        }, h('label', { class: 'sr-only', for: 'home-q' }, 'Search the calls'), q, h('button', { type: 'submit', class: 'btn' }, 'Search')))));
+
     frag.appendChild(h('div', { class: 'home-cols' },
-      h('section', { class: 'home-col' },
-        h('h2', null, 'Find a grant'),
-        h('p', null, 'Answer a few questions about your career stage, what you want funded, the size and kind of grant, and your field, and see the calls that fit.'),
-        h('p', null, h('a', { class: 'btn', href: '#/find' }, 'Find a grant'))),
-      h('section', { class: 'home-col' },
+      h('section', { class: 'home-col home-wide' },
         h('h2', null, 'Closing soon'),
-        h('ul', { class: 'mini' }, next.map(function (c) {
-          var n = daysLeft(c._next.date);
-          return h('li', null, h('span', { class: 'mini-call' }, logoImg(funderLogo(c.funder), 'flogo-sm'), callLink(c)), h('span', { class: 'mini-date' + (n <= 30 ? ' is-soon' : '') }, dayMon(c._next.date)));
-        })),
+        callItems(next, { noFit: true }),
         h('p', null, h('a', { href: '#/calls/soon' }, 'All calls closing in the next three months'))),
       h('section', { class: 'home-col' },
         h('h2', null, 'Before you apply'),
         h('p', null, OFFICE_TEXT),
         h('p', null, h('a', { href: '#/apply' }, 'How to apply')))));
 
-    frag.appendChild(h('div', { class: 'home-cols home-browse' },
+    frag.appendChild(h('div', { class: 'home-cols' },
       h('section', { class: 'home-col' },
         h('h2', null, 'Calls by department'),
         h('ul', { class: 'plain-links' }, DATA.programmes.map(function (p) {
@@ -678,7 +717,7 @@
         }))),
       h('section', { class: 'home-col' },
         h('h2', null, 'Scheme guides and tips'),
-        h('ul', { class: 'plain-links' }, MAIN_SCHEMES.filter(function (id) { return GUIDES[id]; }).map(function (id) {
+        h('ul', { class: 'plain-links logo-links' }, MAIN_SCHEMES.filter(function (id) { return GUIDES[id]; }).map(function (id) {
           return h('li', null, logoImg(funderLogo(GUIDES[id].funder), 'flogo-sm'), h('a', { href: '#/guide/' + id }, shortGuideTitle(GUIDES[id])));
         })),
         h('p', null, h('a', { href: '#/guides' }, 'All ' + DATA.guides.length + ' scheme guides'))),
@@ -712,6 +751,16 @@
 
   function readFindParams(qp) {
     if (!qp) return;
+    // A link with answers holds all of them, so answers it does not name go back to "any" instead of staying from earlier.
+    if (['stage', 'funds', 'topic', 'size', 'when', 'field', 'p', 'kind', 'with'].some(function (k) { return qp.has(k); })) {
+      state.fStage = '';
+      state.fFunds = [];
+      state.fThemes = [];
+      state.fSize = [];
+      state.fKind = [];
+      state.fFields = [];
+      state.fWhen = '12';
+    }
     function list(key, allowed) {
       return (qp.get(key) || '').split(',').filter(function (x) { return allowed.indexOf(x) > -1; });
     }
@@ -932,7 +981,7 @@
       h('p', { class: 'find-jump' }, jump),
       h('p', { class: 'find-ask' }, 'Not sure? ', h('a', { href: '#/find/ask' }, 'Ask the assistant'), '.'));
     var content = [
-      pageHead('Grant calls for you', 'The calls that fit your answers, best match first. Within a question a call needs to fit one of your answers; across questions it needs to fit all of them.', 'Find a grant'),
+      pageHead('Grant calls for you', 'The calls that fit all your answers, best match first.', 'Find a grant'),
       res
     ];
     renderFind(res, count, jump);
@@ -1075,8 +1124,9 @@
       h('div', { class: 'item-main' },
         callLink(c, 'item-title'),
         h('p', { class: 'item-meta' }, logoImg(funderLogo(c.funder), 'flogo-sm'), [shortFunder(c.funder), shortAmount(c.amount), kindText(c), stageText(c)].filter(Boolean).join(' · ')),
-        funds.length ? h('p', { class: 'find-pays' }, 'Pays for: ', joinNodes(funds.map(function (f) {
-          return m.hits.indexOf(f) > -1 ? h('strong', null, fundShort(f), h('span', { class: 'sr-only' }, ' (you asked for this)')) : fundShort(f);
+        funds.length ? h('p', { class: 'find-pays' }, 'Pays for: ', joinNodes(fundWords(funds).map(function (t, i) {
+          if (!i && !/^PhD/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
+          return m.hits.indexOf(funds[i]) > -1 ? h('strong', null, t, h('span', { class: 'sr-only' }, ' (you asked for this)')) : t;
         }), ', ')) : null,
         findWhy(c) ? h('p', { class: 'item-why' }, findWhy(c)) : null),
       dateCell(c));
@@ -1100,7 +1150,7 @@
       { items: [{ label: 'All grant calls, A to Z', href: '#/calls', current: sub === 'all' }] },
       { label: 'Calls by date', fold: true, items: CALL_PAGES.map(function (p) { return { label: p.label, href: '#/calls/' + p.id, current: sub === p.id }; }) },
       {
-        label: 'Calls by topic', fold: true, items: [{ label: 'Teaching and education grants', href: '#/calls/teaching', current: sub === 'teaching' }]
+        label: 'Calls by topic', fold: true, open: sub === 'topic', items: [{ label: 'Teaching and education grants', href: '#/calls/teaching', current: sub === 'teaching' }]
           .concat(DATA.themes.filter(function (t) { return has(function (c) { return (c.themes || []).indexOf(t.id) > -1; }); })
             .map(function (t) { return { label: t.label, href: '#/calls/topic/' + t.id, current: sub === 'topic' && arg === t.id }; }))
       },
@@ -1159,9 +1209,9 @@
       content.push(pageHead('Calls by topic', 'Thematic calls are open to researchers from every department who work on the topic. Many ask for partners from several fields.'));
       content.push(h('ul', { class: 'items' }, DATA.themes.map(function (t) {
         var n = live.filter(function (c) { return (c.themes || []).indexOf(t.id) > -1; }).length;
-        return n ? h('li', { class: 'item item-wide' }, h('div', { class: 'item-main' },
-          h('a', { class: 'item-title', href: '#/calls/topic/' + t.id }, t.label),
-          h('p', { class: 'item-meta' }, plural(n, 'call', 'calls')))) : null;
+        return n ? h('li', { class: 'item' }, h('div', { class: 'item-main' },
+          h('a', { class: 'item-title', href: '#/calls/topic/' + t.id }, t.label)),
+          h('p', { class: 'item-count' }, plural(n, 'call', 'calls'))) : null;
       })));
     } else if (sub === 'dept' && dept(arg)) {
       var p = dept(arg);
@@ -1210,9 +1260,16 @@
       } else {
         var res = h('div', null);
         var renderAll = function () {
-          var found = live.filter(function (c) { return hasWords(c._search, state.q); }).sort(byName);
+          // Words in the name count most, then the funder, then the text; a match on the topic label alone comes last.
+          var ws = words(state.q);
+          var rank = function (c) {
+            return ws.reduce(function (n, w) {
+              return n + (hasWord(c.name.toLowerCase(), w) ? 8 : 0) + (hasWord(c.funder.toLowerCase(), w) ? 4 : 0) + (hasWord((c.summary + ' ' + c.eligibility).toLowerCase(), w) ? 2 : 0);
+            }, 0);
+          };
+          var found = live.filter(function (c) { return hasWords(c._search, state.q); }).sort(function (a, b) { return rank(b) - rank(a) || byName(a, b); });
           res.replaceChildren(
-            h('p', { class: 'count', role: 'status' }, state.q ? plural(found.length, 'call matches', 'calls match') + ' “' + state.q + '”.' : plural(found.length, 'call', 'calls') + ', A to Z.'),
+            h('p', { class: 'count', role: 'status' }, state.q ? plural(found.length, 'call matches', 'calls match') + ' “' + state.q + '”' + (found.length > 1 ? ', best match first.' : '.') : plural(found.length, 'call', 'calls') + ', A to Z.'),
             found.length ? callItems(found) : h('p', { class: 'empty' }, 'No calls match this search.'),
             downloadsLine(found));
         };
@@ -1257,7 +1314,7 @@
     var content = [
       h('header', { class: 'pg-hd' },
         h('p', { class: 'eye eye-logo' }, logoImg(funderLogo(c.funder), 'flogo-lg'), h('span', null, c.funder)),
-        h('h1', { tabindex: '-1' }, c.name),
+        h('h1', { tabindex: '-1', class: c._title.length > 90 ? 'is-long' : null }, c._title),
         brush(c.id),
         h('p', { class: 'lead' }, statusSentence(c))),
       h('dl', { class: 'facts' },
@@ -1267,9 +1324,10 @@
         fact('Type', (FORMAT[c.format] || '') + (c.society ? ', with partners from society' : '')),
         fact('Who applies', APPLICANTS[applicantsOf(c)]),
         fact('Career stage', stageText(c)),
-        (c.funds || []).length ? fact('Pays for', c.funds.map(fundShort).join(', ')) : null,
+        (c.funds || []).length ? fact('Pays for', fundWords(c.funds).join(', ')) : null,
         (c.themes || []).length ? fact('Topics', c.themes.map(themeLabel).join(', ')) : null,
-        fitText(c) ? fact('Field', fitText(c)) : null),
+        fitText(c) ? fact('Field', fitText(c)) : null,
+        c._code ? fact('Call code', c._code) : null),
       h('p', { class: 'actions' },
         ext(c.sourceUrl, 'Go to the funder’s page', 'btn'),
         hasDates ? h('button', { class: 'linkish', type: 'button', onclick: function () { downloadICS([c], c.id + '.ics'); } }, 'Add the dates to your calendar') : null),
@@ -1410,6 +1468,7 @@
   var MEASURE = null;
   var TL_LABEL_FONT = '600 12.5px ' + UI_FONT;
   var TL_DATE_FONT = '700 12px ' + UI_FONT;
+  var TL_MONTH_FONT = '12.5px ' + UI_FONT;
 
   function textW(s, font) {
     if (!MEASURE) MEASURE = document.createElement('canvas').getContext('2d');
@@ -1442,7 +1501,7 @@
         lead: 'Upcoming dates of the calls from funders that serve this department’s field. Most calls are open to every department: tick the box to add them. Select a call to see its details.' };
     }
     return { id: 'all', label: 'All calls', test: function () { return true; },
-      lead: 'Upcoming dates of all calls, one pill per call at its next date. For a shorter view, pick a funder or a department in the menu. Select a call to see its details.' };
+      lead: 'The next date of every call. For a shorter view, pick a funder or a department in the menu. Select a call to see its details.' };
   }
 
   function viewTimeline(sub, arg) {
@@ -1569,7 +1628,7 @@
     var LANE = 27, PILL = 22, GAP = 5, TOP = 8, BOTTOM = 8, AXIS = 44;
 
     var placed = items.map(function (it) {
-      var name = clip(it.c.name, 38);
+      var name = clip(it.c._title.replace(/^Horizon Europe [^:]*: /, ''), 38); // the subject, not the programme
       var xd, ds;
       if (it.kind === 'expected') {
         xd = x(Math.min(Math.max(it.t + 14 * DAY, sc.start), sc.end - DAY));
@@ -1601,9 +1660,20 @@
       svgEl('line', { class: 'tl-grid', x1: mx, x2: mx, y1: 22, y2: AXIS }, ax);
     });
     svgEl('line', { class: 'tl-now', x1: tx, x2: tx, y1: 19, y2: AXIS }, ax);
-    sc.months.forEach(function (k, i) {
-      var p = k.split('-');
-      svgEl('text', { class: 'tl-month', x: x(monthStart(k)) + 6, y: 36 }, ax).textContent = MON[+p[1] - 1] + (i === 0 || p[1] === '01' ? ' ' + p[0] : '');
+    // January and the first month carry the year. January goes first; a label that would run into another, or into the
+    // line for today, is shortened or left out.
+    var used = [{ a: tx - 2, b: tx + 2 }];
+    var jan = function (k) { return k.slice(5) === '01'; };
+    sc.months.slice().sort(function (a, b) { return jan(b) - jan(a) || a.localeCompare(b); }).forEach(function (k) {
+      var mon = MON[+k.slice(5) - 1];
+      var mx = x(monthStart(k)) + 6;
+      (jan(k) || k === sc.months[0] ? [mon + ' ' + k.slice(0, 4), mon] : [mon]).some(function (t) {
+        var end = mx + textW(t, TL_MONTH_FONT);
+        if (used.some(function (u) { return mx < u.b + 5 && end > u.a - 5; })) return false;
+        used.push({ a: mx, b: end });
+        svgEl('text', { class: 'tl-month', x: mx, y: 36 }, ax).textContent = t;
+        return true;
+      });
     });
     var nowRight = tx > W - 140;
     svgEl('text', { class: 'tl-now-label', x: nowRight ? tx - 6 : tx + 6, y: 14, 'text-anchor': nowRight ? 'end' : 'start' }, ax).textContent = 'Today, ' + dayMon(todayISO());
@@ -1628,7 +1698,7 @@
       var cy = y + PILL / 2;
       var g = svgEl('g', {
         class: 'tl-pill tone-' + tlTone(it) + (it.prov ? ' is-prov' : '') + (c.id === selId ? ' is-selected' : ''),
-        tabindex: '0', role: 'button', 'aria-label': c.name + '. ' + tlWhen(it) + '.', 'data-id': c.id
+        tabindex: '0', role: 'button', 'aria-label': c._title + '. ' + tlWhen(it) + '.', 'data-id': c.id
       }, svg);
       svgEl('rect', { class: 'tl-shape', x: p.a, y: y, width: p.b - p.a, height: PILL, rx: PILL / 2 }, g);
       svgEl('circle', { class: 'tl-dot', cx: p.xd, cy: cy, r: 4.5 }, g);
@@ -1639,7 +1709,7 @@
         svgEl('text', { class: 'tl-date', x: p.xd - 10, y: cy, dy: '0.35em', 'text-anchor': 'end' }, g).textContent = p.date;
         svgEl('text', { class: 'tl-label', x: p.xd - 10 - p.dw - 7, y: cy, dy: '0.35em', 'text-anchor': 'end' }, g).textContent = p.label;
       }
-      bindTip(g, c.name, [tlWhen(it), [shortFunder(c.funder), shortAmount(c.amount)].filter(Boolean).join(' · '), fitPhrase(c), 'Select for details']);
+      bindTip(g, c._title, [tlWhen(it), [shortFunder(c.funder), shortAmount(c.amount)].filter(Boolean).join(' · '), fitPhrase(c), 'Select for details']);
       g.addEventListener('click', function () { tlSelect(svg, detail, sid, it); });
       g.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tlSelect(svg, detail, sid, it); }
@@ -1960,7 +2030,7 @@
         res.replaceChildren(h('p', { class: 'count', role: 'status' }, plural(found.length, 'grant matches', 'grants match') + ' “' + state.gq + '”.'), found.length ? grantList(found) : null);
       };
       content.push(pageHead('Search past grants', 'Search the grants of the last five years by name, scheme, funder or topic.', 'Past grants'));
-      content.push(searchBox('gq', 'Search', 'For example Vici, Horizon Europe or circular', run));
+      content.push(searchBox('gq', 'Search', 'For example Vidi, Horizon Europe or circular', run));
       content.push(res);
       run();
     } else {
@@ -2058,12 +2128,12 @@
     var m = DATA.meta;
     var c = [pageHead('About this site', null)];
     c.push(h('p', null, 'This site brings together funding calls for researchers in economics and business, with a focus on the Netherlands and Europe: ' +
-      plural(DATA.calls.length, 'call', 'calls') + ', ' + plural(DATA.guides.length, 'scheme guide', 'scheme guides') + ', and ' + plural(DATA.awards.length, 'past grant', 'past grants') + ' from the last five years. Some calls come from the University of Groningen, its schools or the ENLIGHT alliance and are open only to their own staff or members; each call page says who can apply.'));
+      plural(liveCalls().length, 'call', 'calls') + ', ' + plural(DATA.guides.length, 'scheme guide', 'scheme guides') + ', and ' + plural(DATA.awards.length, 'past grant', 'past grants') + ' from the last five years. Some calls come from the University of Groningen, its schools or the ENLIGHT alliance and are open only to their own staff or members; each call page says who can apply.'));
     c.push(h('h2', { class: 'group-h' }, 'Not an official source'));
     c.push(h('p', null, 'This is a personal project by ', h('a', { href: 'https://joostvandebrake.com/' }, 'H.J. van de Brake'),
       '. Funder names and logos are used only to identify their calls. The information is checked with care but can be incomplete or out of date. The funder’s own call text always governs, so check it before you apply. The maintainer accepts no liability for decisions based on this site.'));
     c.push(h('h2', { class: 'group-h' }, 'Seven departments, treated alike'));
-    c.push(h('p', null, 'Most calls are open to researchers from every department, and many projects bring several fields together, so the site does not sort calls by department. A call is listed under a department only when its funder serves that department’s field, such as an accounting or a marketing society, or when the funder works in a discipline the department’s researchers work in. The seven departments are:'));
+    c.push(h('p', null, 'Most calls are open to researchers from every department, and many projects bring several fields together. A call is listed under a department only when its funder serves that department’s field, such as an accounting or a marketing society, or when the funder works in a discipline the department’s researchers work in. The seven departments are:'));
     c.push(h('ul', { class: 'plain' }, DATA.programmes.map(function (p) { return h('li', null, p.dept); })));
     c.push(h('h2', { class: 'group-h' }, 'How the calls are checked'));
     c.push(h('p', null, 'Every call links to the funder’s own page and shows the date it was last checked. Calls are rechecked every two weeks: dates and amounts are compared with the funder’s page, closed calls move to their next round, and new calls are added. Between checks, passed deadlines drop off by themselves. The last check was on ' + longDate(m.checked) + '.'));
@@ -2357,7 +2427,7 @@
       ask.view.forEach(function (m) { log.appendChild(m.role === 'profile' ? profileCard(m) : askMessage(m)); });
       if (ask.busy) {
         log.appendChild(askBot([
-          h('span', { class: 'typing-label' }, ask.busy === 'profile' ? 'Reading your public profile' : 'Looking through the calls; this can take up to half a minute'),
+          h('span', { class: 'typing-label' }, ask.busy === 'profile' ? 'Reading your public profile' : 'Looking through the calls; this can take up to a minute'),
           h('span', { class: 'typing', 'aria-label': 'The assistant is typing' }, h('span'), h('span'), h('span'))
         ], 'is-busy'));
       }
