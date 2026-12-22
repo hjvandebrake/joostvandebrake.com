@@ -626,6 +626,19 @@ body[data-tab=prijzen] .vbar { display: none; }
 .pv-kies { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 16px; }
 .pv-kies button { border: 1px solid #aebeb6; border-radius: 8px; background: var(--paper); color: var(--ink); padding: .5em .8em; font-size: .9rem; font-weight: 650; cursor: pointer; }
 .pv-kies button[aria-pressed=true] { background: var(--forest); border-color: var(--forest); color: #fffef5; }
+.vg-balk { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 14px; }
+.vg-balk .pv-kies { margin: 0; align-items: center; }
+.vg-balk .pv-kies > span { font-size: .84rem; color: var(--muted); }
+.vg { display: grid; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+.vg li { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 16px; }
+.vg b { display: block; font-variant-numeric: tabular-nums; }
+.vg .vg-prijs b { font-size: 1.25rem; color: var(--forest); }
+.vg small { display: block; color: var(--muted); font-size: .8rem; }
+.vg small.min { color: #1f6b3a; font-weight: 700; }
+.vg small.plus { color: #9a4a12; font-weight: 700; }
+.vg-tag { display: inline-block; font-size: .74rem; font-weight: 700; color: var(--forest); border: 1px solid #aebeb6; border-radius: 6px; padding: .05em .45em; margin-left: 6px; white-space: nowrap; }
+.pv-kop { font-size: 1.25rem; margin: 0 0 12px; }
+@media (max-width: 700px) { .vg li { grid-template-columns: minmax(0, 1fr) auto; } .vg .vg-prijs { text-align: right; grid-column: 2; grid-row: 1; } .vg .vg-vlucht, .vg .vg-cijfer { grid-column: 1; } .vg .vg-verschil { grid-column: 2; grid-row: 2 / span 2; text-align: right; align-self: start; } }
 .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
 .pv { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px 12px; min-width: 0; }
 .pv h2 { font-size: 1.15rem; letter-spacing: -.02em; }
@@ -1210,6 +1223,35 @@ const dagNr = iso => Math.floor(Date.parse(iso + 'T12:00:00Z') / 864e5);
 const korteDag = iso => dl(iso).slice(3);
 const verschilTekst = n => Math.abs(n) < 10 ? 'gelijk' : eur(Math.abs(n)) + (n < 0 ? ' lager' : ' hoger');
 const verschilKlas = n => Math.abs(n) < 10 ? '' : n < 0 ? 'min' : 'plus';
+let sorteer = 'nacht', groep = 'alle';
+const SORTEER = { nacht: 'Prijs per nacht', totaal: 'Totaalprijs', cijfer: 'Beoordeling', daling: 'Grootste daling' };
+const GROEP = { alle: 'Alle hotels', anne: 'Tips van Anne', lux: 'Luxe', strak: 'Tot € 4.000' };
+function knoppen(titel, opties, gekozen, zet) {
+  const k = el('div', 'pv-kies'); k.setAttribute('role', 'group'); k.setAttribute('aria-label', titel); k.append(el('span', null, titel));
+  Object.entries(opties).forEach(([w, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(w === gekozen)); b.addEventListener('click', () => { zet(w); const y = scrollY; renderPrices(); scrollTo(0, y); const n = document.querySelector('.pv-kies[aria-label="' + titel + '"] [aria-pressed=true]'); if (n) n.focus({ preventScroll: true }); }); k.append(b); });
+  return k;
+}
+const sinds = t => t.start ? t.start[1] : t.vorige ? t.vorige[1] : null;
+function vergelijk(lijst) {
+  const rij = { nacht: x => x.t.total / x.t.n, totaal: x => x.t.total, cijfer: x => -(x.o.rating || 0), daling: x => sinds(x.t) ?? 1e6 }[sorteer];
+  const ul = el('ul', 'vg');
+  [...lijst].sort((a, b) => !!a.t.weg - !!b.t.weg || rij(a) - rij(b) || a.t.total - b.t.total).forEach(({ o, t, via, kamer, url }) => {
+    const li = el('li'), naam = el('div'), a = el('a', null, o.name), b = el('b');
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + o.season + '/' + o.dest + '/' + o.id;
+    b.append(a); if (/Anne/.test(o.tier || '')) b.append(el('span', 'vg-tag', 'Anne')); if (o.lux) b.append(el('span', 'vg-tag', 'Luxe'));
+    naam.append(b, el('small', null, (via || o.provider) + ' · ' + (kamer || o.roomName)));
+    const vl = el('div', 'vg-vlucht'); vl.append(el('small', null, t.n + ' nachten · heen ' + tm(t.od) + ', terug ' + tm(t.rd)));
+    const cf = el('div', 'vg-cijfer'); if (o.rating) cf.append(el('small', null, 'Beoordeling ' + String(o.rating).replace('.', ',')));
+    vl.append(cf);
+    const pr = el('div', 'vg-prijs'); pr.append(el('b', null, t.weg ? 'Niet te boeken' : eur(t.total)), el('small', null, t.weg ? 'was ' + eur(t.total) : eur(t.total / t.n) + ' per nacht'));
+    if (t.oud) pr.append(el('small', null, 'prijs van ' + korteDag(t.oud)));
+    const vs = el('div', 'vg-verschil'), d = sinds(t), van = t.start || t.vorige;
+    vs.append(d == null ? el('small', null, 'Eerste meting') : el('small', verschilKlas(d), verschilTekst(d) + ' sinds ' + korteDag(van[0])));
+    li.append(naam, vl, pr, vs); ul.append(li);
+  });
+  if (!ul.children.length) ul.append(el('li', null, 'Geen hotels in deze keuze.'));
+  return ul;
+}
 function renderPrices() {
   const root = $('season-root'); root.replaceChildren();
   const head = el('div', 's-head'), l = el('div');
@@ -1220,17 +1262,21 @@ function renderPrices() {
   const kies = el('div', 'pv-kies'); kies.setAttribute('role', 'group'); kies.setAttribute('aria-label', 'Vertrek');
   Object.entries(REIZEN).forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String(k === reisKeuze)); b.addEventListener('click', () => { reisKeuze = k; const y = scrollY; renderPrices(); scrollTo(0, y); root.querySelector('.pv-kies [aria-pressed=true]').focus({ preventScroll: true }); }); kies.append(b); });
   root.append(kies);
-  const lijst = DAG.hotels.map(h => ({ o: D.options.find(x => x.id === h.id), t: h.reizen[reisKeuze] })).filter(x => x.o && x.t && (x.t.verloop || []).some(p => p[1] != null));
+  const alles = [...DAG.hotels, ...(DAG.extra || [])].map(h => ({ o: D.options.find(x => x.id === h.id), t: h.reizen[reisKeuze], via: h.via, kamer: h.kamer, url: h.url })).filter(x => x.o && x.t && (x.t.verloop || []).some(p => p[1] != null));
+  const lijst = alles.filter(x => groep === 'anne' ? /Anne/.test(x.o.tier || '') : groep === 'lux' ? x.o.lux : groep === 'strak' ? x.t.total <= 4000 : true);
+  const balk = el('div', 'vg-balk'); balk.append(knoppen('Toon', GROEP, groep, w => { groep = w; }), knoppen('Sorteer op', SORTEER, sorteer, w => { sorteer = w; }));
+  root.append(balk, vergelijk(lijst)); if (!lijst.length) return;
+  root.append(el('h2', 'pv-kop', 'Verloop per hotel'));
   const dagen = lijst.flatMap(x => x.t.verloop.map(p => dagNr(p[0])));
   const x0 = Math.min(...dagen), x1 = Math.max(x0 + 6, ...dagen);
   // Alle grafieken hebben dezelfde schaal, zodat een stijging overal even steil is.
   const bereik = Math.max(300, ...lijst.map(x => { const v = x.t.verloop.map(p => p[1]).filter(v => v != null); return (Math.max(...v) - Math.min(...v)) * 1.25; }));
-  const grid = el('div', 'pv-grid'); lijst.forEach(x => grid.append(prijsKaart(x.o, x.t, x0, x1, bereik))); root.append(grid);
+  const grid = el('div', 'pv-grid'); lijst.forEach(x => grid.append(prijsKaart(x.o, x.t, x0, x1, bereik, x.via, x.url))); root.append(grid);
 }
-function prijsKaart(o, t, x0, x1, bereik) {
+function prijsKaart(o, t, x0, x1, bereik, via, url) {
   const c = el('article', 'pv'), ok = t.verloop.filter(p => p[1] != null), eerste = ok[0], laatste = ok[ok.length - 1];
-  const h = el('h2'), a = el('a', null, o.name); a.href = '#' + o.season + '/' + o.dest + '/' + o.id; h.append(a); c.append(h);
-  c.append(el('p', 'pv-sub', [o.tier && /Anne/.test(o.tier) ? o.tier : '', t.n + ' nachten'].filter(Boolean).join(' · ')));
+  const h = el('h2'), a = el('a', null, o.name); if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + o.season + '/' + o.dest + '/' + o.id; h.append(a); c.append(h);
+  c.append(el('p', 'pv-sub', [via || o.provider, o.tier && /Anne/.test(o.tier) ? o.tier : '', t.n + ' nachten'].filter(Boolean).join(' · ')));
   const nu = el('p', 'pv-nu'); nu.append(el('b', null, t.weg ? 'Niet te boeken' : eur(laatste[1])));
   if (t.weg) nu.append(el('span', null, 'was ' + eur(laatste[1])));
   else if (ok.length > 1) { const d = laatste[1] - eerste[1]; nu.append(el('span', verschilKlas(d), verschilTekst(d) + (Math.abs(d) < 10 ? ' sinds ' : ' dan op ') + korteDag(eerste[0]))); }
