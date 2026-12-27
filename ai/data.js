@@ -44,7 +44,7 @@ window.DATA = {
   },
   "1.2": {
    "id": "1.2",
-   "narration": "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly. The working group examines the research ecosystem that researchers need to work responsibly with AI, which the report describes as the tools, support, funding, and rules that surround researchers. The faculty can shape this research ecosystem far more than an individual researcher can, and the working group therefore asks what the faculty should do.",
+   "narration": "The University of Groningen has adopted guidelines that tell each researcher how to use generative AI responsibly, and these guidelines take effect on 1 January 2027. The working group examines the research ecosystem that researchers need to work responsibly with AI, which the report describes as the tools, support, funding, and rules that surround researchers. The faculty can shape this research ecosystem far more than an individual researcher can, and the working group therefore asks what the faculty should do.",
    "headline": "The working group examines the research ecosystem that researchers need to work responsibly with AI.",
    "visual": "The researcher turns red; an ink ring is drawn around the researcher with the four elements of the research ecosystem as labels: Tools, Support, Funding, Rules.",
    "pages": "3, 5",
@@ -55,7 +55,7 @@ window.DATA = {
     "Rules"
    ],
    "sentences": [
-    "The University of Groningen is preparing guidelines that tell each researcher how to use generative AI responsibly.",
+    "The University of Groningen has adopted guidelines that tell each researcher how to use generative AI responsibly, and these guidelines take effect on 1 January 2027.",
     "The working group examines the research ecosystem that researchers need to work responsibly with AI, which the report describes as the tools, support, funding, and rules that surround researchers.",
     "The faculty can shape this research ecosystem far more than an individual researcher can, and the working group therefore asks what the faculty should do."
    ]

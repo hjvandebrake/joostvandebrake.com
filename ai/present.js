@@ -14,6 +14,7 @@ const D = window.DATA;
 const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage'), comps = document.getElementById('comps');
 const W = 1920, H = 1080, AS = window.ASSET || '';
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- helpers ---------- */
 function h(tag, props, parent) {
@@ -69,7 +70,7 @@ function Drawing(parent, name, x, y, w, regions = { all: null }) {
   return { el, red, place(x2, y2, w2) { pos(el, x2, y2, w2, w2 * 2 / 3); } };
 }
 const chartSvg = parent => s('svg', { class: 'chart', viewBox: `0 0 ${W} ${H}` }, parent);
-function Ink(g, pts, seed, cls = '') { return s('path', { d: wobble(pts, seed), class: 'ink ' + cls, pathLength: 1 }, g); }
+function Ink(g, pts, seed, cls = '', amp = 1) { return s('path', { d: wobble(pts, seed, amp), class: 'ink ' + cls, pathLength: 1 }, g); }
 
 /* a bar: the ink outline is drawn, then the wash fills at one constant speed (about 120 px a second) */
 function Bar(parent, g, x, y, w, hh, seed, horiz = false) {
@@ -97,6 +98,17 @@ function NumLine(stack, no, text, cls, opt) {
 }
 /* each element keeps its entrance delay in data-d, so that a later step can change it at once */
 const keepDelay = (els, fresh) => els.forEach(x => { x.style.transitionDelay = fresh ? x.dataset.d + 's' : '0s'; });
+
+/* a slide with little text uses the height of the stage: more space between its blocks and a somewhat lower start */
+function breathe(c, st, blocks, cap, bottom = 940) {
+  c.enter = () => {
+    if (st.dataset.done) return; st.dataset.done = 1;
+    const free = () => bottom - st.offsetTop - st.offsetHeight; if (free() < 40) return;
+    const add = Math.min(cap, free() * .6 / blocks.length);
+    blocks.forEach(e => { e.style.marginTop = (parseFloat(getComputedStyle(e).marginTop) + add) + 'px'; });
+    st.style.top = (st.offsetTop + Math.round(clamp(free() * .3, 0, 60))) + 'px';
+  };
+}
 
 /* ---------- compositions ---------- */
 const COMPS = [];
@@ -129,7 +141,7 @@ function Divider(no, beat) {
 /* the ring of the research ecosystem around the researcher without direction (introduction and conclusion) */
 function Ring(c, words, d0) {
   const g = chartSvg(c.el), RX = 520, RY = 430, CX = 1300, CY = 560;
-  const ring = Ink(g, (() => { const p = []; for (let i = 0; i <= 72; i++) { const a = -2.6 + i / 72 * Math.PI * 2 * .985; p.push([CX + Math.cos(a) * RX, CY + Math.sin(a) * RY]); } return p; })(), 21);
+  const ring = Ink(g, (() => { const p = []; for (let i = 0; i <= 74; i++) { const u = i / 74, a = -2.68 + u * Math.PI * 2 * 1.0275, f = .9985 + u * .006; p.push([CX + Math.cos(a) * RX * f, CY + Math.sin(a) * RY * f]); } return p; })(), 21, '', .7);      // the end runs a little past the start, as a hand-drawn ring does
   ring.style.transitionDuration = '2.4s'; delay(ring, d0);
   /* each label moves outward along its direction until no part of it touches the ring */
   const outside = (x, y) => ((x - CX) / RX) ** 2 + ((y - CY) / RY) ** 2 > 1.03;
@@ -234,8 +246,8 @@ Divider(2, '2.0');
   const figs = (D.crowd || []).map(b => { const im = h('img', { src: `${AS}assets/img/crowd_r${String(b.i).padStart(2, '0')}.webp`, class: 'r fig', alt: '' }, d.el); Object.assign(im.style, { left: b.x * 100 + '%', top: b.y * 100 + '%', width: b.w * 100 + '%', height: b.h * 100 + '%' }); return im; });
   const st = T(c.el, 92, 196, 740, 'h', 'Many researchers want the faculty to pay for their AI tools.', { delay: .4, size: 48 });
   const st2 = T(c.el, 92, 330, 700, 'p', '*67%* of all respondents call access to good AI tools through the university extremely useful.', { delay: 1.6 });
-  const SPK = [20, 2, 6, 29, 15, 18, 23, 9], T0 = [3.4, 6.2, 8.6, 10.8, 12.3, 13.5, 14.4, 15.2], ROT = [-1.4, 1.1, .7, -.9, 1.0, -1.1, .6, -.7];
-  const COLS = { A: [870, 112, 440], B: [1370, 136, 440], L: [80, 476, 400] }, WHERE = ['A', 'B', 'A', 'B', 'L', 'L', 'B', 'L'];
+  const SPK = [20, 2, 6, 29, 15, 18, 23, 9], T0 = [3.4, 6.2, 8.6, 10.8, 12.3, 13.5, 14.4, 15.2], ROT = [-.8, .7, .5, -.6, .6, -.7, .4, -.5];
+  const COLS = { A: [870, 104, 440], B: [1370, 104, 440], L: [96, 446, 400] }, WHERE = ['A', 'B', 'A', 'B', 'L', 'L', 'B', 'L'];
   const colEl = {}; for (const [k, [x, y]] of Object.entries(COLS)) colEl[k] = pos(h('div', { class: 'col' }, c.el), x, y);
   const slips = D.quotes.budget.map((q, i) => delay(Slip(colEl[WHERE[i]], q.q, q.who, COLS[WHERE[i]][2], ROT[i], 70 + i), T0[i]));
   const REST = [0, 4, 8, 11, 13, 17, 21, 24, 26, 12, 27, 5];
@@ -333,7 +345,7 @@ Divider(3, '3.0');
   const notes = [N('3.1')]; TN.forEach(([, b]) => HL[b].forEach(hl => notes.push(N(b, hl))));
   const c = Comp('tensions', PARTS[2], 1 + 4 * NT, { notes });
   const CW = 560, VIS = .25, cell = i => { const col = i % 2, row = Math.floor(i / 2), bx = (i === 2 && NT === 3) ? 990 : 680 + col * 620, by = 236 + row * 364; return [bx, by - VIS * CW * 2 / 3, CW, by]; };
-  const ZX = 900, ZW = 960, ZY = 236 - VIS * ZW * 2 / 3;
+  const ZX = 930, ZW = 900, ZY = 236 - VIS * ZW * 2 / 3;
   const dr = TN.map(([n], i) => { const [x, y, w] = cell(i), d = Drawing(c.el, n, x, y, w, { l: 'inset(0 50% 0 0)', r: 'inset(0 0 0 50%)' }); d.el.style.clipPath = `inset(${VIS * 100}% 0 0 0)`; return d; });
   const names = TN.map(([, b], i) => { const [x, , w, by] = cell(i), t = T(c.el, x, by + (1 - VIS) * CW * 2 / 3 + 12, w, 'p', '', { delay: .8 + i * .3, align: 'center' }); t.innerHTML = vs(B(b).headline); t.style.fontWeight = '700'; return t; });
   const ov = Stack(c.el, 92, 236, 520), ovEls = [St(ov, 'label', 'Three tensions', { delay: .2 }), St(ov, 'h m', B('3.1').headline.replace('three tensions', '*three tensions*'), { delay: .4, mt: 18 }), St(ov, 'p s', B('3.1').small, { delay: 1.4, mt: 30 })];
@@ -343,7 +355,7 @@ Divider(3, '3.0');
     const def = St(st, 'p', bt.def, { mt: 22 });
     const side = (l, t) => { const e = St(st, 'side', '', { mt: 34 }); h('div', { class: 'mini', text: l }, e); h('div', { class: 'stxt', html: rich(markNum(t)) }, e); return e; };
     const A = side(bt.left_label, bt.left), Bs = side(bt.right_label, bt.right);
-    const ps = Stack(c.el, ZX, 742, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
+    const ps = Stack(c.el, ZX, 706, ZW), pl = St(ps, 'label', 'The working group proposes'), pp = St(ps, 'p prop', bt.proposal, { mt: 10 });
     const pd = St(ps, 'p decide', '', { mt: 14 }); pd.innerHTML = decide(bt.decision);
     const P = [pl, pp, pd];
     if (b === '3.4') P.push(Grid2(c.el, 92, 808, 230));    // the faint 2 × 2 of the PhD workshop beside delegation vs control, which is what the course teaches (Joost, 7 December 2026)
@@ -411,14 +423,14 @@ Divider(4, '4.0');
   c.el.addEventListener('click', ev => { if (card && !card.contains(ev.target) && !ev.target.closest('.inst')) { card.remove(); card = null; } });
   const Y0 = 488, DY = 62;      // names only; the details of Table 6 open on a click
   const inst = (list, x, d0) => list.forEach((name, i) => {
-    const e = delay(h('div', { class: 'inst' }, c.el), d0 + i * .3); pos(e, x, Y0 + i * DY, 820);
+    const e = delay(h('div', { class: 'inst', role: 'button', tabindex: '0' }, c.el), d0 + i * .3); pos(e, x, Y0 + i * DY, 820);
     h('div', { class: 'n', text: name.replace(' (Faculty of Governance and Global Affairs)', ' (FGGA)') }, e);
     e.onclick = ev => { ev.stopPropagation(); showCard(T6[name], x + 40, Y0 + i * DY + 50); }; els.push(e);
   });
   inst(['Tilburg University', 'University of Amsterdam', 'Utrecht University', 'Wageningen University', 'Erasmus University Rotterdam', 'Leiden University (Faculty of Governance and Global Affairs)'], 92, 1.5);
   inst(['Copenhagen Business School', 'University of Mannheim', 'Lund University', 'Harvard University', 'Wharton School'], 1010, 1.7);
   const g = chartSvg(c.el), rule = Ink(g, [[92, 880], [1828, 880]], 77, 'thin'); delay(rule, 4.0); els.push(rule);
-  const ug = delay(h('div', { class: 'inst' }, c.el), 4.4); pos(ug, 92, 898, 1740); ug.style.textWrap = 'balance'; els.push(ug);     // one sentence: “The University of Groningen offers …”
+  const ug = delay(h('div', { class: 'inst', role: 'button', tabindex: '0' }, c.el), 4.4); pos(ug, 92, 898, 1740); ug.style.textWrap = 'balance'; els.push(ug);     // one sentence: “The University of Groningen offers …”
   h('span', { class: 'n red', text: 'The University of Groningen' }, ug); h('span', { class: 'd', text: ' ' + bt.ug, style: { fontSize: '24px', color: 'var(--grey)' } }, ug);
   ug.onclick = ev => { ev.stopPropagation(); showCard(T6['University of Groningen'], 400, 700); };
   c.set = () => els.forEach(x => on(x));
@@ -437,6 +449,7 @@ Divider(4, '4.0');
     els.push(rel(St(one, 'big', key, { delay: d, size: 96 })), rel(St(one, 'p s', text, { delay: d + .2, mt: 12 })));
   });
   els.push(St(st, 'p', bt.small, { delay: 3.8, mt: 60 }), St(st, 'p prop', bt.extra[0], { delay: 4.8, mt: 34 }));
+  breathe(c, st, [row, ...els.slice(-2)], 40);
   c.set = () => els.forEach(x => on(x));
 }
 
@@ -523,6 +536,7 @@ Divider(6, '6.0');
     St(st, 'p', bt.small, { delay: 1.8, mt: 44 })];
   const row = St(st, 'bigrow', '', { delay: 3.0, mt: 30 }); row.innerHTML = `<span class="big">${esc(bt.big)}</span><span class="p">${esc(bt.extra[0])}</span>`;
   els.push(row, St(st, 'p prop', bt.extra[1], { delay: 4.4, mt: 44 }));
+  breathe(c, st, els.slice(-3), 40);
   c.set = () => els.forEach(x => on(x));
 }
 /* the strategic questions, one below the other, and the decision of the Faculty Board */
@@ -533,6 +547,7 @@ Divider(6, '6.0');
     St(st, 'h m', bt.headline.replace('strategic questions', '*strategic questions*'), { delay: .4, mt: 18 }),
     ...bt.items.map((x, i) => NumLine(st, i + 1, x, 'wide', { delay: 1.3 + i * .7, mt: i ? 34 : 56 }))];
   const pd = St(st, 'p decide', '', { delay: 4.3, mt: 56 }); pd.innerHTML = decide(bt.decision); els.push(pd);
+  breathe(c, st, els.slice(2), 34);
   c.set = () => els.forEach(x => on(x));
 }
 
@@ -566,11 +581,11 @@ let cur = -1, t0 = null, calmTimer = null;
 function reset(c) { c.clear(); c.el.classList.add('jump'); c.el.querySelectorAll('.on').forEach(e => e.classList.remove('on')); void c.el.offsetWidth; c.el.classList.remove('jump'); }
 function go(i, opt = {}) {
   i = clamp(i, 0, STEPS.length - 1); if (i === cur) return;
-  const mode = opt.instant ? 'instant' : (i === cur + 1 ? 'build' : 'calm');
+  const mode = opt.instant ? 'instant' : (i === cur + 1 && !CALM ? 'build' : 'calm');      // no build for viewers who ask their system for less motion
   const prev = STEPS[cur], next = STEPS[i], same = prev && prev.c === next.c;
   clearTimeout(calmTimer); stage.classList.remove('calm', 'jump');
   if (mode !== 'build') stage.classList.add(mode === 'instant' ? 'jump' : 'calm');
-  if (!same) { if (prev) { prev.c.clear(); prev.c.el.classList.remove('on'); } reset(next.c); next.c.el.classList.add('on'); if (next.c.enter) next.c.enter(); }
+  if (!same) { if (comps.contains(document.activeElement)) document.activeElement.blur(); if (prev) { prev.c.clear(); prev.c.el.classList.remove('on'); } reset(next.c); next.c.el.classList.add('on'); if (next.c.enter) next.c.enter(); }
   next.c.set(next.k, mode, same ? prev.k : -1);
   if (mode !== 'build') { void stage.offsetWidth; calmTimer = setTimeout(() => stage.classList.remove('calm', 'jump'), 700); }
   const ch = chapterOf(i); chapEl.textContent = partNo(ch) + ch; chrome.style.visibility = ch ? 'visible' : 'hidden';
@@ -609,21 +624,23 @@ function openPresenter() {
     #nxt{margin-top:26px;font-size:19px;color:#5F5F5A;border-top:1px solid #d8d3c8;padding-top:14px}</style></head>
     <body><div id="bar"><span id="clock">0:00</span><span><button id="b1">‹ Back</button><button id="b2">Next ›</button></span></div><div id="cur"></div><div id="nxt"></div></body></html>`);
   pw.document.close(); pw.document.addEventListener('keydown', onKey);
-  pw.document.getElementById('b1').onclick = () => go(cur - 1); pw.document.getElementById('b2').onclick = () => go(cur + 1);
+  [['b1', -1], ['b2', 1]].forEach(([id, d]) => { const b = pw.document.getElementById(id); b.onclick = () => { go(cur + d); b.blur(); }; });
   renderNotes();
 }
 setInterval(() => { if (pw && !pw.closed && t0) { const s2 = Math.floor((Date.now() - t0) / 1000); pw.document.getElementById('clock').textContent = Math.floor(s2 / 60) + ':' + String(s2 % 60).padStart(2, '0'); } }, 1000);
 
 const overlay = document.getElementById('overlay');
 function showTable() {
-  overlay.innerHTML = `<span class="close">Close ×</span><h2>Recommendations for the Faculty Board</h2><div class="sub">Table 1 of the interim report, from the most urgent to the latest. The working group advises the Faculty Board to adopt them.</div>
+  overlay.innerHTML = `<button class="close">Close ×</button><h2>Recommendations for the Faculty Board</h2><div class="sub">Table 1 of the interim report, from the most urgent to the latest. The working group advises the Faculty Board to adopt them.</div>
     <table><tr><th>No.</th><th>What</th><th>Who</th><th>When</th></tr>${D.table1.map(r => `<tr><td>${r.no}</td><td>${r.what}</td><td>${r.who}</td><td>${r.when}</td></tr>`).join('')}</table>`;
-  overlay.hidden = false; overlay.querySelector('.close').onclick = () => { overlay.hidden = true; };
+  overlay.hidden = false; overlay.scrollTop = 0; overlay.focus(); overlay.querySelector('.close').onclick = () => { overlay.hidden = true; };
 }
 function onKey(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key;
-  if (!overlay.hidden && (k === 'Escape' || k === 't' || k === 'T')) { overlay.hidden = true; return; }
-  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
+  if (!overlay.hidden) { if (k === 'Escape' || k === 't' || k === 'T') overlay.hidden = true; return; }      // the open table scrolls with the usual keys
+  if ((k === 'Enter' || k === ' ') && e.target.closest && e.target.closest('button, a, [role=button]')) { if (e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); } return; }
+  if (k === ' ' && e.shiftKey) { e.preventDefault(); go(cur - 1); }
+  else if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
   else if (k === 'Home') go(0); else if (k === 'End') go(STEPS.length - 1);
   else if (k === 'n' || k === 'N') { notesEl.hidden = !notesEl.hidden; renderNotes(); }
@@ -637,15 +654,17 @@ function onKey(e) {
 document.addEventListener('keydown', onKey);
 let acc = 0, lastWheel = 0;
 window.addEventListener('wheel', e => {
-  if (!overlay.hidden || e.target.closest('#notes')) return; e.preventDefault();
+  if (!overlay.hidden || e.ctrlKey || e.target.closest('#notes')) return; e.preventDefault();
   acc += e.deltaY + e.deltaX; const now = Date.now();
   if (Math.abs(acc) > 70 && now - lastWheel > 700) { go(cur + (acc > 0 ? 1 : -1)); lastWheel = now; acc = 0; }
   if (now - lastWheel > 1200) acc *= .5;
 }, { passive: false });
 let tx = null, ty = null;
 window.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-window.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.max(Math.abs(dx), Math.abs(dy)) > 50) go(cur + ((Math.abs(dx) > Math.abs(dy) ? -dx : -dy) > 0 ? 1 : -1)); tx = null; });
+window.addEventListener('touchend', e => { if (tx === null || !overlay.hidden || e.target.closest('#notes, #help')) { tx = null; return; } const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.max(Math.abs(dx), Math.abs(dy)) > 50) go(cur + ((Math.abs(dx) > Math.abs(dy) ? -dx : -dy) > 0 ? 1 : -1)); tx = null; });
 document.getElementById('next').onclick = () => go(cur + 1); document.getElementById('prev').onclick = () => go(cur - 1);
+/* a button that was clicked with the mouse gives the space bar back to the presentation */
+document.addEventListener('click', e => { const b = e.target.closest('button, [role=button]'); if (b && e.detail > 0) b.blur(); }, true);
 function toggleFull() { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen).call(document.documentElement); else document.exitFullscreen(); }
 const fsBtn = document.getElementById('fs');
 if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) fsBtn.hidden = true;
