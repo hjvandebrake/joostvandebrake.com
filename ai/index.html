@@ -87,6 +87,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 .valrow .big { font-size: 54px; }
 .valrow .paren { font-size: 29px; margin-left: 14px; color: var(--ink); font-weight: 400; }
 
+/* the faint 2 × 2 of the PhD workshop beside a proposal: barely visible, a cue for the speaker */
+.t.grid2.on { opacity: .42; }
+.grid2 .g2cap { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-bottom: 7px; }
+.grid2 .g2 { display: grid; grid-template-columns: 70px 1fr 1fr; grid-template-rows: auto 46px 46px; }
+.grid2 .g2c, .grid2 .g2r { font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--red); line-height: 1.25; }
+.grid2 .g2c { padding: 0 6px 5px; align-self: end; }
+.grid2 .g2r { padding-right: 6px; align-self: center; }
+.grid2 .g2q { font-size: 13px; line-height: 1.22; padding: 6px 6px 0; }
+.grid2 .g2v { border-left: 2px solid var(--red); }
+.grid2 .g2h { border-top: 2px solid var(--red); }
+.grid2 .g2r.g2ink { color: var(--ink); }
+
 /* larger lines for this presentation */
 .p.lrow { font-size: 44px; line-height: 1.25; padding: 38px 0; border-top: 1.5px solid rgba(29,29,27,.22); }
 .num2.xl { grid-template-columns: 70px 1fr; column-gap: 24px; }
@@ -856,6 +868,7 @@ window.PRESENTATION = {
     {
       "type": "comparison",
       "title": "Delegation vs control",
+      "workshopGrid": true,
       "image": "delegation",
       "text": "Researchers want to leave tasks to AI and also stay in control of their research.",
       "left": {
@@ -1515,6 +1528,15 @@ TYPES.series = sl => {
 };
 /* comparison: four steps. The comparison and what it means; the first side (its half of the drawing turns red); the
    second side (the first steps back); the proposal with the decision it asks for */
+/* a faint miniature of the 2 × 2 from the workshop for PhD candidates, barely visible, as a cue for the speaker (Joost, 1 and 7 December 2026) */
+function Grid2(c, x, y, w, d, vis) {
+  const e = pos(h('div', { class: 't grid2', 'aria-hidden': 'true' }, c.el), x, y, w); h('div', { class: 'g2cap', text: 'Workshop for PhD candidates' }, e);
+  const g = h('div', { class: 'g2' }, e);
+  [['', ''], ['You cannot yet judge the output', 'g2c'], ['You can judge the output', 'g2c'],
+   ['Core skill for you', 'g2r'], ['Learn it yourself first', 'g2q'], ['Work with AI, stay in the lead', 'g2q g2v'],
+   ['Not a core skill', 'g2r g2ink'], ['Risk: errors you will not see', 'g2q g2h red'], ['Delegate and check', 'g2q g2v g2h']].forEach(([x1, cls]) => h('div', { class: cls, text: x1 }, g));
+  return c.add(e, d, vis);
+}
 TYPES.comparison = sl => {
   const hasP = !!(sl.proposal && (sl.proposal.text || typeof sl.proposal === 'string')), n = hasP ? 4 : 3, c = Comp(sl, n);
   const low = hasP ? 0 : 70, E = 1.6, prOf = () => (typeof sl.proposal === 'string' ? { text: sl.proposal } : sl.proposal);
@@ -1543,7 +1565,7 @@ TYPES.comparison = sl => {
     });
     if (hasP) {
       const ps = Stack(c.el, PLACE.split.x, 742, PLACE.split.w);
-      Ink(c, chartSvg(c.el), [[PLACE.split.x, 720], [PLACE.split.x + PLACE.split.w, 720]], 'accent', .3, { vis: only(3), dur: 1.2 }); St(c, ps, 'p prop', prOf().text, .7, { vis: only(3), size: 36 });
+      Ink(c, chartSvg(c.el), [[PLACE.split.x, 720], [PLACE.split.x + PLACE.split.w, 720]], 'accent', .3, { vis: only(3), dur: 1.2 }); St(c, ps, 'p prop', prOf().text, .7, { vis: only(3), size: 36 }); if (sl.workshopGrid) Grid2(c, 1470, 868, 360, 2.1, only(3));
     }
     c.draw = k => arr(drawingSpec(sl.image, 'split', { hl: k === 0 ? {} : k === 1 ? { left: 1 } : { left: 1, right: 1 }, dim: k === 2 ? { left: 1 } : {}, hlDelay: .3 }));
     return c;
