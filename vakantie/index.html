@@ -714,7 +714,7 @@ body[data-tab=prijzen] .vbar, body[data-tab=beste] .vbar { display: none; }
 .pg-doek .pg-nr { fill: var(--ink); font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
 .pg-breuk { fill: none; stroke: #b9c6bd; stroke-width: 1.5; }
 .pv-lijn { stroke: #e3e9e1; stroke-width: 1; }
-.pv-kruis { stroke: #8fa39a; stroke-width: 1; }
+.pv-kruis { stroke: #8fa39a; stroke-width: 1; } .pv-merk { stroke: var(--muted, #6b7480); stroke-width: 1; stroke-dasharray: 2 4; }
 .pv-pad { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .pv-punt { stroke: var(--paper); stroke-width: 2; }
 .pg-wanneer { min-height: 1.5em; margin: 0; font-size: .84rem; color: var(--muted); }
@@ -1273,11 +1273,11 @@ function renderOverview(key) {
 }
 
 // ===== Dagprijzen: alle vertrekdagen =====
-// ===== Prijzen: zes hotels bij vijf aanbieders, elke dag gemeten =====
+// ===== Prijzen: zes hotels bij zes aanbieders, elke dag gemeten =====
 let DAG = null, REEKS = [], VANAF = [];
 const VERTREK = ['2027-04-24', '2027-04-25', '2027-04-26', '2027-04-27', '2027-04-28', '2027-04-29', '2027-04-30', '2027-05-01'];
-const VELDEN = ['NRN', 'DUS', 'AMS', 'GRQ'], AANBIEDERS = ['Prijsvrij', 'Corendon', 'Sunweb', 'VakantieDiscounter'], EELDE_GRENS = 150; // Weeze eerst; Eelde komt naar voren als het hooguit zoveel duurder is
-const KLEUR = { NRN: '#1c6dd0', DUS: '#e4682a', AMS: '#0f9d78', GRQ: '#b0399b', Prijsvrij: '#c2185b', Corendon: '#2b4c9b', Sunweb: '#c97a00', VakantieDiscounter: '#7d8790', 'BEXAN-FB1': '#0a7ea4', 'SIKAW-FZ': '#b4481a', SW92441: '#5b2a86', 'ANDEI-DKT': '#b98a00' };
+const VELDEN = ['NRN', 'DUS', 'AMS', 'GRQ'], EELDE_GRENS = 150; // Weeze eerst; Eelde komt naar voren als het hooguit zoveel duurder is
+const KLEUR = { NRN: '#1c6dd0', DUS: '#e4682a', AMS: '#0f9d78', GRQ: '#b0399b', Prijsvrij: '#c2185b', Corendon: '#2b4c9b', Sunweb: '#c97a00', VakantieDiscounter: '#7d8790', Tjingo: '#17a2b8', 'BEXAN-FB1': '#0a7ea4', 'SIKAW-FZ': '#b4481a', SW92441: '#5b2a86', 'ANDEI-DKT': '#b98a00' };
 const GEVOLGD = D.options.filter(o => o.volg).sort((a, b) => a.volg - b.volg), kortNaam = o => o.name.split(' ').slice(0, o.name.startsWith('Club') ? 2 : 1).join(' ');
 // Delphin volgen we in twee kamers: twee kamers met een tussendeur (70 m²) en, een stuk goedkoper, één superior kamer (35 m²).
 const DELPHIN = D.options.find(o => o.id === 'ANDEI-DKT'), SUPERIOR = { ...DELPHIN, id: 'ANDEI-DSL', basis: DELPHIN, room: 'DSL', roomName: '2-persoonskamer Superior Landzicht', m2: '35 m², één kamer', rows: [], volg: null }; DELPHIN.klein = SUPERIOR;
@@ -1309,10 +1309,12 @@ function dagBlock() {
   b.append(el('h2', null, 'Onze zes hotels'), el('p', null, 'De eerste zes hotels hieronder volgen we elke dag. Laatste meting: ' + gemeten() + '.'), a);
   return b;
 }
-const LINKZIN = 'Klik je door naar een aanbieder, zet het gezelschap daar dan op 2 volwassenen en 2 kinderen van 10 en 12 jaar. Anders zie je een andere prijs.';
+const LINKZIN = 'Klik je door naar een aanbieder, zet het gezelschap daar dan op 2 volwassenen en 2 kinderen van 10 en 12 jaar. Anders zie je een andere prijs. Bij Tjingo staat dat al goed.';
+const actieZin = () => new Date().toISOString().slice(0, 10) <= ACTIE ? ' Boek je daar uiterlijk 10 januari, dan gaat er met de code VAKANTIE2027 nog € 50 af. Die korting zit niet in deze prijzen.' : '';
 function naarAanbieder(van, url, o, v, n, ap) { // de link opent precies deze reis, als de aanbieder dat toelaat
   if (van === 'Prijsvrij' || van === 'D-reizen') return url + '?adults=2&children=2&vertrekdatum=' + v + '&reisduurdagen=' + (n + 1) + '&transport=fl&luchthaven=' + ap.toLowerCase();
   if (van === 'VakantieDiscounter') return url + '?trip_duration_range=6-10&trip_duration=' + (n + 1) + '&transporttype=VL&room=2_2_0&departureairport=' + ap + '&departuredate=' + v;
+  if (van === 'Tjingo') return url + '?StartDate=' + v + '&EndDate=' + v + '&DurationsInDays[0]=' + (n + 1) + '&Departs[0]=' + ap + '&rooms=' + encodeURIComponent('[{"adults":2,"children":[10,12]}]') + '&showOffers=true';
   return van === o.provider ? tripLink(o, { date: v, n, ap }) : url;
 }
 const reisLink = r => ext(r.van, naarAanbieder(r.van, r.url, r.o, r.v, r.n, r.ap));
@@ -1386,7 +1388,7 @@ function renderBeste() {
     const vs = el('div', 'vg-verschil'); vs.append(waaromLijst(r)); li.append(naam, vl, pr, vs); ul.append(li);
   });
   if (!lijst.length) ul.append(el('li', null, 'Geen reis met normale vluchttijden in deze keuze.'));
-  root.append(ul); if (!lijst.length) return; root.append(el('p', 'vg-uitleg', LINKZIN));
+  root.append(ul); if (!lijst.length) return; root.append(el('p', 'vg-uitleg', LINKZIN + actieZin()));
   root.append(el('h2', 'pv-kop', 'Prijs per vertrekdag'), el('p', 'vg-uitleg', 'Groen is de goedkoopste dag van dat hotel.'));
   const w = el('div', 'dagen-wrap'), t = el('table', 'dagen'), hr = el('tr'), body = el('tbody'); w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Prijs per vertrekdag');
   hr.append(el('th', null, 'Hotel')); VERTREK.forEach(v => hr.append(el('th', null, dl(v)))); const th = el('thead'); th.append(hr); t.append(th, body);
@@ -1401,7 +1403,7 @@ function renderBeste() {
 
 // ----- Prijsverloop -----
 let vgVeld = 'best', vgDag = 'best', reisKeuze = {}, kijker = null;
-const NS = 'http://www.w3.org/2000/svg';
+const NS = 'http://www.w3.org/2000/svg', TJINGO = dagNr('2026-12-28'), ACTIE = '2027-01-10'; // Tjingo meten we sinds die dag; tot en met de actiedatum geeft een code daar € 50 korting
 const svg = (tag, at, txt) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; return e; };
 const zigzag = (a, b, y, h) => { let d = `M${a} ${y}`; for (let x = a, i = 0; x < b - 6; x += 7, i++) d += `l7 ${i % 2 ? h : -h}`; return d; };
 const pad = (p, X, Y) => p.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('');
@@ -1412,7 +1414,7 @@ function renderPrices() {
   const vier = GEVOLGD.filter(o => o.volg <= 4), rest = GEVOLGD.filter(o => o.volg > 4), balk = el('div', 'volgbalk'), nav = el('nav', 'volg-hotels'); nav.setAttribute('aria-label', 'Naar hotel');
   GEVOLGD.forEach(o => { const b = el('button', null, kortNaam(o)); b.type = 'button'; b.addEventListener('click', () => naarHotel(o)); nav.append(b); });
   balk.append(nav);
-  root.append(balk, favKaarten(vier), el('p', 'vg-uitleg', LINKZIN), vergelijk(vier), ...vier.map(hotelBlok));
+  root.append(balk, favKaarten(vier), el('p', 'vg-uitleg', LINKZIN + actieZin()), vergelijk(vier), ...vier.map(hotelBlok));
   if (rest.length) root.append(el('h2', 'pv-kop', 'Ook in de vergelijking'), ...rest.map(hotelBlok));
   const teken = () => root.querySelectorAll('.pg').forEach(s => { if (s.teken) s.teken(); }); teken();
   let w = root.clientWidth; kijker = new ResizeObserver(() => { if (root.clientWidth && root.clientWidth !== w) { w = root.clientWidth; teken(); } }); kijker.observe(root);
@@ -1454,10 +1456,11 @@ function assen(g, as, L, x2) { // prijslijnen en golflijnen waar de schaal een l
 }
 function uitElkaar(l, M, onder) { l.sort((a, b) => a.y - b.y); l.forEach((e, i) => { if (i) e.y = Math.max(e.y, l[i - 1].y + M); }); for (let i = l.length - 1; i >= 0; i--) l[i].y = Math.min(l[i].y, i === l.length - 1 ? onder : l[i + 1].y - M); return l; }
 // Lijnen door de tijd. Elke lijn: { naam, kleur, p: [[dag, prijs]], stippel }. toon(dag of null) laat de rijen ernaast de prijs van die dag zien.
-function tijdGrafiek(doek, lijnen, H, namen, label, toon) {
+function tijdGrafiek(doek, lijnen, H, namen, label, toon, merk) {
   const W = Math.max(260, doek.clientWidth), AS = 28, L = 50, R = namen ? 40 + Math.max(...lijnen.map(l => l.naam.length)) * 7.6 : 26, p = lijnen.flatMap(l => l.p), md = [...new Set(p.map(q => q[0]))].sort((a, b) => a - b), x0 = md[0], x1 = Math.max(DAG.nu, x0 + 6);
   const X = d => L + 8 + (d - x0) / (x1 - x0) * (W - L - R - 8), as = prijsAs(p.map(q => q[1]), 14, H - 14), g = svg('svg', { width: W, height: H + AS, viewBox: `0 0 ${W} ${H + AS}`, tabindex: 0, role: 'img', 'aria-label': label });
   assen(g, as, L, W - R); const om = Math.max(1, Math.ceil((x1 - x0) / Math.max(2, Math.floor((W - L - R) / 74)))); for (let d = x0; d <= x1; d += om) g.append(svg('text', { x: X(d), y: H + 20, 'text-anchor': 'middle', class: d > DAG.nu ? 'straks' : '' }, korteDag(nrDag(d))));
+  if (merk && merk[0] > x0 && merk[0] <= x1) { const x = X(merk[0]), links = x - L > 90; g.append(svg('line', { x1: x, x2: x, y1: 4, y2: H, class: 'pv-merk' }), svg('text', { x: x + (links ? -6 : 6), y: 14, 'text-anchor': links ? 'end' : 'start' }, merk[1])); }
   const kruis = svg('line', { y1: 4, y2: H, class: 'pv-kruis', visibility: 'hidden' }); g.append(kruis);
   lijnen.forEach(l => { const stijl = 'stroke:' + l.kleur + (l.stippel ? ';stroke-dasharray:3 6' : ''); if (l.p.length > 1) g.append(svg('path', { d: pad(l.p, X, as.Y), class: 'pv-pad', style: stijl })); (l.p.length <= 30 ? l.p : l.p.slice(-1)).forEach(q => g.append(svg('circle', { cx: X(q[0]), cy: as.Y(q[1]), r: l.stippel ? 4 : 5, class: 'pv-punt', style: 'fill:' + l.kleur }))); });
   if (namen) uitElkaar(lijnen.map(l => { const q = l.p[l.p.length - 1]; return { l, x: X(q[0]) + 12, y: as.Y(q[1]) }; }), 17, H - 6).forEach(e => g.append(svg('text', { x: e.x, y: e.y + 5, class: 'pg-nr' }, e.l.naam)));
@@ -1477,28 +1480,28 @@ function vergelijk(hs) { // de vier favorieten naast elkaar
   c.append(knoppen('Vliegveld', VELD, vgVeld, w => { vgVeld = w; }, renderPrices), knoppen('Vertrek', Object.fromEntries([['best', 'Goedkoopste dag'], ...VERTREK.map(v => ['d' + v, dl(v)])]), vgDag === 'best' ? vgDag : 'd' + vgDag, w => { vgDag = w === 'best' ? w : w.slice(1); }, renderPrices));
   const l = hs.flatMap(o => o.klein ? [o, o.klein] : [o]).map(o => { const rs = zeven(o, r => inVeld(r, vgVeld) && (vgDag === 'best' || r.v === vgDag)); return { o, naam: kortNaam(o) + (o.basis ? ' superior' : ''), kleur: KLEUR[(o.basis || o).id], stippel: !!o.basis, nu: goedkoopst(rs), p: laagsteLijn(rs) }; }), met = l.filter(x => x.nu && x.p.length);
   const joost = met.find(x => x.o.volg === 1), anne = met.find(x => x.o.volg === 2);
-  if (joost && anne) { const g = prijs(joost.nu) - prijs(anne.nu), eerder = joost.p.map(q => q[0]).filter(d => d < DAG.nu && op(anne.p, d)).pop(), z = el('p', 'duel-zin'); z.append(el('b', null, (g >= 0 ? anne : joost).naam + ' is nu ' + eur(Math.abs(g)) + ' goedkoper dan ' + (g >= 0 ? joost : anne).naam + '.')); if (eerder) z.append(' ' + (DAG.nu - eerder === 1 ? 'Gisteren' : 'Op ' + korteDag(nrDag(eerder))) + ' was dat ' + eur(Math.abs(op(joost.p, eerder) - op(anne.p, eerder))) + '.'); c.append(z); }
+  if (joost && anne) { const g = prijs(joost.nu) - prijs(anne.nu), eerder = joost.p.map(q => q[0]).filter(d => d < DAG.nu && op(anne.p, d)).pop(), z = el('p', 'duel-zin'); z.append(el('b', null, (g >= 0 ? anne : joost).naam + ' is nu ' + eur(Math.abs(g)) + ' goedkoper dan ' + (g >= 0 ? joost : anne).naam + '.')); if (eerder) z.append(' ' + (DAG.nu - eerder === 1 ? 'Gisteren' : 'Op ' + korteDag(nrDag(eerder))) + ' was dat ' + eur(Math.abs(op(joost.p, eerder) - op(anne.p, eerder))) + (eerder < TJINGO ? ', toen nog zonder Tjingo.' : '.')); c.append(z); }
   const vlak = el('div', 'pg-vlak'), doek = el('div', 'pg-doek'), rijen = el('div', 'duel-rijen'), wanneer = el('p', 'pg-wanneer'), onder = el('p', 'pg-hint'); wanneer.setAttribute('aria-live', 'polite'); rijen.append(wanneer); vlak.append(doek, rijen); c.append(vlak, onder);
   l.forEach(x => {
     const b = el('div', 'duel-rij'), n = el('div', 'duel-naam'), st = el('i', 'kleur'); st.style.background = x.kleur; b.style.borderColor = x.kleur; if (x.stippel) b.style.borderLeftStyle = 'dotted'; x.cel = el('b', 'duel-prijs', x.nu ? eur(prijs(x.nu)) : '–'); n.append(st, el('b', null, volNaam(x.o))); b.append(n, x.cel);
-    if (x.nu) { const s = el('small', null, dl(x.nu.v) + ' vanaf ' + D.apname[x.nu.ap] + ', '); s.append(reisLink(x.nu)); b.append(s); const q = x.p.length > 1 ? x.p[x.p.length - 2] : null; if (q) { const d = prijs(x.nu) - q[1]; b.append(el('small', verschilKlas(d), sinds(d, q[0]))); } }
+    if (x.nu) { const s = el('small', null, dl(x.nu.v) + ' vanaf ' + D.apname[x.nu.ap] + ', '); s.append(reisLink(x.nu)); b.append(s); const q = x.p.length > 1 ? x.p[x.p.length - 2] : null; if (q && q[0] < TJINGO && x.nu.van === 'Tjingo') b.append(el('small', null, 'Tjingo doet mee sinds ' + korteDag(nrDag(TJINGO)))); else if (q) { const d = prijs(x.nu) - q[1]; b.append(el('small', verschilKlas(d), sinds(d, q[0]))); } }
     else b.append(el('small', null, 'Geen reis met normale vluchttijden'));
     rijen.append(b);
   });
   if (!met.length) { doek.append(el('p', 'empty2', 'Geen reis met normale vluchttijden in deze keuze.')); return c; }
   c.teken = () => {
     const breed = c.clientWidth >= 760; vlak.classList.toggle('smal', !breed);
-    const breuk = tijdGrafiek(doek, met.map(x => x.stippel && !breed ? { ...x, naam: 'superior' } : x), breed ? 400 : 300, true, 'Laagste prijs nu: ' + met.map(x => volNaam(x.o) + ' ' + eur(prijs(x.nu))).join(', '), d => { l.forEach(x => { const t = d == null ? x.nu && prijs(x.nu) : op(x.p, d); x.cel.textContent = t == null ? '–' : eur(t); }); rijen.classList.toggle('toen', d != null); wanneer.textContent = d == null ? 'Laagste prijs nu' : 'Laagste prijs op ' + dl(nrDag(d)); });
+    const breuk = tijdGrafiek(doek, met.map(x => x.stippel && !breed ? { ...x, naam: 'superior' } : x), breed ? 400 : 300, true, 'Laagste prijs nu: ' + met.map(x => volNaam(x.o) + ' ' + eur(prijs(x.nu))).join(', '), d => { l.forEach(x => { const t = d == null ? x.nu && prijs(x.nu) : op(x.p, d); x.cel.textContent = t == null ? '–' : eur(t); }); rijen.classList.toggle('toen', d != null); wanneer.textContent = d == null ? 'Laagste prijs nu' : 'Laagste prijs op ' + dl(nrDag(d)); }, [TJINGO, 'Tjingo erbij']);
     onder.textContent = [met[0].p.length < 2 ? 'De grafiek begint op ' + korteDag(nrDag(DAG.van)) + ', de eerste dag met alle aanbieders. Elke ochtend komt er een punt bij.' : '', breuk ? BREUKZIN : ''].filter(Boolean).join(' ');
   };
   return c;
 }
-// Alle aanbieders voor precies deze reis. Van Prijsvrij, D-reizen en VakantieDiscounter kennen we ook de vanafprijs uit hun tabel: goedkoopste kamer, elke vluchttijd.
+// Alle aanbieders voor precies deze reis. Van Prijsvrij, D-reizen, VakantieDiscounter en Tjingo kennen we ook de vanafprijs uit hun tabel: goedkoopste kamer, elke vluchttijd.
 function aanbod(r) {
   const { o, v, n, ap } = r, i = VERTREK.indexOf(v), uit = reizenVan(o, x => x.v === v && x.n === n && x.ap === ap).map(x => ({ van: x.van, nu: prijs(x), p: x.p, reis: x, url: x.url }));
   const tabel = van => { const t = VANAF.find(x => x.o === o && x.van === van && x.ap === ap && x.n === n), p = t ? t.m.map(([d, rij]) => [d, rij[i]]).filter(q => q[1]) : []; return p.length && DAG.nu - p[p.length - 1][0] <= 3 ? { van, vanaf: true, nu: p[p.length - 1][1], p, url: t.url, transfer: t.transfer } : null; };
-  const pv = tabel('Prijsvrij'), dr = tabel('D-reizen'), vd = tabel('VakantieDiscounter'); let q = uit.find(x => x.van === 'Prijsvrij');
-  if (pv && !q) uit.push(q = pv); if (vd) uit.push(vd); uit.sort((a, b) => a.nu - b.nu);
+  const pv = tabel('Prijsvrij'), dr = tabel('D-reizen'), vd = tabel('VakantieDiscounter'), tj = uit.some(x => x.van === 'Tjingo') ? null : tabel('Tjingo'); let q = uit.find(x => x.van === 'Prijsvrij');
+  if (pv && !q) uit.push(q = pv); uit.push(...[vd, tj].filter(Boolean)); uit.sort((a, b) => a.nu - b.nu);
   if (dr) { const gelijk = pv && pv.nu === dr.nu; uit.splice(uit.indexOf(q) + 1, 0, gelijk ? { ...q, van: 'D-reizen', url: dr.url, gelijk: true } : { ...dr, p: [] }); }
   return uit;
 }
