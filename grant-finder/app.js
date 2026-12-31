@@ -23,6 +23,7 @@
     view: WIDE.matches ? 'chart' : 'list',
     incOpen: false,
     fStage: '',
+    fPhd: '', // year of the PhD (for a PhD candidate: the expected year), optional
     fFunds: [],
     fThemes: [],
     fSize: [],
@@ -436,9 +437,19 @@
       var future = dls.filter(function (d) { return parse(d.date) >= T; });
       var upcoming = future.filter(function (d) { return d.label !== 'Opens'; });
       c._dls = dls;
-      c._next = upcoming[0] || null;
-      c._opens = future.filter(function (d) { return d.label === 'Opens'; })[0] || null;
-      c._inv = (c.invited || []).filter(function (d) { return parse(d.date) >= T; });
+      // A gate is a date that everyone must meet to enter the round, such as a pre-proposal. Once it has passed, the dates up
+      // to the next gate are only for those who met it. Without a next gate, the call is closed to new applicants.
+      var gates = dls.filter(function (d) { return d.gate; });
+      var missed = gates.filter(function (d) { return parse(d.date) < T; }).pop() || null;
+      var ahead = gates.filter(function (d) { return parse(d.date) >= T; })[0] || null;
+      c._late = missed ? upcoming.filter(function (d) { return !ahead || d.date < ahead.date; }) : [];
+      c._shut = ahead ? null : missed;
+      c._next = upcoming.filter(function (d) { return c._late.indexOf(d) < 0; })[0] || null;
+      c._opens = c._shut ? null : future.filter(function (d) { return d.label === 'Opens'; })[0] || null;
+      // An announced opening date that has passed means open, also before the next data refresh.
+      c._open = !c._shut && (c.status === 'open' || c.status === 'rolling' ||
+        (c.status === 'forthcoming' && !c._opens && dls.some(function (d) { return d.label === 'Opens'; })));
+      c._inv = (c.invited || []).filter(function (d) { return parse(d.date) >= T; }).concat(c._late);
       c._exp = (c.expected || []).filter(function (e) { return monthEnd(e.month) >= T; });
       if (c._next) c._kind = 'dated';
       else if (c.status === 'rolling') c._kind = 'rolling';
@@ -483,12 +494,14 @@
     return list.slice().sort(function (a, b) { return a._next.date.localeCompare(b._next.date) || byName(a, b); });
   }
 
+  // Opened on its announced date, but the closing date is not on this site yet.
+  function openUndated(c) { return c._kind === 'expected' && c._open && c.status === 'forthcoming'; }
+
   function statusMatch(c, s) {
     var dated = c._kind === 'dated';
-    var isOpen = c.status === 'open' || c.status === 'rolling';
-    if (s === 'open') return dated && isOpen;
-    if (s === 'upcoming') return (dated && !isOpen) || (c._kind === 'expected' && !!c._opens);
-    if (s === 'expected') return c._kind === 'expected' && !c._opens;
+    if (s === 'open') return c._open && (dated || openUndated(c));
+    if (s === 'upcoming') return (dated && !c._open) || (c._kind === 'expected' && !!c._opens);
+    if (s === 'expected') return c._kind === 'expected' && !c._opens && !openUndated(c);
     if (s === 'rolling') return c._kind === 'rolling';
     return true;
   }
@@ -579,7 +592,8 @@
       h('div', { class: 'item-main' },
         callLink(c, 'item-title'),
         h('p', { class: 'item-meta' }, logoImg(funderLogo(c.funder), 'flogo-sm'), meta),
-        why ? h('p', { class: 'item-why' }, why) : null),
+        why ? h('p', { class: 'item-why' }, why) : null,
+        opts.check && checkText(c) ? h('p', { class: 'item-check' }, checkText(c)) : null),
       dateCell(c));
   }
 
@@ -593,6 +607,7 @@
       return h('p', { class: 'item-date' + (n <= 30 ? ' is-soon' : '') }, shortDate(c._next.date), h('small', null, sub.join(', ')));
     }
     if (c._opens) return h('p', { class: 'item-date' }, 'Opens ' + shortDate(c._opens.date), h('small', null, 'closing date not out yet'));
+    if (openUndated(c)) return h('p', { class: 'item-date' }, 'Open now', h('small', null, 'see the funder’s page for the closing date'));
     if (c._kind === 'rolling') return h('p', { class: 'item-date' }, 'Any time', h('small', null, 'no deadline'));
     if (c._exp.length) return h('p', { class: 'item-date is-exp' }, 'Around ' + monShort(c._exp[0].month), h('small', null, 'expected, not announced'));
     if (c._kind === 'closed') return h('p', { class: 'item-date is-exp' }, 'Closed');
@@ -752,8 +767,9 @@
   function readFindParams(qp) {
     if (!qp) return;
     // A link with answers holds all of them, so answers it does not name go back to "any" instead of staying from earlier.
-    if (['stage', 'funds', 'topic', 'size', 'when', 'field', 'p', 'kind', 'with'].some(function (k) { return qp.has(k); })) {
+    if (['stage', 'phd', 'funds', 'topic', 'size', 'when', 'field', 'p', 'kind', 'with'].some(function (k) { return qp.has(k); })) {
       state.fStage = '';
+      state.fPhd = '';
       state.fFunds = [];
       state.fThemes = [];
       state.fSize = [];
@@ -765,6 +781,7 @@
       return (qp.get(key) || '').split(',').filter(function (x) { return allowed.indexOf(x) > -1; });
     }
     if (qp.has('stage')) state.fStage = oneOf(qp.get('stage'), FIND_STAGES, '');
+    if (qp.has('phd')) state.fPhd = phdYearOk(qp.get('phd')) ? qp.get('phd') : '';
     if (qp.has('funds')) state.fFunds = list('funds', DATA.funds.map(function (f) { return f.id; }));
     if (qp.has('topic')) state.fThemes = list('topic', DATA.themes.map(function (t) { return t.id; }));
     if (qp.has('size')) state.fSize = list('size', (DATA.sizes || []).map(function (t) { return t.id; }));
@@ -779,6 +796,7 @@
   function findQuery() {
     var q = [];
     if (state.fStage) q.push('stage=' + state.fStage);
+    if (state.fPhd) q.push('phd=' + state.fPhd);
     if (state.fFunds.length) q.push('funds=' + state.fFunds.join(','));
     if (state.fSize.length) q.push('size=' + state.fSize.join(','));
     if (state.fKind.length) q.push('kind=' + state.fKind.join(','));
@@ -798,6 +816,30 @@
       input.addEventListener('change', function () { if (input.checked) { state[key] = o[0]; onChange(); } });
       return h('label', { class: 'q-opt', for: id }, input, h('span', null, o[1], o[2] ? h('small', null, o[2]) : null));
     });
+  }
+
+  function phdYearOk(y) { return /^\d{4}$/.test(y || '') && +y >= 1950 && +y <= dateObj(T).getUTCFullYear() + 8; }
+
+  // The year of the PhD, asked with the career stage. Optional: many grants count the years since the PhD.
+  function phdField(onChange) {
+    var input = h('input', { type: 'text', inputmode: 'numeric', maxlength: '4', id: 'find-phd', class: 'year', placeholder: 'Year', value: state.fPhd, autocomplete: 'off', 'aria-describedby': 'find-phd-hint' });
+    var label = h('label', { for: 'find-phd' });
+    var hint = h('small', { id: 'find-phd-hint' });
+    var HINT = 'Optional. Many grants have a limit in years since the PhD. With the year, you see only the grants that still accept you.';
+    function sync() {
+      label.textContent = state.fStage === 'phd' ? 'When do you expect to finish your PhD?' : 'In which year did you get your PhD?';
+      hint.textContent = HINT;
+    }
+    input.addEventListener('input', function () {
+      var v = input.value.trim();
+      var next = phdYearOk(v) ? v : '';
+      hint.textContent = v.length === 4 && !next ? 'Please enter a year such as 2019.' : HINT;
+      if (next === state.fPhd) return;
+      state.fPhd = next;
+      onChange();
+    });
+    sync();
+    return { el: h('div', { class: 'phd-year' }, label, input, hint), sync: sync };
   }
 
   // all: [label, hint] for a first box that means "no restriction"; it is ticked when nothing else is.
@@ -850,7 +892,7 @@
     return [
       { key: 'fStage', title: 'What is your career stage?', label: 'Career stage', multi: false,
         options: [['', 'Any stage', 'Show the calls for every stage.']].concat(FIND_STAGES.map(function (s) { return [s.id, s.label, s.hint]; })),
-        hint: 'You will see only the calls that accept researchers at your stage.' },
+        hint: 'You will see only the calls that accept researchers at your stage.', extra: phdField },
       { key: 'fFunds', title: 'What do you want funded?', label: 'What to fund', multi: true, all: ['Show all', 'Calls that pay for any of these.'],
         options: DATA.funds.map(function (f) { return [f.id, f.label, f.hint, f.short]; }), hint: more },
       { key: 'fSize', title: 'What size of grant are you looking for?', label: 'Size of grant', multi: true, all: ['Any size', 'Calls of every size.'],
@@ -868,7 +910,7 @@
   }
 
   function resetFind() {
-    state.fStage = ''; state.fFunds = []; state.fThemes = []; state.fSize = []; state.fWhen = '12';
+    state.fStage = ''; state.fPhd = ''; state.fFunds = []; state.fThemes = []; state.fSize = []; state.fWhen = '12';
     state.fFields = []; state.fKind = []; state.fSort = 'match'; state.fStep = 0;
   }
 
@@ -912,12 +954,14 @@
       state.fStep = i;
       var q = qs[i];
       var last = i === qs.length - 1;
+      var extra = q.extra ? q.extra(noop) : null;
       var head = h('h2', { class: 'survey-q', id: 'survey-q', tabindex: '-1' }, q.title);
       var form = h('form', {
         class: 'survey-form', onsubmit: function (e) { e.preventDefault(); if (last) finish(); else show(i + 1, true); }
       },
         h('fieldset', { class: 'q survey-opts' }, h('legend', { class: 'sr-only' }, q.title),
-          q.multi ? checkOpts(q.key, q.options, noop, q.all) : radioOpts(q.key, q.options, noop)),
+          q.multi ? checkOpts(q.key, q.options, noop, q.all) : radioOpts(q.key, q.options, extra ? extra.sync : noop)),
+        extra ? extra.el : null,
         h('div', { class: 'survey-nav' },
           h('button', { type: 'submit', class: 'btn btn-main' }, last ? 'Show the grants' : 'Next'),
           i > 0 ? h('button', { type: 'button', class: 'linkish', onclick: function () { show(i - 1, true); } }, 'Back') : null));
@@ -952,8 +996,10 @@
     function answerRow(q) {
       var opts = q.options.map(function (o) { return [o[0], o[1], '', o[3]]; });
       var val = h('span', { class: 'ans-val' });
+      var extra = q.extra ? q.extra(update) : null;
       var editor = h('fieldset', { class: 'q ans-edit', hidden: true }, h('legend', { class: 'sr-only' }, q.label),
-        q.multi ? checkOpts(q.key, opts, update, q.all ? [q.all[0]] : null) : radioOpts(q.key, opts, update));
+        q.multi ? checkOpts(q.key, opts, update, q.all ? [q.all[0]] : null) : radioOpts(q.key, opts, function () { if (extra) extra.sync(); update(); }),
+        extra ? extra.el : null);
       var btn = h('button', { type: 'button', class: 'linkish ans-change', 'aria-expanded': 'false' }, 'Change', h('span', { class: 'sr-only' }, ' ' + q.label.toLowerCase()));
       btn.addEventListener('click', function () {
         var open = editor.hidden;
@@ -963,6 +1009,7 @@
       });
       function refresh() {
         var t = answerText(q.key, q.options, q.multi);
+        if (q.extra && state.fPhd) t = t + (state.fStage === 'phd' ? ', PhD expected ' : ', PhD ') + state.fPhd;
         val.textContent = t || (q.all ? q.all[0] : 'Any');
         val.classList.toggle('is-any', !t);
       }
@@ -1022,8 +1069,48 @@
     if (c._next) return { t: parse(c._next.date), kind: 'dated' };
     if (c._kind === 'rolling') return { t: null, kind: 'rolling' };
     if (c._opens) return { t: parse(c._opens.date), kind: 'opens' };
+    if (openUndated(c)) return { t: T, kind: 'opens' };
     if (c._exp.length) return { t: monthStart(c._exp[0].month) + 14 * DAY, kind: 'expected' };
     return { t: null, kind: 'undated' };
+  }
+
+  // Does the PhD year fit the call's window (limits.phdFrom and phdTo)? '' = no limit or no year given, 'ok', 'out',
+  // 'ext' = up to three years past a limit that the funder extends, 'edge' = the exact date decides.
+  // The assistant does the same check in worker/src/eligibility.js.
+  function phdFit(c) {
+    var L = c.limits || {};
+    if (!state.fPhd || applicantsOf(c) === 'required') return '';
+    var y = +state.fPhd;
+    if (!(L.phdFrom || L.phdTo)) { // no limit in years, but a call only for PhD candidates is out for someone who has the PhD
+      var st = stagesOf(c);
+      return state.fStage !== 'phd' && y <= dateObj(T).getUTCFullYear() && st.length === 1 && st[0] === 'phd' ? 'out' : '';
+    }
+    var a = Date.UTC(y, 0, 1), b = Date.UTC(y, 11, 31);
+    var from = L.phdFrom ? parse(L.phdFrom) : -Infinity;
+    var to = L.phdTo ? parse(L.phdTo) : Infinity;
+    if (a >= from && b <= to) return 'ok';
+    var YEAR = 365.25 * DAY;
+    if (b < from) return L.ext ? ((from - b) / YEAR <= 3 ? 'ext' : 'out') : L.est && (from - b) / YEAR < 1 ? 'edge' : 'out';
+    if (a > to) return L.est && (a - to) / YEAR < 1 ? 'edge' : 'out';
+    if (b > to && a >= from && state.fStage !== 'phd' && b > T && to >= T) return 'ok'; // has the PhD already
+    return 'edge';
+  }
+
+  // What a visitor still has to check, in a few words. Without the PhD window when the answers settle it.
+  function checkText(c, phdKnown) {
+    var L = c.limits || {}, out = [];
+    var joint = applicantsOf(c) === 'required'; // these limits then hold for the main applicant, who can be someone else
+    if (!phdKnown && (L.phdFrom || L.phdTo)) {
+      var my = function (iso) { return monthLabel(iso.slice(0, 7)); };
+      var toMatters = L.phdTo && parse(L.phdTo) < T;
+      out.push((joint ? 'the main applicant has ' : '') + (L.phdFrom && toMatters ? 'a PhD between ' + my(L.phdFrom) + ' and ' + my(L.phdTo) : L.phdFrom ? 'a PhD from ' + my(L.phdFrom) + ' or later' : 'a PhD from before ' + my(L.phdTo)) +
+        (L.est ? ' (estimate, the next round is not announced)' : '') + (L.ext ? ', with extensions for leave, care or illness' : ''));
+    }
+    if (L.work === 'ug') out.push('you work at the University of Groningen');
+    if (L.work === 'nl') out.push(joint ? 'the main applicant works at a Dutch research organisation' : 'you work at a Dutch research organisation');
+    if (L.contract) out.push(joint ? 'the main applicant has a permanent or tenure-track post' : 'you have a permanent or tenure-track post');
+    if (L.check) out.push(L.check);
+    return out.length ? 'Check first: ' + out.join('; ') + '.' : '';
   }
 
   function findMatches() {
@@ -1033,7 +1120,13 @@
     DATA.calls.forEach(function (c) {
       if (c._kind === 'closed') return;
       var st = stagesOf(c);
-      if (state.fStage && st.indexOf(state.fStage) < 0) return; // only calls that explicitly accept this stage
+      var fit = phdFit(c);
+      if (fit === 'out') return;
+      // Only calls that explicitly accept this stage. A PhD candidate whose expected year falls within the window of a call
+      // for researchers with a PhD (such as the Veni) sees that call too.
+      var soonDone = state.fStage === 'phd' && +state.fPhd >= dateObj(T).getUTCFullYear() && (fit === 'ok' || fit === 'edge') && c.limits.phdTo && st.indexOf('early') > -1 &&
+        (st.indexOf('mid') < 0 || c.format === 'fellowship'); // not the large grants for people who already lead research
+      if (state.fStage && st.indexOf(state.fStage) < 0 && !soonDone) return;
       // Within a question: any of the answers. Across questions: all of them.
       if (state.fFields.length && !state.fFields.some(function (pid) { return suitsDept(c, pid); })) return; // funders of other fields out
       if (state.fSize.length && state.fSize.indexOf(c.size || 'other') < 0) return;
@@ -1049,9 +1142,10 @@
       var specific = state.fFields.some(function (pid) { return fieldSpecific(c, pid); });
       var score = hits.length * 10 + (specific ? 3 : 0) + (state.fStage ? Math.max(0, 3 - st.length) : 0);
       var t = w.kind === 'rolling' ? T + 60 * DAY : (w.t === null ? Infinity : w.t);
-      out.push({ c: c, hits: hits, score: score, t: t });
+      out.push({ c: c, hits: hits, score: score, t: t, fit: fit, soonDone: soonDone });
     });
     out.sort(function (p, q) {
+      if ((p.fit === 'ext') !== (q.fit === 'ext')) return p.fit === 'ext' ? 1 : -1; // only with an extension: last
       if (state.fSort !== 'date' && q.score !== p.score) return q.score - p.score;
       return p.t - q.t || byName(p.c, q.c);
     });
@@ -1088,6 +1182,7 @@
     if (state.fKind.length) tips.push(['clear the kind of grant', function () { state.fKind = []; }]);
     if (state.fThemes.length) tips.push(['clear the topics', function () { state.fThemes = []; }]);
     if (state.fFields.length) tips.push(['clear the field', function () { state.fFields = []; }]);
+    if (state.fPhd) tips.push(['clear the year of your PhD', function () { state.fPhd = ''; }]);
     if (state.fStage) tips.push(['clear the career stage', function () { state.fStage = ''; }]);
     if (state.fFunds.length) tips.push(['clear what you want funded', function () { state.fFunds = []; }]);
     if (state.fSize.length) tips.push(['clear the grant size', function () { state.fSize = []; }]);
@@ -1128,8 +1223,16 @@
           if (!i && !/^PhD/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
           return m.hits.indexOf(funds[i]) > -1 ? h('strong', null, t, h('span', { class: 'sr-only' }, ' (you asked for this)')) : t;
         }), ', ')) : null,
-        findWhy(c) ? h('p', { class: 'item-why' }, findWhy(c)) : null),
+        findWhy(c) ? h('p', { class: 'item-why' }, findWhy(c)) : null,
+        findNote(m) ? h('p', { class: 'item-check' }, findNote(m)) : null),
       dateCell(c));
+  }
+
+  function findNote(m) {
+    var own = m.fit === 'ext' ? 'Your PhD is just past the limit. You can apply only if the funder extends it, for example for parental leave, care or illness.'
+      : m.fit === 'edge' ? 'Whether you fit depends on the exact date of your PhD.'
+      : m.soonDone ? 'Your PhD must be finished in time.' : '';
+    return [own, checkText(m.c, !!m.fit)].filter(Boolean).join(' ');
   }
 
   /* ---------- Calls ---------- */
@@ -1234,9 +1337,10 @@
         content.push(pageHead('Closing soon', 'Calls with a deadline or other date in the next three months. Dates within 30 days are in red.'));
         content.push(list.length ? monthGroups(list, function (c) { return c._next.date.slice(0, 7); }) : h('p', { class: 'empty' }, 'No dates in the next three months.'));
       } else if (sub === 'open') {
-        list = sortByDate(live.filter(function (c) { return statusMatch(c, 'open'); }));
+        list = live.filter(function (c) { return statusMatch(c, 'open'); });
+        list = sortByDate(list.filter(function (c) { return c._next; })).concat(list.filter(function (c) { return !c._next; }).sort(byName));
         content.push(pageHead('Open now', 'Calls that accept applications today, by closing date.'));
-        content.push(monthGroups(list, function (c) { return c._next.date.slice(0, 7); }));
+        content.push(monthGroups(list, function (c) { return c._next ? c._next.date.slice(0, 7) : ''; }, null, 'Closing date not listed yet'));
       } else if (sub === 'upcoming') {
         list = live.filter(function (c) { return statusMatch(c, 'upcoming'); }).sort(function (a, b) {
           var da = a._opens ? a._opens.date : (a._next ? a._next.date : '9999');
@@ -1363,6 +1467,7 @@
     if (c._kind === 'rolling') return 'Any time';
     if (c._kind === 'closed') return 'Closed';
     if (c._opens) return 'Opens ' + shortDate(c._opens.date);
+    if (openUndated(c)) return 'Open now; see the funder’s page for the closing date';
     if (c._exp.length) return 'Around ' + monthLabel(c._exp[0].month);
     return 'Not announced';
   }
@@ -1370,25 +1475,31 @@
   function statusSentence(c) {
     var d = c._next;
     if (c._kind === 'dated') {
-      var lead = c.status === 'open' ? 'Open now. ' : (c.status === 'forthcoming' ? 'Announced, not open yet. ' : '');
+      var lead = c._open ? 'Open now. ' : (c.status === 'forthcoming' ? 'Announced, not open yet. ' : '');
       if (c._opens && c.status !== 'open') lead += 'Opens ' + weekday(c._opens.date) + ' ' + longDate(c._opens.date) + '. ';
       var what = isMainDeadline(d.label) ? 'The deadline is' : 'The next date is the ' + d.label.toLowerCase() + ',';
       return lead + what + ' ' + weekday(d.date) + ' ' + longDate(d.date) + (d.time ? ' at ' + d.time : '') +
         ' (' + relDays(daysLeft(d.date)) + ')' + (d.confirmed === false ? '. The funder marks this date as provisional.' : '.');
     }
     if (c._kind === 'rolling') return 'You can apply at any time.';
-    if (c._kind === 'closed') return 'Closed. No next round has been announced yet.';
+    if (c._kind === 'closed' && !c._shut) return 'Closed. No next round has been announced yet.';
     var s = '';
-    if (c._opens) s = 'The next round opens on ' + weekday(c._opens.date) + ' ' + longDate(c._opens.date) + '. No closing date has been published.';
+    if (c._shut) s = 'Closed to new applicants: the ' + c._shut.label.charAt(0).toLowerCase() + c._shut.label.slice(1) + ' was on ' + longDate(c._shut.date) + '. ' +
+      (c._exp.length ? 'Based on the last round, expect the next ' + stageLabel(c._exp[0].label).toLowerCase() + ' around ' + monthLabel(c._exp[0].month) + '.' : 'No next round has been announced yet.');
+    else if (openUndated(c)) s = 'Open now. The closing date is not on this site yet, so check the funder’s page.';
+    else if (c._opens) s = 'The next round opens on ' + weekday(c._opens.date) + ' ' + longDate(c._opens.date) + '. No closing date has been published.';
     else if (c._exp.length) s = 'The next round has no published date yet. Based on the last round, expect the ' + stageLabel(c._exp[0].label).toLowerCase() + ' around ' + monthLabel(c._exp[0].month) + '.';
     else s = 'The next round has no published date yet.';
-    if (c._inv.length) s += ' For invited applicants: ' + c._inv.map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1) + ', due ' + weekday(x.date) + ' ' + longDate(x.date) + (x.time ? ' at ' + x.time : ''); }).join('; ') + '.';
+    if (c._inv.length) s += (c._late.length ? ' For applicants already in this round: ' : ' For invited applicants: ') + c._inv.map(function (x) { return x.label.charAt(0).toLowerCase() + x.label.slice(1) + ', due ' + weekday(x.date) + ' ' + longDate(x.date) + (x.time ? ' at ' + x.time : ''); }).join('; ') + '.';
     return s;
   }
 
+  // A later date of a round whose first step has passed, unless its name already says that it is by invitation.
+  function lateNote(c, d) { return c._late.indexOf(d) > -1 && !/invit/i.test(d.label) ? ' (not open to new applicants)' : ''; }
+
   function rail(c) {
     var items = [];
-    c._dls.forEach(function (d) { items.push({ t: parse(d.date), date: d.date, label: d.label === 'Opens' ? 'Call opens' : stageLabel(d.label), time: d.time, prov: d.confirmed === false, kind: d.label === 'Opens' ? 'opens' : 'deadline' }); });
+    c._dls.forEach(function (d) { items.push({ t: parse(d.date), date: d.date, label: d.label === 'Opens' ? 'Call opens' : stageLabel(d.label) + lateNote(c, d), time: d.time, prov: d.confirmed === false, kind: d.label === 'Opens' ? 'opens' : 'deadline' }); });
     (c.invited || []).forEach(function (d) { items.push({ t: parse(d.date), date: d.date, label: d.label + ' (invited applicants only)', time: d.time, kind: 'invited' }); });
     c._exp.forEach(function (e) { items.push({ t: monthMid(e.month), month: e.month, label: stageLabel(e.label) + ', expected', kind: 'expected' }); });
     items.push({ t: T, label: 'Today', kind: 'today', date: todayISO() });
@@ -2217,13 +2328,13 @@
   // An ORCID iD, or else a link to a public page such as a university profile page, in a message is
   // looked up before the message is sent. Links to the Grant finder itself are not.
   var ASK_PROFILE_RE = /\b\d{4}-\d{4}-\d{4}-\d{3}[\dXx]\b/i;
-  var ASK_LINK_RE = /\bhttps?:\/\/[^\s<>"'`]+/i;
+  var ASK_LINK_RE = /\b(?:https?:\/\/|www\.)[^\s<>"'`]+/i;
   function askProfileQuery(text) {
     var found = text.match(ASK_PROFILE_RE);
     if (found) return found[0];
     var link = text.match(ASK_LINK_RE);
     if (!link) return '';
-    var url = link[0].replace(/[).,;:!?\]]+$/, '');
+    var url = link[0].replace(/^www\./i, 'https://www.').replace(/[).,;:!?\]]+$/, '');
     return /^https?:\/\/([^\/]*\.)?joostvandebrake\.com\/grant-finder/i.test(url) ? '' : url;
   }
   var ASK_PAGES = {
@@ -2232,7 +2343,9 @@
     guides: ['Scheme guides and tips', '#/guides'], grants: ['Past grants', '#/grants'],
     apply: ['How to apply', '#/apply'], about: ['About this site', '#/about']
   };
-  var ask = { status: null, session: null, messages: [], view: [], profile: null, turnsLeft: ASK_TURNS, busy: false, draft: '', cid: randomCode() };
+  var ask = { status: null, session: null, messages: [], view: [], profile: null, turnsLeft: ASK_TURNS, busy: false, draft: '', cid: randomCode(),
+    expired: null, // the last session token after it expired; the Worker renews it, so earlier answers stay valid
+    ui: null }; // the chat view on screen; an answer that arrives later is drawn there
 
   function askPost(path, body) {
     return fetch(ASK_API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -2268,10 +2381,12 @@
   function askSession(holder) {
     if (ask.session) return Promise.resolve(ask.session);
     var token = ask.status && ask.status.turnstile && ASK_TURNSTILE_KEY ? askTurnstile(holder) : Promise.resolve('');
-    return token.then(function (t) { return askPost('/session', { turnstile: t }); })
+    return token.then(function (t) { return askPost('/session', { turnstile: t, session: ask.expired || undefined }); })
       .then(function (d) {
         if (!d.session) throw new Error(d.error || 'session');
         ask.session = d.session;
+        ask.renewed = d.renewed === true;
+        ask.expired = null;
         return d.session;
       });
   }
@@ -2281,6 +2396,7 @@
     ask.view = [];
     ask.profile = null;
     ask.turnsLeft = ASK_TURNS;
+    ask.busy = false; // an answer still on its way belongs to the earlier chat and is ignored (see submit)
     ask.cid = randomCode();
   }
 
@@ -2303,7 +2419,7 @@
 
   function askCallList(ids) {
     var list = ids.map(function (id) { return DATA.calls.filter(function (c) { return c.id === id; })[0]; }).filter(Boolean);
-    return list.length ? h('div', { class: 'ask-calls' }, h('p', { class: 'ask-sub' }, list.length === 1 ? 'The call' : 'The calls'), callItems(list, {})) : null;
+    return list.length ? h('div', { class: 'ask-calls' }, h('p', { class: 'ask-sub' }, list.length === 1 ? 'The call' : 'The calls'), callItems(list, { check: true })) : null;
   }
 
   function askPageLinks(keys) {
@@ -2450,18 +2566,21 @@
     }
 
     function render() { renderLog(); renderBar(); }
+    ask.ui = { render: render, area: area };
 
     // Resolves to null when the profile was read, or to a message saying why not.
     function lookupProfile(query, at, quiet) {
       var tries = 0;
+      var cid = ask.cid;
       function go() {
         return askSession(tsHolder).then(function (session) { return askPost('/profile', { session: session, query: query }); })
           .then(function (d) {
-            if (d._status === 401 && d.code === 'session' && tries++ === 0) { ask.session = null; return go(); }
+            if (d._status === 401 && d.code === 'session' && tries++ === 0) { ask.expired = ask.session; ask.session = null; return go(); }
             return d;
           });
       }
       return go().then(function (d) {
+        if (cid !== ask.cid) return null; // a new chat was started meanwhile
         if (!d.profile) return d.error || 'That profile could not be read.';
         var card = quiet && ask.profile ? ask.profile.card : { role: 'profile', label: d.profile.label, source: d.profile.source, text: d.profile.text };
         if (!quiet) {
@@ -2482,6 +2601,7 @@
       ask.view.push({ role: 'user', text: text });
       area.value = '';
       ask.draft = '';
+      var cid = ask.cid; // the chat this question belongs to
       var at = ask.messages.length - 1;
       var asked = askProfileQuery(text);
       var query = asked && !(ask.profile && ask.profile.query === asked) ? asked : null;
@@ -2497,9 +2617,10 @@
           ask.profile = before.profile;
           if (ask.profile && ask.profile.card) ask.profile.card.replaced = false;
         }
-        area.value = text;
+        ask.draft = text;
+        ask.ui.area.value = text;
         ask.view.push({ role: 'error', text: msg });
-        render();
+        ask.ui.render();
       }
 
       var tries = 0;
@@ -2511,32 +2632,38 @@
           if (ask.profile) body.profile = { source: ask.profile.source, text: ask.profile.text, sig: ask.profile.sig, at: ask.profile.at };
           return askPost('/chat', body);
         }).then(function (d) {
-          if (d._status === 401 && d.code === 'session' && tries++ === 0) {
+          if (d._status === 401 && d.code === 'session' && tries++ === 0 && cid === ask.cid) {
+            ask.expired = ask.session;
             ask.session = null;
-            if (!ask.profile) return attempt();
-            return lookupProfile(ask.profile.query, ask.profile.at, true).then(function (err) { if (err) ask.profile = null; return attempt(); });
+            return askSession(tsHolder).then(function () {
+              if (!ask.profile || ask.renewed) return attempt(); // same session id, so the profile stays valid
+              return lookupProfile(ask.profile.query, ask.profile.at, true).then(function (err) { if (err) ask.profile = null; return attempt(); });
+            });
           }
           return d;
         });
       }
 
       (query ? lookupProfile(query, at, false) : Promise.resolve(null)).then(function (err) {
+        if (cid !== ask.cid) return null;
         if (err) ask.view.push({ role: 'note', text: err });
         ask.busy = true;
-        render();
+        ask.ui.render();
         return attempt();
       }).then(function (d) {
+        if (cid !== ask.cid) return; // New chat was clicked while this answer was on its way
         if (d.reply !== undefined && d.message) {
           ask.busy = false;
           ask.messages.push(d.message);
           ask.view.push({ role: 'assistant', reply: d.reply, calls: d.calls, pages: d.pages, askProfile: d.askProfile, cid: ask.cid, n: ask.messages.length - 1 });
           ask.turnsLeft = d.turnsLeft;
-          render();
+          ask.ui.render();
         } else {
           if (d.code === 'turns') ask.turnsLeft = 0;
-          failed(d.error || 'Something went wrong. Please try again.');
+          failed(d.code === 'signature' ? 'This chat is too old to continue. Click New chat to start again.' : d.error || 'Something went wrong. Please try again.');
         }
       }, function (e) {
+        if (cid !== ask.cid) return;
         failed(e && e.message && e.message.length > 20 ? e.message : 'The assistant could not start. Please reload the page and try again.');
       });
     }
@@ -2628,7 +2755,7 @@
     sortCalls(list).forEach(function (c) {
       lines.push([
         c.name, c.funder, layer(c.layer).label, FORMAT[c.format] || '', APPLICANTS[applicantsOf(c)], c.society ? 'Yes' : '', stageText(c), (c.funds || []).map(fundShort).join('; '), c.amount,
-        c._next ? c._next.date : (c._kind === 'rolling' ? 'Any time' : 'Not announced'),
+        c._next ? c._next.date : (c._kind === 'rolling' ? 'Any time' : openUndated(c) ? 'Open now, closing date not listed' : 'Not announced'),
         c._dls.map(function (d) { return d.label + ' ' + d.date + (d.confirmed === false ? ' (provisional)' : ''); }).join('; '),
         (c.expected || []).map(function (e) { return e.label + ' around ' + e.month; }).join('; '),
         fitText(c), (c.themes || []).map(themeLabel).join('; '), c.eligibility, c.sourceUrl, c.checked
@@ -2663,7 +2790,7 @@
         lines.push('DTSTAMP:' + stamp);
         lines.push('DTSTART;VALUE=DATE:' + start);
         lines.push('DTEND;VALUE=DATE:' + endDate);
-        lines.push(fold('SUMMARY:' + icsText(stageLabel(d.label) + ': ' + c.name)));
+        lines.push(fold('SUMMARY:' + icsText(stageLabel(d.label) + lateNote(c, d) + ': ' + c.name)));
         lines.push(fold('DESCRIPTION:' + icsText([c.funder, d.time ? 'Time: ' + d.time : '', d.confirmed === false ? 'Provisional date' : '', c.sourceUrl].filter(Boolean).join('\n'))));
         lines.push(fold('URL:' + c.sourceUrl));
         lines.push('END:VEVENT');

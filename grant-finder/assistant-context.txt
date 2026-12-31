@@ -22,6 +22,7 @@ Topics: health = Health and care; work = Work and the labour market; digital = A
 Departments (seven, all equal): ACC = Accounting; EEF = Economics, econometrics and finance; GEM = Global economics and management; OB = HRM and organizational behaviour; IO = Innovation management and strategy; MKT = Marketing; OPERA = Operations.
 Disciplines: economics = Economics; management = Management; psychology = Psychology; science = Mathematics, computing and engineering.
 Applicants: single = one applicant; optional = main applicant; co-applicants allowed; required = several applicants or partners together.
+Rule lines (the hard limits of a call, next to its "who" text): phd A..B = the PhD must be obtained between these dates (an open side has no limit); est = worked out from the last round, because this round is not announced; ext = the funder extends the limit, for example for leave, care or illness; work nl = the applicant works at a Dutch research organisation; work ug = at the University of Groningen; contract permanent = a permanent or tenure-track post; check = a condition the visitor has to check.
 
 ## Calls by topic (call ids; a call can have several topics)
 health (Health and care): acr-ama-tcr-small-grants-2027, aletta-health-grant-2027, apf-lowman-richardson-io-research-grant-2027, apf-walsh-grant-2027, eaohp-small-grant-fund-2027, eu4h-2027-sante-01-pj-06, euroqol-joint-call-23-2027, futurefoods-call-2026, harkness-fellowships-2029-2030, he-cl2-2027-transfo-09-two-stage, horizon-miss-2027-02-cancer-04, khmw-stimulus-mens-en-organisatie-2027, netspar-theme-grants-2027, snn-valorisatie-2026, szw-expeditie-regeling, thcs-jtc-2027-workforce, zonmw-passende-zorg-consortia-zorgketen-msz-2027, zonmw-research-initiated-2-organisatie-passende-zorg, zonmw-zorg-medische-servicecentra-2027
@@ -62,6 +63,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-11
   timing: Held each year; the 2027 competition closed on 1 November 2026 at 5 pm EST, and its winners are notified in early January 2027.
   who: Graduate student members of the AAA who are working on a dissertation at the proposal stage; completed or nearly completed dissertations are not eligible. Winners must keep their membership until the project ends.
+  rule: check AAA student membership, with a thesis at the proposal stage
   what: Dissertation grants from the American Academy of Advertising, awarded after a double-blind review of dissertation proposals on any advertising topic.
   guide: society-grants
 [aaa-eaa-collaborative-research-2028] AAA-EAA Collaborative Research Competition 2028 | American Academy of Advertising (AAA) and European Advertising Academy (EAA)
@@ -69,12 +71,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: Held each year; the 2027 round closed on 1 November 2026 and the 2026 round on 15 April 2026, so the next date is not yet known.
   who: Teams need at least one AAA member and one EAA member, and the lead investigators must be regular, non-student members. An author can be funded for only one proposal, and the project must be finished within three years.
+  rule: check the team needs a member of the AAA and one of the EAA
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Funds joint research by AAA and EAA members, for research costs or for travel to present the results at the AAA conference or ICORIA. The Journal of Advertising, IJA, JCIRA, and JIA get first refusal on resulting papers.
 [aaa-gnp-dissertation-grant-2027] AAA Government and Nonprofit Section Dissertation Grant Program 2027 | American Accounting Association (AAA), Government and Nonprofit Section
   stages phd | size k5 (Up to $1,500) | funds costs, mobility | topics any | departments ACC | applicants single
   dates (open): Application 2027-04-15 (to be confirmed)
   who: Doctoral candidates with a major or emphasis in accounting at any US or foreign doctoral-granting institution, researching governmental or nonprofit topics. The dissertation proposal must be defended and accepted, or the chair must confirm a firm commitment to proceed.
+  rule: check an accounting thesis on a governmental or nonprofit topic
   what: Small grants that cover direct costs of dissertation research on governmental or nonprofit accounting topics, such as travel to collect data, data purchase and questionnaires.
   guide: society-grants
 [aaa-research-fellowship-2028] AAA Research Fellowship Competition 2028 | American Academy of Advertising (AAA)
@@ -82,13 +86,15 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: Held each year; the 2027 competition closed on 15 September 2026, so the next call is expected in 2027.
   who: Current AAA members who have finished their education. Doctoral students are not eligible, also not as co-authors. An author can be funded for only one proposal per year.
+  rule: check AAA membership
   role: one main applicant; others can join as co-applicants
   what: Small grants for advertising research by professors and advertising professionals. Half is paid at selection and half when the paper goes to the Journal of Advertising, JCIRA, or JIAD within three years.
   guide: society-grants
 [academy-of-marketing-research-grants-2027] Academy of Marketing and Marketing Trust Research Grant Initiative 2027 | Academy of Marketing (UK), with the Marketing Trust
   stages early, mid, senior | size k25 (Up to £5,000 per project; up to 5 awards, 1 reserved for early career researchers) | duration About one year: results at the July 2028 ... | funds postdoc, costs | topics any | departments MKT | applicants optional
   dates (open): Application 2027-03-15 12:00 GMT
-  who: All named applicants must be paid-up Academy of Marketing members when they apply. The terms set no country restriction. The PI must be employed by the organisation that administers the grant, the proposal needs internal approval before submission, and successful applicants cannot apply again within three years. For the early career award, the PI and co-PI ...
+  who: All named applicants must be paid-up Academy of Marketing members when they apply. The terms set no country restriction. The PI must be employed by the organisation that administers the grant, the proposal needs internal approval before submission, and successful applicants cannot apply again within three years. For the early career award, the PI and co-PI must both be early career researchers, typically within five years of the PhD at the application date, with room for career breaks. Members of the Academy's research committee cannot apply.
+  rule: check Academy of Marketing membership
   role: one main applicant; others can join as co-applicants
   what: Small grants for an original marketing research project that is not part of ongoing research, from the Academy of Marketing Research Committee and the Marketing Trust.
   guide: society-grants
@@ -112,36 +118,41 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Doctoral Consortium application expected 2027-02
   timing: The 2027 Doctoral Consortium at AIB 2027 Kuala Lumpur (26 to 30 June 2027) is listed as coming soon; the application deadline was 28 February 2026 in the last ...
   who: PhD students in international business who take part in the Sheth/AIB Doctoral Consortium. All participants are considered, and there is no separate application. In 2026, students at any stage of the thesis could apply, in an advanced or a beginners' stream. Earlier rounds preferred students who had defended their proposal.
+  rule: check you take part in the AIB Doctoral Consortium
   what: A yearly AIB award for the best dissertation proposal among the participants in the Sheth/AIB Doctoral Consortium at the AIB Annual Meeting. The winner receives a plaque and a scholarship to help fund the dissertation research.
 [aletta-health-grant-2027] Aletta Health Grant, next round | Aletta Jacobs School of Public Health (UG, UMCG, Hanze and NHL Stenden)
   stages phd, early | size k5 (Up to €3,000) | funds costs, events | topics health | all fields | applicants required
   dates (expected): Round opens expected 2027-02
   timing: The 2027 round will open in February 2027; no closing date has been announced yet.
   who: Junior researchers, PhD candidates and postdocs at the UMCG, UG, Hanze or NHL Stenden. The proposal fits one of the five Aletta themes, crosses disciplinary borders, and is submitted by at least two academics from different disciplines. Each person can be main applicant once a year.
+  rule: work nl | check for junior staff of the UMCG, UG, Hanze or NHL Stenden
   role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
   what: Up to €3,000 for small, short activities on public health led by junior researchers, such as workshops, outreach, visualising research, or small data collections.
   guide: ug-internal
 [ams-building-the-bridge-2026] AMS Building the Bridge Research Grant 2026 | Academy of Marketing Science (AMS)
   stages early, mid, senior | size k25 (Up to $15,000 in total, for up to three projects; awards may be partial; overhead at most 15%) | funds costs | topics any | departments MKT | applicants optional | partners from society required or asked for
   dates (open): Proposal 2026-12-31
-  who: A principal investigator, with or without co-investigators; practitioners as co-investigators are encouraged, and proposals without practitioner involvement are not funded. Members of the AMS Board of Governors and of the committee cannot receive the grant. The page states no membership or country restriction. A description of at most 900 words plus budget ...
+  who: A principal investigator, with or without co-investigators; practitioners as co-investigators are encouraged, and proposals without practitioner involvement are not funded. Members of the AMS Board of Governors and of the committee cannot receive the grant. The page states no membership or country restriction. A description of at most 900 words plus budget, timeline, and bios; finalists present at the AMS Annual Conference.
   role: one main applicant; others can join as co-applicants
   what: Funds practically relevant marketing research on a problem that practitioners face and that can be finished in a timely way. Projects without a clear aim of improving marketing performance, or without practitioner involvement, are not funded.
 [aom-hr-division-dissertation-proposal-award-2027] Academy of Management HR Division Dissertation Proposal Award 2027 | Academy of Management, Human Resources (HR) Division
   stages phd | size k5 (US$2,500 and a plaque) | funds costs, prize | topics work | departments OB | applicants single
   dates (open): Nomination 2027-06-01
   who: Doctoral students in HRM or a closely related field who are HR Division members, with an advisor who is also a member. The proposal is approved or will be within 3 to 6 months; students who defend before the deadline or within 6 months after it cannot apply. The page sets no country restriction.
+  rule: check you and your advisor are members of the AOM HR Division
   what: A yearly award for dissertation proposals on a phenomenon that matters for HR and could inform HR practice. Winners are announced at the Academy of Management annual meeting.
 [apf-lowman-richardson-io-research-grant-2027] APF Lowman-Richardson Consulting and I-O Psychology Research Grant 2027 | American Psychological Foundation (APF)
   stages early, mid, senior | size k5 (Two grants of $2,500) | duration APF funding runs for at most 12 months from the ... | funds time, costs | topics work, health | departments OB | applicants optional
   dates (open): Application 2027-01-29
   who: Doctoral-level psychologists at any career stage, with priority for early career psychologists. APF accepts applicants from countries with diplomatic relations with the United States, and applications must be in English. IRB approval or a waiver is needed before payment.
+  rule: check for psychologists with a doctorate
   role: one main applicant; others can join as co-applicants
   what: Two small grants for research on professional ethics in organizational, consulting, or I-O psychology; on how occupational interests, abilities, and personality relate to career choice, job satisfaction, work motivation, and performance; or on occupational mental health.
 [apf-walsh-grant-2027] APF Bruce and Jane Walsh Grant in Memory of John Holland 2027 | American Psychological Foundation (APF)
   stages phd, early, mid | size k25 (One grant of $20,500) | duration APF funding runs for at most 12 months from the ... | funds time, costs | topics work, health | departments OB | applicants optional
   dates (forthcoming): Application 2027-09-17
   who: Graduate students and early career researchers up to 10 years after the doctorate, at a non-profit charitable, educational, or scientific institution or a government body. APF accepts applicants from countries with diplomatic relations with the United States, and applications must be in English. Preference goes to early career psychologists.
+  rule: phd 2017-09-17..
   role: one main applicant; others can join as co-applicants
   what: One grant a year for research or educational projects on how personality, culture, and environment influence work behaviour and mental and physical health. Pilot projects that could lead to larger federal or foundation grants, and projects that generalise to other settings, are preferred.
 [apm-main-research-fund-2027] APM Main Research Fund (next call) | Association for Project Management (APM)
@@ -156,6 +167,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: The last round closed on 23 September 2026 at 14:00 UK time. The next round is not announced.
   who: 2026 round: researchers with a doctorate, together with at least one co-applicant from academia, industry, or the third sector. The main applicant and co-applicants in business schools must be BAM members. International applicants can apply.
+  rule: check BAM membership
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Small grants for research on the impact of marketing, on its own or together with other fields of management.
   guide: society-grants
@@ -164,6 +176,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: The call for visits between March 2027 and February 2028 closed on 4 October 2026; the bank expects the next call in fall 2027.
   who: Active researchers with a doctorate in economics or finance at the time of application, from academia, central banks or other policy institutions. Visitors must stay for the whole visit.
+  rule: check a doctorate in economics or finance
   what: Short research visits to the Bank of Finland Research Unit in Helsinki, especially for work on macroeconomics, monetary policy and financial stability.
   guide: visiting-fellowships
 [banque-de-france-visiting-scholar-program-2028] Banque de France Visiting Scholar Program 2028 | Banque de France
@@ -171,6 +184,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-11
   timing: The call for 2027 visits was issued on 23 October 2026 and closed on 30 November 2026; the next call has not been announced.
   who: Researchers with a doctorate in economics or finance, in academia or in public or international institutions. Young scholars are also encouraged; proposals that could lead to joint work with bank staff get preference.
+  rule: check a doctorate in economics or finance
   what: Short research visits to the Banque de France in Paris to work with its research staff and give a seminar.
   guide: visiting-fellowships
 [bis-research-fellowship-2027] BIS Research Fellowship 2027 | Bank for International Settlements
@@ -203,6 +217,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd, early, mid, senior | size k100 (Up to €30,000 a year, pro rata for shorter stays) | duration 3 months to 1 year | funds time, costs, mobility | topics any | all fields | applicants single
   dates (open): Deadline 2027-09-15
   who: Europeans with a Master's or PhD degree obtained within the last ten years; people with an older degree can apply with extra supporting information. You need an agreement with a host institution in Japan on the cooperation and the research plan. No other fellowship or grant may run at the same time.
+  rule: check for Europeans, with a host in Japan; a degree older than ten years needs extra explanation
   what: Fellowships for European researchers to do research in Japan, and for Japanese researchers to do research in Europe, in any field.
   guide: visiting-fellowships
 [caq-aaa-access-to-audit-personnel-2027] Access to Audit Personnel Grant Program 2027 | American Accounting Association (AAA), Auditing Section, with eight large US audit firms
@@ -217,6 +232,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: Applications for 2027-2028 closed on 30 October 2026. The dates for 2028-2029 are not announced.
   who: Researchers with a PhD at least three to four years ago and a strong publication record. Applicants from all countries are welcome. Fellows live close to the center and do not teach during the year.
+  rule: phd ..2024-10-30 est
   what: A year at Stanford to think and write among researchers from the social and behavioural sciences, including economics and psychology.
   guide: visiting-fellowships
 [cat-constructive-advanced-thinking-2028-2030] Constructive Advanced Thinking (CAT) programme 2028-2030 | Network of European Institutes for Advanced Study (NetIAS)
@@ -224,6 +240,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: The 2027-2029 call closed on 13 September 2026. The next call is not announced.
   who: 2027-2029 call: teams of three to five people from at least two countries. The leader has a stable position at a European institution and obtained the PhD in 2017 or later. Doctoral researchers and partners from outside academia can join the team.
+  rule: phd 2018-01-01.. est | check the leader has a stable position at a European institution
   role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
   what: Small teams of early-career researchers develop a new idea on a societal issue during short stays at institutes for advanced study in Europe.
   guide: visiting-fellowships
@@ -238,7 +255,8 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd, early, mid, senior | size k25 (Up to £3,000 for PhD students, £5,000 for postdoctoral researchers and £20,000 for experienced researchers ...) | duration About 12 months; up to 18 months for experienced ... | funds time, postdoc, costs, mobility | topics any | departments ACC | applicants single
   dates (expected): Call published expected 2027-03
   timing: The 2026 global call has closed, and CIMA says details of the next global call will be posted in the first quarter of 2027.
-  who: Researchers from anywhere in the world can apply to global calls. PhD students must be in at least the third year, with a management accounting topic and their supervisor's endorsement. Postdoctoral researchers must be within five years of the doctorate and cannot have had a CIMA early career grant before. Experienced researchers need a track record of ...
+  who: Researchers from anywhere in the world can apply to global calls. PhD students must be in at least the third year, with a management accounting topic and their supervisor's endorsement. Postdoctoral researchers must be within five years of the doctorate and cannot have had a CIMA early career grant before. Experienced researchers need a track record of leading projects and publishing. Ad hoc proposals are not accepted at present.
+  rule: check PhD students are in at least the third year; postdocs are within five years of the PhD
   what: Research grants on management accounting and control topics that matter to CIMA members. The 2026 global call was on approaches to building organisations driven by technology and sustainability.
 [clean-hydrogen-call-2027] Clean Hydrogen Partnership call for proposals 2027 | Clean Hydrogen Partnership (Clean Hydrogen Joint Undertaking)
   stages mid, senior | size other (Set per topic in the 2027 work programme (2026 call: about €105 million in total)) | funds time, phd, postdoc, costs | topics sustainability | all fields | applicants required | partners from society required or asked for
@@ -261,6 +279,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Expression of interest expected 2027-08
   timing: Funding is offered every year; expressions of interest for the 2026 program closed on 21 August 2026, and CPA Australia makes its final funding decisions by ...
   who: Open to individuals and organisations with the necessary expertise. At least one researcher must be a current CPA Australia member, and the project must fit the year's topics. The page states no country restriction.
+  rule: check one team member belongs to CPA Australia
   role: one main applicant; others can join as co-applicants
   what: Yearly research funding on topics CPA Australia sets. The 2026 topics were AI and the economics of accounting firms, applying the Code of Ethics with AI, and AI, intangibles and the future of financial reporting.
 [dinalog-pps-innovatieregeling-2027] PPS-Innovatieregeling 2027: National Logistics Knowledge Agenda | TKI Dinalog
@@ -275,6 +294,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: DNB says the call for 2027 appears on the European Job Market website in November 2026. Its own page gives no closing date.
   who: PhD candidates specialising in macroeconomics, econometrics, banking or finance who have finished their PhD courses, ideally in the third year or later. In principle, only EU citizens are considered.
+  rule: check in principle only for EU citizens who have finished their PhD courses
   what: Research internships at DNB in Amsterdam in which PhD candidates work closely with DNB researchers on a project that aims at publication in an international academic journal.
   guide: visiting-fellowships
 [dnb-visiting-scholar-programme] DNB Visiting Scholar Programme | De Nederlandsche Bank (DNB)
@@ -282,6 +302,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Applications are screened continuously and must arrive at least two months before the requested visit period.
   who: Junior and senior scholars. Senior applicants need a strong publication record in leading academic journals; young scholars up to five years after the PhD with a promising research background are encouraged. In principle, only EU citizens are considered.
+  rule: check in principle only for EU citizens
   what: Short research visits to DNB for external researchers whose work fits DNB's core areas: macroeconomics, monetary policy, payment systems, financial stability and economic policy.
   guide: visiting-fellowships
 [dut-call-2027] Driving Urban Transitions (DUT) Partnership: Call 2027 | Driving Urban Transitions Partnership (NWO funds Dutch university partners)
@@ -295,6 +316,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd | size k1 (€1,000 per scholarship (2026-2027); most hosts charge no visit fee) | duration Visits of 4 to 9 weeks | funds mobility | topics any | departments ACC | applicants single
   dates (open): Applications for autumn-term visits 2027-02-28; Applications for spring-term visits 2027-08-31
   who: PhD students who are EAA members, with supervisor approval. The host must be outside the student's home country, so the Dutch hosts do not count for students at Dutch universities. Up to two scholarships per student, with priority for first-time applicants.
+  rule: check EAA membership, with a host outside your home country
   what: Arranges research visits for PhD students at about 26 European accounting departments, such as KU Leuven, Mannheim, WU Vienna and Stockholm School of Economics, and offers a small number of €1,000 scholarships towards costs.
   guide: visiting-fellowships
 [eaohp-small-grant-fund-2027] EAOHP Small Grant Fund 2027 | European Academy of Occupational Health Psychology (EAOHP)
@@ -302,11 +324,13 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-01
   timing: The last round closed on 31 January 2026 at 12:00 GMT; no 2027 round was announced on 22 December 2026.
   who: Current EAOHP members. Activities must link to an Academy forum (research, education or practice) and give members something back, such as a webinar or a free resource.
+  rule: check EAOHP membership
   what: Small grants for activities that promote occupational health psychology, such as regional seminars, open teaching resources or practitioner forums. It does not fund research studies.
 [easp-seedcorn-collaborative-grants-2027] EASP Seedcorn Research Grants and Collaborative Research Grants 2027 | European Association of Social Psychology (EASP)
   stages early, mid, senior | size k5 (Seedcorn grants typically up to €3,000; Collaborative grants typically up to €5,000) | duration Not stated | funds costs, mobility | topics any | disciplines Psychology | applicants optional
   dates (open): Spring deadline 2027-03-15; Autumn deadline 2027-09-15
-  who: Full EASP members in good standing; for a Collaborative grant both partners must be members. Each member can receive one Seedcorn grant and one Collaborative grant in any five-year period. Full membership needs a PhD in social psychology or a closely related discipline and at least one peer-reviewed article in English. Groups that met at an EASP Summer ...
+  who: Full EASP members in good standing; for a Collaborative grant both partners must be members. Each member can receive one Seedcorn grant and one Collaborative grant in any five-year period. Full membership needs a PhD in social psychology or a closely related discipline and at least one peer-reviewed article in English. Groups that met at an EASP Summer School can also apply for a Seedcorn grant.
+  rule: check full EASP membership
   role: one main applicant; others can join as co-applicants
   what: Seedcorn grants pay for participant compensation, consumables, equipment, and travel for a social psychology study. Collaborative grants fund a joint project of two EASP members, at least one of them from a country facing economic hardship or where EASP is not well represented.
   guide: society-grants
@@ -315,12 +339,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-01
   timing: The call usually opens in September; the 2026 round closed on 15 January 2026, and no 2027 call was posted on 22 December 2026.
   who: EAWOP members. The proposal names 10 committed EAWOP members from at least four European countries, at least half of the participants must be EAWOP members, and fees are capped.
+  rule: check EAWOP membership
   role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
   what: Funding to organise a small research or practice meeting of 20 to 25 people that builds a European network on a work and organizational psychology topic.
 [ecb-lamfalussy-research-fellowship-2027] ECB Lamfalussy Research Fellowship 2027 | European Central Bank
   stages phd, early | size k25 (€10,000 honorarium per fellowship; up to five fellowships a year) | duration One research paper written over the fellowship ... | funds time | topics finance | departments EEF | applicants optional
   dates (open): Deadline 2027-02-15 24:00 CET
-  who: Researchers with a position at a research institution; every author must be 36 or younger on 31 January 2027. No author may work for a national central bank in the European System of Central Banks, any other employer performing Eurosystem central banking tasks, or an international governmental organisation. Earlier Lamfalussy fellows and winners of the ...
+  who: Researchers with a position at a research institution; every author must be 36 or younger on 31 January 2027. No author may work for a national central bank in the European System of Central Banks, any other employer performing Eurosystem central banking tasks, or an international governmental organisation. Earlier Lamfalussy fellows and winners of the ECB's Sintra Young Economist Prize are excluded.
+  rule: check every author is 36 or younger on 31 January 2027
   role: one main applicant; others can join as co-applicants
   what: Fellowships for young researchers who write a paper on the structure, integration and performance of the European financial system, with a focus on the euro area. The 2027 topics are new technologies and finance (central bank digital currency, AI, private digital assets), monetary policy transmission through the financial system, and European financial integration and international finance.
   guide: visiting-fellowships
@@ -342,24 +368,28 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k5 (Usually up to $5,000; more in exceptional cases) | funds costs | topics global | disciplines Economics | applicants single
   dates (open): Application 2027-03-12
   who: PhD holders who are current members of the Economic History Association; recent PhDs get preference. Apply with a CV and a proposal of up to three pages, including the budget and references.
+  rule: check Economic History Association membership
   what: Small grants for research costs in economic history, for any period or region.
   guide: society-grants
 [eha-dissertation-fellowships-2027] EHA Graduate Dissertation Fellowships and Early Stage Dissertation Grants 2027 | Economic History Association
   stages phd | size k25 (Fellowships of USD 10,000 (Sokoloff Fellowship USD 17,500); early-stage grants usually up to USD 2,500) | funds time, costs, mobility | topics any | disciplines Economics | applicants single
   dates (open): Graduate Dissertation Fellowships 2027-01-29; Early Stage Dissertation Grant 2027-02-01
   who: PhD students who are current EHA members. Fellowships require an approved topic and progress on the dissertation; students may apply for one of the two schemes per year, not both. No location restriction is stated.
+  rule: check Economic History Association membership
   what: Funding for PhD students writing a dissertation in economic history: fellowships for students with an approved topic, and small early-stage grants for costs such as archive visits or data transcription.
   guide: society-grants
 [ehs-initiatives-conference-fund-2027] Economic History Society Initiatives & Conference Fund 2027 | Economic History Society
   stages phd, early, mid, senior | size k25 (Up to £5,000 (up to £1,000 for a one-day workshop)) | funds costs, events | topics global | disciplines Economics | applicants single
   dates (open): May round 2027-05-01; November round 2027-11-01
   who: Members of the Economic History Society; the scheme states no residence requirement. Events should be open to interested economic and social historians. Priority goes to wider participation, innovative research and applicants who are not full-time academics.
+  rule: check Economic History Society membership
   what: Grants for workshops, special meetings and other initiatives in economic and social history that would otherwise go unfunded.
 [eiba-best-doctoral-thesis-proposal-2027] EIBA Best Doctoral Thesis Proposal in International Business Award 2027 (John H. Dunning Doctoral Tutorial, EIBA 2027) | European International Business Academy (EIBA)
   stages phd | size other (A certificate and a money prize (amount not stated in the call)) | funds prize | topics any | departments GEM | applicants single
   dates (expected): Doctoral Tutorial application expected 2027-09
   timing: Held every year before the EIBA Annual Conference in December; the 2026 application deadline was 1 September 2026, and the 2027 call has not been published.
-  who: Doctoral candidates in the second half of their thesis, preferably with a clear theoretical framework and empirical design and in the process of collecting or analysing data. The topic must clearly relate to international business. At most ten students are accepted, and they must register for the full EIBA conference. Proposals from applicants without ...
+  who: Doctoral candidates in the second half of their thesis, preferably with a clear theoretical framework and empirical design and in the process of collecting or analysing data. The topic must clearly relate to international business. At most ten students are accepted, and they must register for the full EIBA conference. Proposals from applicants without access to international business experts at their own school are welcome.
+  rule: check the second half of a thesis in international business
   what: A yearly award for the most promising thesis proposal presented at the John H. Dunning Doctoral Tutorial, a closed pre-conference session for up to ten international business doctoral students at the EIBA Annual Conference in December.
 [eit-hei-call-2026] EIT Higher Education Initiative: Call for Proposals 2026 | European Institute of Innovation and Technology (EIT)
   stages mid, senior | size xl (Up to €1.25 million per project; €40 million in total) | duration 18 months (1 May 2027 to 31 October 2028) | funds postdoc, teaching | topics digital | all fields | applicants required | partners from society required or asked for
@@ -378,6 +408,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-03
   timing: The 2026 call closed on 11 March 2026, 16:00 CET; EMAC says dates for the next edition will be announced.
   who: PhD obtained in the five years before the call (2021 to 2025 for the 2026 call) and EMAC membership for the two consecutive years before applying. Needs a letter from a host faculty member and a leave letter from the home institution. One selection criterion favours applicants from countries with few research-intensive universities.
+  rule: phd 2022-01-01..2026-12-31 est | check two years of EMAC membership
   what: Pays travel and stay for a research visit of one month or one semester by a junior marketing academic to a research-intensive business school, preferably a top-100 school, to work with its faculty. Half is paid at placement and half after the final report.
   guide: visiting-fellowships
 [emac-sheth-sustainability-2027] EMAC-Sheth Foundation Sustainability Research Competition 2027 | European Marketing Academy (EMAC) with the Sheth Foundation
@@ -390,6 +421,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd, early, mid, senior | size k5 (Modest; at the UG up to €1,500 for organisation and catering of events in Groningen, and travel at Erasmus+ ...) | funds mobility, events, teaching | topics any | all fields | applicants required
   dates (open): Lead applicant deadline 2027-01-31
   who: At least three ENLIGHT universities (two for virtual exchange, double degrees and microcredentials); the initiative must be new. Open to academic and non-academic staff, PhD candidates and students.
+  rule: check for staff and students of the ENLIGHT universities
   role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
   what: Small grants for joint projects, events, workshops and mobility with staff and students at other ENLIGHT universities.
   guide: ug-internal
@@ -450,25 +482,29 @@ visiting-fellowships: Visiting researcher and fellowship programmes
 [erc-adg-2027] ERC Advanced Grant 2027 (ERC-2027-AdG) | European Research Council (ERC)
   stages mid, senior | size xl (Up to €2.5 million (lump sum), plus up to €1 million in additional funding (up to €2 million extra when ...) | duration Up to 5 years | funds time, phd, postdoc, costs | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-05-27 (to be confirmed); Deadline 2027-08-26 (to be confirmed)
-  who: Single PI with a track record of significant research achievements; no fixed career window. Host institution in an EU member state or associated country. A B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, or a C at Step 1 in a Starting, Consolidator or Advanced Grant 2025 call, blocks applying in 2027; Step 2 scores do not. Only one ...
+  who: Single PI with a track record of significant research achievements; no fixed career window. Host institution in an EU member state or associated country. A B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, or a C at Step 1 in a Starting, Consolidator or Advanced Grant 2025 call, blocks applying in 2027; Step 2 scores do not. Only one eligible proposal across all 2027 ERC main grant calls, so not together with ERC Plus or Synergy 2027.
+  rule: check a low score in a recent ERC call can block a new application
   what: Frontier research grant in any field for established research leaders with a strong track record.
   guide: erc
 [erc-cog-2027] ERC Consolidator Grant 2027 (ERC-2027-CoG) | European Research Council (ERC)
   stages mid | size xl (Up to €2 million, plus up to €1 million in additional funding (up to €2 million extra when moving from a ...) | duration Up to 5 years | funds time, phd, postdoc, costs | topics any | all fields | applicants single
   dates (open): Deadline 2027-01-12 17:00 CET
-  who: PhD defended between 1 January 2012 and 31 December 2021 (more than 5 and up to 15 years before 1 January 2027), with extensions for documented leave. Host institution in an EU member state or associated country. One eligible proposal across all 2027 ERC main grant calls. A B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, or a C at ...
+  who: PhD defended between 1 January 2012 and 31 December 2021 (more than 5 and up to 15 years before 1 January 2027), with extensions for documented leave. Host institution in an EU member state or associated country. One eligible proposal across all 2027 ERC main grant calls. A B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, or a C at Step 1 in a Starting, Consolidator or Advanced Grant 2025 call, blocks applying in 2027; Step 2 scores and 'A not invited' do not. Former Consolidator Grant holders cannot apply.
+  rule: phd 2012-01-01..2021-12-31 ext | check a low score in a recent ERC call can block a new application
   what: Frontier research grant in any field for researchers consolidating their own independent team and research programme.
   guide: erc
 [erc-plus-2027] ERC Plus Grant 2027 (ERC-2027-PLUS) | European Research Council (ERC)
   stages early, mid, senior | size xl (Up to €7 million (lump sum, no additional funding)) | duration 4 to 7 years | funds time, phd, postdoc, costs | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-06-01 (to be confirmed); Deadline 2027-09-01 (to be confirmed)
-  who: Researchers at any career stage with an outstanding record at the forefront of their field; one ERC Plus Grant per career. Cannot apply: ERC Plus 2026 applicants not retained at Step 1, Advanced Grant 2027 panel members, applicants with a B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, and applicants with a C at Step 1 in a ...
+  who: Researchers at any career stage with an outstanding record at the forefront of their field; one ERC Plus Grant per career. Cannot apply: ERC Plus 2026 applicants not retained at Step 1, Advanced Grant 2027 panel members, applicants with a B or C at Step 1 in a Starting, Consolidator or Advanced Grant 2026 call, and applicants with a C at Step 1 in a Starting, Consolidator or Advanced Grant 2025 call. Only one eligible proposal across all 2027 ERC main grant calls, so not together with Advanced or Synergy 2027.
+  rule: check a low score in a recent ERC call can block a new application
   what: Large grant for projects that go beyond a regular ERC grant, for example to transform a field or open a new one. Only about 30 grants a year across all fields.
   guide: erc
 [erc-poc-2027] ERC Proof of Concept Grant 2027 (ERC-2027-PoC) | European Research Council (ERC)
   stages early, mid, senior | size m (€150,000 lump sum) | duration 18 months | funds postdoc, costs | topics any | all fields | applicants single
   dates (open): Cut-off 1 2027-03-10 17:00 Brussels time; Cut-off 2 2027-09-16 17:00 Brussels time
   who: PI of an ERC main grant (Starting, Consolidator, Advanced, ERC Plus or Synergy) that is ongoing or ended on or after 1 January 2026. One application per PI per call. Synergy PIs need the written consent of all PIs of their project. At most three Proof of Concept Grants per Starting, Consolidator, Advanced or ERC Plus project and six per Synergy project.
+  rule: check only for holders of an ERC grant
   what: Top-up grant for ERC grantees to explore the commercial or social innovation potential of results from their ERC project.
   guide: erc
 [erc-stg-2028] ERC Starting Grant 2028 | European Research Council (ERC)
@@ -476,12 +512,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: The 2027 call opened on 22 July 2026 and closed on 14 October 2026; no 2028 call has been announced.
   who: 2027 rules: PhD defended no more than 10 years before 1 January of the call year, with extensions for documented leave; host institution in an EU member state or associated country. The 2028 call has not been announced.
+  rule: phd 2018-01-01..2028-01-01 est ext
   what: Frontier research grant in any field for talented researchers starting their own independent team.
   guide: erc
 [erc-syg-2027] ERC Synergy Grant 2027 (ERC-2027-SyG) | European Research Council (ERC)
   stages early, mid, senior | size xl (Up to €10 million, plus up to €4 million in additional funding) | duration Up to 6 years | funds time, phd, postdoc, costs | topics any | all fields | applicants required
   dates (forthcoming): Opens 2027-02-17 (to be confirmed); Deadline 2027-05-11 (to be confirmed)
-  who: Group of two to four PIs of any career stage, one acting as corresponding PI. One PI, but not the corresponding PI, may work at an institution outside the EU and associated countries. PIs with an eligible Advanced Grant or ERC Plus Grant 2026 proposal cannot apply. Also blocked: a B or C at Step 1 in Synergy 2026, a C at Step 1 in Synergy 2025, a B or C at ...
+  who: Group of two to four PIs of any career stage, one acting as corresponding PI. One PI, but not the corresponding PI, may work at an institution outside the EU and associated countries. PIs with an eligible Advanced Grant or ERC Plus Grant 2026 proposal cannot apply. Also blocked: a B or C at Step 1 in Synergy 2026, a C at Step 1 in Synergy 2025, a B or C at Step 1 in Starting or Consolidator 2026, and a C at Step 1 in Starting, Consolidator or Advanced 2025. If one PI becomes ineligible, the whole proposal is rejected.
+  rule: check a low score in a recent ERC call can block a new application
   role: an international consortium; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Grant for two to four principal investigators who jointly tackle an ambitious research problem that none could address alone.
   guide: erc
@@ -490,6 +528,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Opens expected 2027-02
   timing: The eScience Center says the call returns in the first quarter of 2027, most likely in February, with two tracks: one for innovation and one for consolidating ...
   who: 2026 round: lead applicant with a PhD and a contract covering the project at an eligible Dutch research organisation, plus at least one researcher from another Dutch research organisation.
+  rule: work nl | check your contract covers the whole project
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: In-kind support from research software engineers for research projects in any discipline that need new digital methods or software.
   guide: open-science
@@ -497,6 +536,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd, early | size k5 (€5,000) | funds prize | topics finance | departments EEF | applicants optional
   dates (open): Deadline 2027-03-31 24:00 CET
   who: Authors who are at most 35 years old on 31 December 2026 or obtained their PhD on or after 31 December 2021. All co-authors must meet this rule. The paper is not yet published.
+  rule: check every author is 35 or younger, or has a PhD from 31 December 2021 or later
   role: one main applicant; others can join as co-applicants
   what: Yearly prize for a research paper by young scholars on systemic risk and financial stability.
 [eu4h-2027-sante-01-pj-06] EU4Health 2027: Emerging AI tools in primary care and the required health workforce skills (EU4H-2027-SANTE-01-PJ-06) | European Commission (EU4Health programme, managed by HaDEA)
@@ -510,18 +550,21 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: The 2027-28 call closed on 23 October 2026 at 14:00 CEST; the Centre offers up to 20 fellowships a year.
   who: PhD obtained more than five years before the fellowship starts; all nationalities. Fellows must live in the Florence area during the fellowship.
+  rule: phd ..2023-09-01 est
   what: One-year fellowships at the Robert Schuman Centre in Florence for experienced researchers whose project fits one of the Centre's research themes or programmes.
   guide: visiting-fellowships
 [eui-max-weber-fellowships-2027-2028] EUI Max Weber Postdoctoral Fellowships 2027-2028 | European University Institute (EUI), Max Weber Programme for Postdoctoral Studies
   stages phd, early | size k100 (€2,500 a month plus family allowances where applicable, health insurance and a personal research and mission ...) | duration One or two years from 1 September 2027, depending ... | funds time, costs, mobility | topics any | disciplines Economics | applicants single
   dates (open): Main deadline, all departments 2026-10-16 14:00 CEST; Late deadline, Department of Economics only 2027-03-01 14:00 CET
   who: PhD received or submitted between 1 September 2022 and 1 September 2027, with the defence no later than 31 December 2027; any nationality. Preference goes to recent PhDs who have not held a postdoc before or are on the job market. Current EUI doctoral students, employees and fellows cannot apply.
+  rule: phd 2022-09-01..2027-09-01
   what: Postdoctoral fellowships at the European University Institute in Fiesole, near Florence, for researchers within five years of the PhD. Qualifying Fellows can apply for a 12-month part-time assistant professor contract in their second year.
   guide: visiting-fellowships
 [euram-research-grants-2027] EURAM Research Grants Scheme 2027 (9th edition) | European Academy of Management (EURAM)
   stages phd, early, mid, senior | size k5 (€3,000 to €5,000 per grant; €25,000 in total, about 6 to 7 grants) | duration Projects must be completed within 12 months | funds postdoc, costs | topics any | disciplines Management | applicants optional
   dates (open): Application 2027-02-12 14:00 CET
   who: EURAM members at all career stages; EURAM has a membership for doctoral students. All applicants and co-applicants must be members for 2026 or 2027. A person can be named on only one application, and the team cannot change after submission. Review is double-blind, and applications that reveal the applicants' identity are desk-rejected.
+  rule: check every applicant is a EURAM member
   role: one main applicant; others can join as co-applicants
   what: Small grants for research in business and management studies with a European dimension. The 2026 grants went to projects on leadership, chronic illness disclosure at work, multinational subsidiaries, family firms, and startups.
   guide: society-grants
@@ -536,6 +579,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Proposals can be sent at any time, at least 18 months before the planned school.
   who: The proposal needs formal approval from the national OR society of the country where the school takes place. Participants are PhD students from, or studying in, EURO member-society countries; they pay their own travel.
+  rule: check approval from the national OR society
   what: EURO pays organisers part of the participants' living costs for a 1 to 3 week PhD school on an operational research topic, with lectures, exercises, and ECTS credits.
   guide: society-grants
 [euroma-young-scholar-networking-grants-2027] EurOMA Young Scholar Network networking grants (next round) | European Operations Management Association (EurOMA)
@@ -543,6 +587,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: EurOMA gives no call dates on its website; a 2023 grant was presented at the EurOMA conference in Leuven.
   who: Early-career academics, such as postdocs and lecturers up to four years after the PhD, applying as a team of 3 to 5.
+  rule: phd 2023-01-01.. est
   role: a network of researchers; researchers usually join as a member or partner, and an experienced researcher leads it
   what: Grants for teams of three to five early-career researchers to hold in-person project meetings and cover part of the direct costs of their research.
   guide: society-grants
@@ -554,21 +599,24 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   what: Funding for research on measuring and valuing health-related quality of life, such as research projects, valuation studies, seed grants and PhD grants.
 [far-call-research-proposals-2027] Foundation for Auditing Research: Call for Research Proposals 2027 | Foundation for Auditing Research (FAR)
   stages early, mid, senior | size m (Typically €25,000 to €150,000 per project; no overhead) | duration Normally at most three years | funds time, postdoc, costs, mobility | topics digital, finance | departments ACC | applicants optional | partners from society required or asked for
-  dates (open): Preliminary proposal 2027-01-31; Full proposal (invited applicants) 2027-05-17
+  dates (open): Preliminary proposal 2027-01-31 (required to enter this round); Full proposal (invited applicants) 2027-05-17
   who: Individual researchers or teams, typically led by accounting or auditing scholars. At least one researcher must work at a Dutch or Flemish university, which receives the grant; this need not be the project leader's university. Each person can be named on one proposal only. PhD candidates can take part under supervision, but FAR does not fund PhD positions.
+  rule: check one team member works at a Dutch or Flemish university
   role: one main applicant; others can join as co-applicants
   what: Funding and data access for research on audit quality, using archival data, surveys, experiments and interviews with the audit firms affiliated with FAR. The 2027 priorities are technology in auditing, professional expertise, human and organisational factors, demand for audit quality, and governance and quality safeguards; other audit quality topics are welcome.
 [fid-call-for-projects] Fund for Innovation in Development (FID): call for projects | Fund for Innovation in Development (FID)
   stages early, mid, senior | size xl (Pilot up to €200,000; impact evaluation up to €1.5 million; scale-up up to €4 million. Preparation grants up ...) | funds costs | topics global | all fields | applicants optional
   dates (rolling): no date known
   timing: The call for projects is open all year, and FID aims to decide within about three months.
-  who: Legally constituted organisations, including universities and research institutes, alone or in a consortium and registered anywhere; individuals cannot apply. Projects take place in a country eligible for official development assistance (OECD DAC list), except Burkina Faso, Mali and Niger. FID does not pay the salaries of researchers, PhD candidates or ...
+  who: Legally constituted organisations, including universities and research institutes, alone or in a consortium and registered anywhere; individuals cannot apply. Projects take place in a country eligible for official development assistance (OECD DAC list), except Burkina Faso, Mali and Niger. FID does not pay the salaries of researchers, PhD candidates or postdocs based outside those countries, except in exceptional circumstances.
+  rule: check an organisation applies, for a project in a developing country
   role: one main applicant; others can join as co-applicants
   what: Funding to test, rigorously evaluate and scale innovations that help people in poverty in countries eligible for official development assistance: pilots, impact evaluations with a counterfactual, and scale-up of proven innovations.
 [firm-call-for-proposals-2027] FIRM Call for Proposal 2027 | FIRM (Frankfurter Institut für Risikomanagement und Regulierung)
   stages early, mid, senior | size other (Typically one research assistant at 75% plus limited material costs) | duration 12 to 18 months (up to 24 months in justified ... | funds postdoc, costs | topics finance, digital | departments EEF | applicants single
   dates (open): Project sketch 2027-01-15
   who: Researchers at universities and other higher education institutions in euro-area countries. Submit a project sketch of up to four pages and a publication list for the last five years by email.
+  rule: check a university in the euro area
   what: Project funding for research on risk management and financial regulation. Focus topics for 2027: cyber risk and operational resilience, public debt and financial stability, AI risks and governance, and the sovereignty and competitiveness of the European financial system.
 [fox-card-ipsos-dissertation-proposal-award-2028] Fox CARD-Ipsos Dissertation Proposal Award 2028 | Center for Applied Research in Decision Making (CARD), Fox School of Business, Temple University, with Ipsos
   stages phd | size k5 (US$2,500 for the winner and $1,000 for the runner-up) | funds prize | topics any | disciplines Economics, Management, Psychology | applicants single
@@ -579,24 +627,27 @@ visiting-fellowships: Visiting researcher and fellowship programmes
 [fritz-thyssen-project-grants-2027] Fritz Thyssen Foundation project grants 2027 | Fritz Thyssen Stiftung
   stages early, mid, senior | size other (No fixed maximum; staff (for example TV-L E13 posts), travel and materials) | duration Up to 3 years (usually approved for 2 years first) | funds time, postdoc, costs | topics any | all fields | applicants optional
   dates (open): Application (postmark date) 2027-02-01; Application (postmark date) 2027-09-01; Application (postmark date) 2028-02-01
-  who: One or more applicants with a doctorate, at a university or non-profit research institute in Germany or abroad. Projects from outside Germany need a clear link to German research: German researchers on the team, non-German researchers affiliated with a German institute, or a topic of German research interest. Junior scholars can apply for their own position ...
+  who: One or more applicants with a doctorate, at a university or non-profit research institute in Germany or abroad. Projects from outside Germany need a clear link to German research: German researchers on the team, non-German researchers affiliated with a German institute, or a topic of German research interest. Junior scholars can apply for their own position as sole applicant.
+  rule: check a project from outside Germany needs a clear link to German research
   role: one main applicant; others can join as co-applicants
   what: Project funding in the foundation's areas, including 'State, economy and society' and 'History, language and culture', covering staff, travel and materials.
 [fulbright-dutch-phd-2028-2029] Fulbright grants for Dutch PhD candidates (academic year 2028-2029) | Fulbright Commission the Netherlands
   stages phd | size k25 ($2,000 a month, at most $12,000) | duration 3 to 6 months in the United States, up to one ... | funds time, mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-09-01; Deadline 2027-12-01 12:00 CET
   who: Dutch nationals with a PhD position at a university in the Netherlands, another EU country or the UK. Not open to people with US nationality or a US residence permit, who already live in the US, or who spent more than three months there for research or teaching in the past five years.
+  rule: check for Dutch nationals without US nationality or residence
   what: Grant for PhD candidates to do part of their PhD research at a US university or research institute, or to take specialised courses there.
   guide: visiting-fellowships
 [fulbright-dutch-scholar-2028-2029] Fulbright grants for Dutch scholars (academic year 2028-2029) | Fulbright Commission the Netherlands
   stages early, mid, senior | size k25 ($15,000) | duration 3 to 6 months in the United States, up to one ... | funds time, mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-09-01; Deadline 2027-12-01 12:00 CET
-  who: Dutch nationals who work as professor, associate professor, assistant professor or lector at a university or non-profit research institute in the Netherlands, another EU country or the UK. Not open to people with US nationality or a US residence permit, or who spent more than three months in the US for research or teaching in the past five years. Recipients ...
+  who: Dutch nationals who work as professor, associate professor, assistant professor or lector at a university or non-profit research institute in the Netherlands, another EU country or the UK. Not open to people with US nationality or a US residence permit, or who spent more than three months in the US for research or teaching in the past five years. Recipients return to the Netherlands afterwards.
+  rule: check for Dutch nationals without US nationality or residence, from assistant professor up
   what: Grant for researchers at Dutch universities and research institutes to teach or do research at a US university.
   guide: visiting-fellowships
 [futurefoods-call-2026] FutureFoodS Call 2026 | FutureFoodS partnership (NWO for the Netherlands)
   stages early, mid, senior | size m (Up to €400,000 from NWO per project proposal) | duration Up to 3 years | funds time, postdoc, costs | topics health, sustainability | all fields | applicants required
-  dates (open): Pre-proposal 2027-01-13 13:00 CET; Full proposal 2027-06-30 13:00 CEST
+  dates (open): Pre-proposal 2027-01-13 13:00 CET (required to enter this round); Full proposal 2027-06-30 13:00 CEST
   who: Consortia of at least three partners from three participating countries, at least two of them EU member states or associated countries. The Dutch part needs a national main applicant at a Dutch research organisation, and a researcher can request NWO funding for one project only. Primary production and diet-related diseases are out of scope.
   role: an international consortium; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Transnational research on sustainable food systems in three topics: trusted and transparent food value chains; consumer agency and food environments for healthy, safe, and sustainable food practices; and new processing for sustainable and nutritious food.
@@ -605,23 +656,27 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early | size k25 (CHF 5,000) | funds prize | topics finance | departments EEF | applicants single
   dates (open): Deadline 2027-01-20
   who: Theses accepted by the PhD committee in 2026, in English, French, Spanish, or German.
+  rule: phd 2026-01-01..2026-12-31
   what: Yearly prize for a doctoral thesis on the economics of risk and insurance.
 [gerda-henkel-forced-migration-scholarships-2027] Gerda Henkel Foundation Special Programme Forced Migration: research scholarships 2027 | Gerda Henkel Stiftung
   stages early, mid | size k100 (€2,760 per month, plus family allowance and travel and material costs as needed) | duration 1 to 24 months | funds time, costs | topics global, inclusion | all fields | applicants single
   dates (open): Application 2027-04-29
   who: Postdocs whose PhD was awarded no more than eight years before applying, from disciplines including economics and the social sciences, of any nationality or location. No host institution is required. The scholarship is full-time and cannot be combined with a salary or pension.
+  rule: phd 2019-04-29..2027-04-29
   what: Individual postdoctoral scholarships for research on forced migration, such as displacement infrastructures, South-South (im)mobility, the agency of displaced people, gender, and state influence on displacement.
 [gratama-science-award-2028] Gratama Science Award 2028 | Gratama Stichting, via the Groninger Universiteitsfonds (GUF)
   stages early, mid | size k25 (€20,000 for the winner; €2,500 for each of the two other nominees) | funds prize | topics any | all fields | applicants single
   dates (expected): Nominations close expected 2028-02
   timing: The next Groningen round is for the 2028 award: faculties are invited around 1 November 2027, and nominations close on 28 February.
   who: UG researchers nominated by their faculty (one candidate per faculty), for research done within five years after the PhD. The nomination is made within seven years after the PhD, the candidate is no older than 40, and the nomination is written in Dutch.
+  rule: phd 2021-02-01.. est | work ug | check by faculty nomination, and up to the age of 40
   what: An incentive award for young researchers at Groningen and Leiden whose research is innovative, societally relevant and remarkable. Groningen candidates compete in even-numbered years.
   guide: ug-internal
 [gratama-stichting-2027] Gratama Foundation grants 2027 (via the Groninger Universiteitsfonds) | Gratama Stichting, administered by the Groninger Universiteitsfonds (GUF)
   stages early, mid, senior | size k25 (€5,000 to €25,000 per grant; total budget about €100,000) | funds costs, teaching | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-02-01; Deadline 2027-02-28 23:59 CET
   who: Projects at the University of Groningen; faculties are invited to apply. The faculty, research group or chair group signs a letter of support and contributes substantially, for example with staff hours. Personnel costs of current UG staff are not paid. Applications need a Dutch summary written for a general audience.
+  rule: work ug
   what: Small grants for UG projects in teaching, pioneering research, or a specific field of application that are socially relevant and do not qualify for fundamental research funding.
   guide: ug-internal
 [hagley-exploratory-belin-du-pont-grants-2027] Hagley Exploratory Research Grants and Henry Belin du Pont Research Grants 2027 | Hagley Museum and Library
@@ -635,6 +690,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: The 2027-2028 round is closed. The next round is expected to open in summer 2028, for the 2029-2030 fellowship year.
   who: Midcareer professionals who live in the Netherlands or one of eight other countries, can get a J-1 Research Scholar visa, and plan to continue their career at home. Applicants have expertise in health policy and propose a project that is relevant to both the United States and their own country. The fellowship cannot pay for a degree.
+  rule: check for health policy professionals in the Netherlands and eight other countries
   what: A year in the United States for comparative research on health care policy and practice, with a mentor and a leadership programme.
   guide: visiting-fellowships
 [hbs-chandler-international-visiting-scholar-2028] HBS Alfred D. Chandler Jr. International Visiting Scholar in Business History (2028 round) | Harvard Business School
@@ -642,6 +698,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-12
   timing: The most recent deadline was 15 December 2026; the next round has not been announced.
   who: Established scholars in business history based outside the United States.
+  rule: check for established business historians outside the United States
   what: A visit of two to six months to Harvard Business School for business historians based outside the United States.
   guide: visiting-fellowships
 [he-cl2-2027-democracy-07] Horizon Europe Cluster 2 2027: The role of private companies in democracy (HORIZON-CL2-2027-01-DEMOCRACY-07) | European Commission (Horizon Europe, Cluster 2: Culture, Creativity and Inclusive Society)
@@ -681,7 +738,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   guide: horizon-europe
 [he-cl2-2027-transfo-09-two-stage] Horizon Europe Cluster 2 2027: Improving socio-economic outcomes for persons with dementia and informal caregivers (HORIZON-CL2-2027-02-TRANSFO-09-two-stage) | European Commission (Horizon Europe, Cluster 2: Culture, Creativity and Inclusive Society)
   stages mid, senior | size xl (Around €3.2 million per project (topic budget €16 million)) | funds time, phd, postdoc, costs | topics health, work, inclusion | all fields | applicants required
-  dates (forthcoming): Opens 2027-03-02 (to be confirmed); First stage 2027-05-04 17:00 CEST (to be confirmed); Second stage 2027-09-30 17:00 CEST (to be confirmed)
+  dates (forthcoming): Opens 2027-03-02 (to be confirmed); First stage 2027-05-04 17:00 CEST (to be confirmed) (required to enter this round); Second stage 2027-09-30 17:00 CEST (to be confirmed)
   who: Consortium under the general Horizon Europe eligibility rules (General Annex B). Research and Innovation Action with lump-sum funding. First-stage proposals are evaluated blind.
   role: an international consortium; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Research and person-centred interventions to improve the social and economic situation of people with dementia and to reduce the burden on informal caregivers.
@@ -730,7 +787,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   guide: horizon-europe
 [horizon-cl2-2027-02-democracy-09] Horizon Europe Cluster 2 2027: Open topic on reinvigorating and shielding European democracy (HORIZON-CL2-2027-02-DEMOCRACY-09-two-stage) | European Commission (Horizon Europe, Cluster 2: Culture, Creativity and Inclusive Society)
   stages mid, senior | size xl (€2 to 3.7 million per project (about 6 projects)) | funds time, phd, postdoc, costs | topics inclusion | all fields | applicants required | partners from society required or asked for
-  dates (forthcoming): Opens 2027-03-02 (to be confirmed); Stage 1 proposal 2027-05-04 17:00 CEST (to be confirmed); Stage 2 proposal 2027-09-30 17:00 CEST (to be confirmed)
+  dates (forthcoming): Opens 2027-03-02 (to be confirmed); Stage 1 proposal 2027-05-04 17:00 CEST (to be confirmed) (required to enter this round); Stage 2 proposal 2027-09-30 17:00 CEST (to be confirmed)
   who: Research and Innovation Action with lump-sum funding under the standard Horizon Europe consortium rules. The consortium must include at least one public body with a policy-making role and at least one civil society organisation.
   role: an international consortium and partners from society; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Open topic for research on threats to democracy, trust in institutions, and fair and inclusive participation. The consortium chooses the question.
@@ -765,7 +822,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   guide: horizon-europe
 [horizon-cl4-2027-02-digital-emerging-52] Horizon Europe Cluster 4 2027: New approaches for Human/AI collaboration for the workforce of the future (HORIZON-CL4-2027-02-DIGITAL-EMERGING-52-two-stage) | European Commission (Horizon Europe, Cluster 4)
   stages mid, senior | size xl (€4 million to €6 million per project (lump sum); €30 million for about five projects) | duration Not stated | funds time, phd, postdoc, costs | topics digital, work | all fields | applicants required | partners from society required or asked for
-  dates (open): First stage 2027-02-02 17:00 CET; Second stage (by invitation) 2027-09-02 17:00 CEST
+  dates (open): First stage 2027-02-02 17:00 CET (required to enter this round); Second stage (by invitation) 2027-09-02 17:00 CEST
   who: Horizon Europe consortium of at least three independent organisations from three different EU or associated countries. Work starts at TRL 4-5 and reaches TRL 6, needs social sciences input and a business case, and the first stage is evaluated blind.
   role: an international consortium and partners from society; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Research and innovation on AI-based human-machine collaboration in advanced manufacturing: co-learning and knowledge capture, human-AI teamwork, and automation that adapts to individual workers, with attention to well-being, inclusion, up-skilling and careers.
@@ -786,7 +843,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   guide: horizon-europe
 [horizon-cl6-2027-01-circbio-02-two-stage] Horizon Europe Cluster 6 2027: Using the Circular Cities and Regions Initiative to strengthen urban manufacturing (HORIZON-CL6-2027-01-CIRCBIO-02-two-stage) | European Commission (Horizon Europe, Cluster 6)
   stages mid, senior | size xl (About €6 million per project (about 3 projects)) | funds time, phd, postdoc, costs | topics sustainability | all fields | applicants required | partners from society required or asked for
-  dates (forthcoming): Opens 2027-02-04 (to be confirmed); Stage 1 proposal 2027-04-08 17:00 CEST (to be confirmed); Stage 2 proposal 2027-09-16 17:00 CEST (to be confirmed)
+  dates (forthcoming): Opens 2027-02-04 (to be confirmed); Stage 1 proposal 2027-04-08 17:00 CEST (to be confirmed) (required to enter this round); Stage 2 proposal 2027-09-16 17:00 CEST (to be confirmed)
   who: Innovation Action under the standard Horizon Europe consortium rules. The topic requires a contribution from the social sciences and humanities.
   role: an international consortium and partners from society; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Innovation projects that help manufacturers in cities use fewer materials and adopt circular business practices, including digital tools that spread them.
@@ -843,7 +900,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
 [horizon-miss-2027-04-cit-ccri-04] Horizon Europe Cities Mission 2027: Advancing circular logistics solutions in cities (HORIZON-MISS-2027-04-CIT-CCRI-04) | European Commission (Horizon Europe, Climate-Neutral and Smart Cities Mission)
   stages mid, senior | size xl (€7.5 million per project; €22.5 million for about 3 projects) | funds time, phd, postdoc, costs | topics sustainability | all fields | applicants required | partners from society required or asked for
   dates (forthcoming): Opens 2027-02-09 (to be confirmed); Proposal 2027-10-07 17:00 CEST (to be confirmed)
-  who: Innovation action with lump-sum funding. At least three cities from three different EU member states or associated countries must take part as beneficiaries, and at least one must be one of the 112 cities of the EU Cities Mission. Organisations controlled from China cannot take part. Projects run pilots in at least two urban environments and must cooperate ...
+  who: Innovation action with lump-sum funding. At least three cities from three different EU member states or associated countries must take part as beneficiaries, and at least one must be one of the 112 cities of the EU Cities Mission. Organisations controlled from China cannot take part. Projects run pilots in at least two urban environments and must cooperate with the Cities Mission Platform, CIVITAS and the Circular Cities and Regions Initiative.
   role: an international consortium and partners from society; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Innovation actions that pilot circular urban logistics, such as reusable packaging and loading units, digital tracking tools and reverse logistics, in real settings in at least two cities.
   guide: horizon-europe
@@ -872,6 +929,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid | size k100 (€3,600 a month plus benefits (experienced researchers); €3,000 a month (postdocs)) | duration 6 to 18 months (experienced researchers); 6 to 24 ... | funds time, costs, mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-03-15
   who: Experienced researchers: doctorate within the last twelve years, substantial publications and a role such as assistant professor. Postdocs: doctorate within four years. No more than 90 days in Germany in the 18 months before applying; German nationals are generally not eligible.
+  rule: phd 2015-03-15.. est | check for a stay in Germany; not for German nationals or people who lived there recently
   what: Fellowship for researchers based outside Germany to carry out their own project with a host at a German research institution.
   guide: visiting-fellowships
 [hwk-fellowships-2027] HWK Fellowships (2027 call) | Hanse-Wissenschaftskolleg (HWK), Delmenhorst
@@ -885,6 +943,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: Round 9 closed on 28 February 2026 and runs until a final workshop in the fourth quarter of 2028; no round 10 has been announced.
   who: Research teams based anywhere in the world; teams with members from different regions are encouraged. Every team member must hold an IAAER individual or university membership for the whole grant, and teams from IAAER University Members get preference.
+  rule: check every team member has an IAAER membership
   role: one main applicant; others can join as co-applicants
   what: Research grants for projects that give objective, evidence-based input to the IASB's decisions on any active IASB project. Funded teams present interim and final findings at workshops with IASB members and staff, most of them hosted by the IASB in London.
   guide: society-grants
@@ -914,6 +973,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: The third round closed on 20 November 2026 at 9:00 CEST, with decisions expected in the week of 18 January 2027; no fourth round has been announced.
   who: A principal investigator at any university worldwide who is a member of, or has applied to, the IGL Research Network. Lessons must apply to the US or other OECD countries. At least 2 of the grants are reserved for junior or early-career researchers.
+  rule: check membership of the IGL Research Network
   what: Small grants for pilot studies, intervention design, feasibility checks, partnership building, and data work that could lead to a randomised controlled trial on science, innovation, or productivity. Trials that are already designed or running are not funded.
   guide: society-grants
 [iia-aramco-dissertation-scholarship-2027] Aramco Internal Audit Dissertation Scholarship 2027 | Internal Audit Foundation (The IIA)
@@ -931,6 +991,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k25 (€10,000 per grant) | funds costs | topics finance | departments EEF | applicants optional
   dates (open): Proposal 2027-01-29
   who: Researchers affiliated with European universities; junior researchers are especially encouraged. Papers already presented at the AFA, EFA or WFA meetings are not eligible.
+  rule: check a European university
   role: one main applicant; others can join as co-applicants
   what: Grants for early-stage academic research on quantitative investing that can be applied in asset management, preferably on European issues or with European data.
 [interreg-north-sea-call-6] Interreg North Sea Call 6: Take it UP! | Interreg North Sea programme (ERDF)
@@ -952,23 +1013,27 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Application expected 2027-12
   timing: The 2027 round was open from 30 November to 22 December 2026; IPSERA has not announced the 2028 round.
   who: PhD students and postdocs who graduated up to one year before the conference and who hold or renew IPSERA membership. Selection is on need and merit: little other funding, coming from a country or university under-represented in IPSERA, no earlier bursary, a competitive paper, and a current purchasing and supply management topic.
+  rule: phd 2027-04-01.. est | check IPSERA membership
   what: Bursaries that help PhD students and recent PhDs attend the annual IPSERA conference on purchasing and supply management.
 [isms-dissertation-proposal-2027] ISMS Doctoral Dissertation Proposal Competition 2027 | INFORMS Society for Marketing Science (ISMS)
   stages phd | size other (Not stated on the ISMS page) | funds prize | topics any | departments MKT | applicants single
   dates (expected): no date known
   timing: Held each year; the committee must approve the proposal by 30 September and winners are expected by 31 December.
-  who: ISMS student members in a PhD programme in business or marketing at an accredited university. The student or the advisor must have been a dues-paying ISMS member for at least two years. The proposal must be approved by 30 September, the dissertation must not be finished by 31 December of the competition year, and it must not have won an ISMS dissertation ...
+  who: ISMS student members in a PhD programme in business or marketing at an accredited university. The student or the advisor must have been a dues-paying ISMS member for at least two years. The proposal must be approved by 30 September, the dissertation must not be finished by 31 December of the competition year, and it must not have won an ISMS dissertation award or grant before.
+  rule: check ISMS student membership; you or your advisor have been a member for two years
   what: Annual competition, ranked by an expert committee, for the best doctoral dissertation proposals on important topics in marketing science.
 [isms-early-stage-research-grants-2027] ISMS Doctoral Dissertation Early Stage Research Grants 2027 | INFORMS Society for Marketing Science (ISMS)
   stages phd | size other (Not stated on the ISMS page) | funds postdoc, costs | topics any | departments MKT | applicants single
   dates (expected): no date known
   timing: Awarded each year; winners are expected to be announced by 31 December.
   who: ISMS student members in a PhD programme in business or marketing who show financial need, with preference for students whose university or advisor cannot pay for data or assistants. The student or the advisor must have been a dues-paying ISMS member for at least two years, and the dissertation must not be finished by 31 December of the grant year.
+  rule: check ISMS student membership; you or your advisor have been a member for two years
   what: Need-based grants that help doctoral students in marketing science pay for data, software, cloud computing, experiments, or research assistants.
 [isrf-early-career-fellowship-ecf9-2027] ISRF Early Career Fellowship Competition 9 (ECF9) | Independent Social Research Foundation (ISRF)
   stages early, mid | size k100 (Up to €83,000 (UK-based applicants up to £70,000)) | duration Up to 12 months of full relief from teaching and ... | funds time, costs | topics any | disciplines Economics, Management, Psychology | applicants optional
   dates (open): Application 2027-01-29 17:00 GMT
-  who: Scholars at a home institution in Europe (including the UK), within 10 years of the PhD award; career breaks may be considered. No nationality requirement. Two researchers can apply together for one budget, or send separate, linked applications. Independent scholars can apply but need a host institution. All social science disciplines and interdisciplinary ...
+  who: Scholars at a home institution in Europe (including the UK), within 10 years of the PhD award; career breaks may be considered. No nationality requirement. Two researchers can apply together for one budget, or send separate, linked applications. Independent scholars can apply but need a host institution. All social science disciplines and interdisciplinary fields; humanities applications are also welcome.
+  rule: phd 2017-01-29..2027-01-29 ext
   role: one main applicant; others can join as co-applicants
   what: A year of research time for early-career social scientists in Europe, through buy-out of teaching and administration, for original work that breaks with existing explanatory frameworks.
 [john-templeton-foundation-ofi-2027] John Templeton Foundation Online Funding Inquiry 2027 | John Templeton Foundation
@@ -976,13 +1041,15 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Online Funding Inquiry expected 2027-07
   timing: The foundation announces its 2027 dates in the new year. The 2026 inquiry deadline was 15 July 2026, and full proposals were due on 4 December 2026.
   who: Charitable organisations, such as universities, inside and outside the United States. Individuals and companies should not apply themselves. A short Online Funding Inquiry comes first, and the foundation then invites full proposals.
+  rule: check an organisation such as your university applies
   role: one main applicant; others can join as co-applicants
   what: Grants for research and public engagement in the foundation's funding areas. One area, Individual Freedom and Free Markets, supports research on markets, competition, and entrepreneurship in the tradition of classical liberal political economy.
 [jpal-digifi-africa-rfp] J-PAL Digital Identification and Finance Initiative in Africa (DigiFI Africa): request for proposals | J-PAL (Abdul Latif Jameel Poverty Action Lab)
   stages phd, early, mid, senior | size m (Policy outreach grants up to $10,000; pilot studies up to $75,000; full-scale randomised evaluations up to ...) | funds costs | topics global, finance, inclusion, digital | disciplines Economics | applicants optional
   dates (rolling): no date known
   timing: Proposals are accepted on a rolling basis and reviewed every few weeks.
-  who: J-PAL affiliates, J-PAL postdocs and J-PAL invited researchers can apply for every type of funding. African scholars with a PhD can start with a pilot grant, whether they work in sub-Saharan Africa or went to high school in Africa and now work at a university elsewhere. PhD students need a J-PAL affiliate or J-PAL Africa invited researcher on their thesis ...
+  who: J-PAL affiliates, J-PAL postdocs and J-PAL invited researchers can apply for every type of funding. African scholars with a PhD can start with a pilot grant, whether they work in sub-Saharan Africa or went to high school in Africa and now work at a university elsewhere. PhD students need a J-PAL affiliate or J-PAL Africa invited researcher on their thesis committee.
+  rule: check J-PAL affiliates and invited researchers, or African scholars
   role: one main applicant; others can join as co-applicants
   what: Research on digital identification and digital payments for governance, public services and financial inclusion in sub-Saharan Africa: pilot studies, full-scale randomised evaluations and policy outreach.
 [jpal-ifii-rfp] J-PAL Southeast Asia Inclusive Financial Innovation Initiative (IFII): request for proposals | J-PAL (Abdul Latif Jameel Poverty Action Lab)
@@ -990,25 +1057,29 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Rolling review: an expression of interest first, answered within about three weeks, then a full proposal, decided within six to eight weeks.
   who: J-PAL affiliates, J-PAL postdocs, IFII invited researchers, and PhD students advised by a J-PAL affiliate or IFII invited researcher. Proposals may include collaborators outside this network. All research takes place in Indonesia, and every project includes an Indonesian local researcher.
+  rule: check J-PAL affiliates and invited researchers
   role: one main applicant; others can join as co-applicants
   what: Research on digital financial services for financial inclusion in Indonesia: government-to-person transfers, digital finance and e-commerce for development, and women's digital financial inclusion.
 [jts-grant-writing-fund] JTS Grant Writing Fund | Jantina Tammes School of Digital Society, Technology and AI (UG)
   stages early, mid, senior | size k25 (Up to €10,000 to hire a professional grant writer) | funds costs | topics digital | all fields | applicants single
   dates (rolling): no date known
   timing: Apply at any time with a one-page summary of the proposal to jtschool@rug.nl; JTS reviews applications once a month.
-  who: Tenure-track or tenured academic staff of the UG who will be the PI, with a focus on early-career researchers (PhD in the last 10 years). The proposal is a full proposal or a resubmission (no pre-proposals) for a collaborative grant with a research budget of at least €1 million, such as Horizon Europe Pillar 2, MSCA, NWO or NWA, or ERC Synergy, with ...
+  who: Tenure-track or tenured academic staff of the UG who will be the PI, with a focus on early-career researchers (PhD in the last 10 years). The proposal is a full proposal or a resubmission (no pre-proposals) for a collaborative grant with a research budget of at least €1 million, such as Horizon Europe Pillar 2, MSCA, NWO or NWA, or ERC Synergy, with partners from several disciplines.
+  rule: work ug | contract permanent | check for a collaborative grant with a budget of at least €1 million
   what: Pays for a professional grant writer for a large interdisciplinary proposal on AI, digital society or technology.
   guide: ug-internal
 [jts-grassroots-grants-2027] JTS Grassroots Grants, January 2027 round | Jantina Tammes School of Digital Society, Technology and AI (UG)
   stages phd, early, mid, senior | size k5 (€2,000, or exceptionally up to €4,000) | duration Within 6 months after approval | funds costs, events, teaching | topics digital | all fields | applicants single
   dates (open): Deadline 2027-01-31
   who: Individual researchers, staff members and PhD candidates of the University of Groningen, once per calendar year. The activity is interdisciplinary, fits the School's theme and objectives, and takes place within six months after approval.
+  rule: work ug
   what: Small grants for UG researchers, staff and PhD candidates to organise interdisciplinary activities in education, research or impact on digital society, technology and AI.
   guide: ug-internal
 [khmw-bate-interdisciplinariteit-2027] KHMW Bate Interdisciplinariteit 2027 | KHMW (Royal Holland Society of Sciences and Humanities), funded by the Dr. Elizabeth Schram-Mulley Stichting
   stages phd, early | size k25 (Up to €25,000) | funds costs | topics any | all fields | applicants single
   dates (open): Deadline 2027-01-31
   who: PhD candidates, postdocs and assistant professors employed at a Dutch research institution. Apply in Dutch or English with a CV and publication list via the KHMW form.
+  rule: work nl | check for PhD candidates, postdocs and assistant professors
   what: Research grant for early-career researchers whose project bridges the humanities, natural sciences and social sciences.
   guide: dutch-foundations
 [khmw-dirk-jacob-veegens-prijs-2028] Dirk Jacob Veegens Prijs 2028 | KHMW (Royal Holland Society of Sciences and Humanities), funded by the Stichting Fonds voor de Geld- en Effectenhandel
@@ -1016,18 +1087,21 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Nominations open expected 2027-11
   timing: The prize is awarded every two years. KHMW publishes the 2028 conditions and opens nominations in November 2027.
   who: Researchers whose results were published at most two years before the award year. The research was done at a Dutch teaching or research institution. By nomination.
+  rule: check by nomination
   what: Prize for original research on the economic, political, or social history of the Netherlands that helps to understand the present.
   guide: dutch-foundations
 [khmw-folstar-andre-bate-2027] KHMW Folstar-André Bate 2027 | KHMW (Royal Holland Society of Sciences and Humanities), from the Folstar-André Fonds
   stages phd, early | size k25 (€25,000) | funds costs | topics sustainability | all fields | applicants single
   dates (open): Deadline 2027-01-31
   who: PhD candidates, postdocs, and assistant professors employed at a Dutch research institution. Young entrepreneurs in the Netherlands can apply with a societal initiative.
+  rule: work nl | check for PhD candidates, postdocs and assistant professors
   what: Grant for research or a societal initiative that contributes to a sustainable world food supply, for example through better processes, less waste, or plant-based proteins.
   guide: dutch-foundations
 [khmw-keetje-hodshon-proefschriftprijs-2027] KHMW Keetje Hodshon Proefschriftprijs voor de Sociale wetenschappen 2027 (behavioural sciences) | KHMW (Royal Holland Society of Sciences and Humanities)
   stages early | size k25 (€10,000) | funds prize | topics any | disciplines Psychology | applicants single
   dates (open): Nominations close 2027-01-15
   who: Researchers who obtained their PhD between 1 January 2023 and 31 December 2026, for research done at a Dutch institution. Nominated by at least two professors at Dutch universities or other experts, with CV, publication list and the dissertation.
+  rule: phd 2023-01-01..2026-12-31 | check nominated by at least two professors or experts, for a thesis from a Dutch institution
   what: Annual dissertation prize in the social sciences; the 2027 round is for behavioural sciences (psychology and educational sciences).
   guide: dutch-foundations
 [khmw-mercator-sapiens-stimulus-2028] Mercator Sapiens Stimulus (next round) | KHMW (Royal Holland Society of Sciences and Humanities), funded by the Stichting Hartwig Foundation
@@ -1035,18 +1109,21 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Nominations close expected 2027-09
   timing: The 2027 round took nominations from August to 30 September 2026, with the award on 12 February 2027; the next round is not announced yet.
   who: Talented mid-career researchers with a permanent appointment at a Dutch university or research institute. Nominations only by scientific and societal members of KHMW and by rectors of Dutch universities (at most four each), with a letter of at most 500 words and a CV.
+  rule: work nl | contract permanent | check nominated by a KHMW member or a rector
   what: A €1 million stimulus for a brilliant mid-career researcher in the Netherlands to pursue one intriguing and important scientific question.
   guide: dutch-foundations
 [khmw-proefschriftprijs-interdisciplinariteit-2027] KHMW Proefschriftprijs Interdisciplinariteit 2027 | KHMW (Royal Holland Society of Sciences and Humanities), funded by the Dr. Elizabeth Schram-Mulley Stichting
   stages early | size k25 (€10,000, to be spent on research) | funds prize | topics any | all fields | applicants single
   dates (open): Nominations close 2027-01-15
   who: Researchers who obtained their PhD between 1 September 2025 and 31 August 2026, for research done at a Dutch institution. Nominated by at least two professors at Dutch universities or other experts. Work across related fields, or using a common auxiliary method from another discipline, counts as too narrow.
+  rule: phd 2025-09-01..2026-08-31 | check nominated by at least two professors or experts, for a thesis from a Dutch institution
   what: Annual prize for a dissertation that bridges the classic humanities, natural sciences and social sciences.
   guide: dutch-foundations
 [khmw-stimulus-mens-en-organisatie-2027] KHMW Stimulus Mens en Organisatie in een veranderende samenleving 2027: Overvragen we mensen én organisaties? | KHMW (Royal Holland Society of Sciences and Humanities), funded by Stichting De Quay Rutten
   stages mid, senior | size m (€400,000 for one project) | duration Funds must be spent within three years | funds time, postdoc, costs, mobility, events | topics work, health | departments OB | applicants required | partners from society required or asked for
   dates (open): Proposal 2027-01-15
   who: Academic team led by an experienced researcher at a Dutch university, working with partners from professional practice; junior researchers in the team are preferred. Proposal of at most 1,000 words in Dutch or English, sent through the KHMW form.
+  rule: work nl
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: One collaborative project on how people function in companies and public organisations. The 2027 theme is the tension between goal-driven, effective organisations and employee well-being, including mental health, social safety and leadership.
   guide: dutch-foundations
@@ -1054,6 +1131,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early | size k25 (€10,000) | funds prize | topics any | disciplines Economics | applicants single
   dates (open): Nominations close 2027-01-15
   who: Researchers who obtained their PhD between 1 January 2024 and 31 December 2026, for research done at a Dutch institution. Nominated by at least two professors at Dutch universities or other experts.
+  rule: phd 2024-01-01..2026-12-31 | check nominated by at least two professors or experts, for a thesis from a Dutch institution
   what: Prize, awarded every three years, for an original dissertation in social geography and regional economics.
   guide: dutch-foundations
 [kic-offshore-wind-circularity-2027] KIC Circularity of materials, components and structures in offshore wind | NWO (Knowledge and Innovation Covenant)
@@ -1067,36 +1145,42 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early | size k25 (€15,000 and a work of art) | funds prize | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-04-01; Nominations close 2027-07-01
   who: Researchers in the Kingdom of the Netherlands who obtained their PhD three to seven years ago (an extension arrangement applies) and are not associate or full professors. Candidates are nominated by members of KNAW or The Young Academy, full professors at a Dutch university, or directors of research institutes.
+  rule: phd 2020-01-01..2024-07-01 est ext | work nl | check by nomination, and not for associate or full professors
   what: A €15,000 prize for early-career researchers who have made valuable and innovative contributions to research, education, impact, or leadership.
   guide: knaw
 [knaw-early-career-partnerships-2027] KNAW Early Career Partnerships 2027 | KNAW (Royal Netherlands Academy of Arts and Sciences)
   stages early, mid | size k25 (Up to €10,000 for an interdisciplinary meeting; at most 10 awards a year) | funds events | topics any | all fields | applicants single
   dates (open): Deadline 2027-02-01
   who: PhD obtained 3 to 7 years before 2027 (an extension arrangement applies) and an appointment at a university or research institute in the Kingdom of the Netherlands. Apply with a CV (up to 3 pages) and a description of the meeting (up to 1,500 words).
+  rule: phd 2020-01-01..2024-01-01 est ext | work nl
   what: €10,000 for early-career researchers to organise an interdisciplinary scientific meeting.
   guide: knaw
 [knaw-hendrik-muller-prize-2027] Dr. Hendrik Muller Prize 2027 | KNAW (Royal Netherlands Academy of Arts and Sciences), funded by Dr. Hendrik Muller's Vaderlandsch Fonds
   stages mid | size k25 (€25,000 for a research project of the winner's choice) | funds prize | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-03-15; Nominations close 2027-05-18
   who: PhD obtained no more than 15 years before the nomination year (KNAW extends this for leave and similar reasons) and an appointment at a Dutch university or research institute. Nominations come from university executive boards and faculty deans (up to two each), directors of research institutes, and members of KNAW and its councils.
+  rule: phd 2012-01-01.. ext | work nl | check by nomination only
   what: A €25,000 prize, awarded every other year, for a mid-career researcher in the Netherlands who has made an outstanding contribution to the humanities or social sciences.
   guide: knaw
 [knaw-instituut-gak-award-2027] Instituut Gak-KNAW Award 2027 | KNAW (Royal Netherlands Academy of Arts and Sciences) with Instituut Gak
   stages phd, early | size m (A three-year postdoc appointment at a KNAW institute (salary scale 11, at most step 6)) | duration 3 years | funds time | topics work | all fields | applicants single
-  dates (open): Synopsis 2027-01-11; Full proposal (by invitation) 2027-03-04
+  dates (open): Synopsis 2027-01-11 (required to enter this round); Full proposal (by invitation) 2027-03-04
   who: PhD obtained no more than five years ago, or expected by April 2027. Proposals are written in Dutch, and the full proposal needs an embedding guarantee from the host institute: the Huygens Institute, the International Institute of Social History, or the Netherlands Interdisciplinary Demographic Institute.
+  rule: phd 2022-01-11..2027-04-30 est | check hosted by the Huygens Institute, IISH or NIDI, with a proposal in Dutch
   what: A three-year postdoc position at a KNAW institute for research on the labour market and social security in the Netherlands.
   guide: knaw
 [knaw-trailblazers-fund-2027] KNAW Trailblazers Fund 2027 | KNAW (Royal Netherlands Academy of Arts and Sciences)
   stages phd, early | size k25 (€3,000 to €5,000 for PhD candidates (at most 4 grants a year); €5,000 to €10,000 for postdocs and assistant ...) | funds mobility, events | topics inclusion | all fields | applicants single
   dates (forthcoming): Opens 2027-02-12
   who: First-generation academics (neither parent holds a university degree, or a refugee background) at a university or research institute in the Kingdom of the Netherlands: PhD candidates in the final 2 years of their PhD, postdocs who have held their position for at most 3 years (extension applies), and assistant professors without a permanent position.
+  rule: work nl | check for first-generation academics without a permanent post
   what: Grants for early-career first-generation academics, for activities that advance their research career.
   guide: knaw
 [knaw-van-der-gaag-grant-2027] KNAW Van der Gaag Grant 2027 | KNAW (Royal Netherlands Academy of Arts and Sciences), KNAW Fund for Behavioural Research
   stages phd, early | size k25 (Up to €10,000) | duration A research project or working visit abroad of 1 ... | funds mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-09-01
   who: PhD candidates, or researchers who obtained their PhD no more than four years ago, studying the biological, psychological or social determinants of human behaviour in the Netherlands.
+  rule: phd 2023-09-01.. est
   what: Up to €10,000 for a research project or working visit abroad by a young behavioural researcher.
   guide: knaw
 [lorentz-center-workshops] Lorentz Center Workshops (general application rounds) | Lorentz Center, Leiden
@@ -1110,25 +1194,28 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages mid, senior | size xl (Set per researcher and month in the call text; €51.32 million in total) | duration 24 to 36 months with EU funding, plus 24 months ... | funds postdoc, costs, mobility | topics any | all fields | applicants single
   dates (open): Deadline 2027-04-06 17:00 CEST
   who: An organisation applies with a recruitment programme for researchers with a PhD. Selection is open, based on merit, and uses international peer review. The organisation pays the researchers itself during the second phase.
+  rule: check an organisation applies, not a researcher
   what: EU co-funding for an institution's own programme to recruit postdoctoral researchers and offer them a longer career perspective, in any discipline.
   guide: msca
 [msca-cofund-2027] MSCA COFUND 2027 (HORIZON-MSCA-2027-COFUND-01-01) | European Commission, Marie Skłodowska-Curie Actions
   stages mid, senior | size xl (COFUND allowance of €3,500 per researcher-month for doctoral programmes; at most €10 million per beneficiary ...) | duration Up to 60 months | funds phd, costs, mobility | topics any | all fields | applicants single
   dates (open): Deadline 2027-04-06 17:00 CEST
-  who: A single organisation in an EU member state or associated country that runs or funds a doctoral programme. It must recruit at least three doctoral candidates and secure the rest of the funding. Candidates must not have lived or worked in the country of the recruiting organisation for more than 12 months in the 36 months before the programme's own call ...
+  who: A single organisation in an EU member state or associated country that runs or funds a doctoral programme. It must recruit at least three doctoral candidates and secure the rest of the funding. Candidates must not have lived or worked in the country of the recruiting organisation for more than 12 months in the 36 months before the programme's own call closes.
+  rule: check an organisation applies, not a researcher
   what: EU co-funding for doctoral programmes that recruit candidates internationally and offer structured training. The 2027 call covers doctoral programmes only.
   guide: msca
 [msca-dn-2027] MSCA Doctoral Networks 2027 (HORIZON-MSCA-2027-DN-01-01) | European Commission, Marie Skłodowska-Curie Actions
   stages mid, senior | size xl (Per candidate per month: living allowance €4,250 (adjusted per country), mobility allowance €710 and, where ...) | duration Up to 48 months (60 months for Joint Doctorates) | funds phd, costs, mobility, events | topics any | all fields | applicants required | partners from society required or asked for
   dates (forthcoming): Opens 2027-05-26 (to be confirmed); Deadline 2027-11-23 17:00 CET (to be confirmed)
-  who: Consortium of at least three independent organisations from three different EU member states or associated countries, at least one of them in a member state. An institution that awards doctoral degrees must take part. Every beneficiary recruits at least one doctoral candidate, with at most 540 person-months per network. Organisations from third countries ...
+  who: Consortium of at least three independent organisations from three different EU member states or associated countries, at least one of them in a member state. An institution that awards doctoral degrees must take part. Every beneficiary recruits at least one doctoral candidate, with at most 540 person-months per network. Organisations from third countries may take part. A proposal that scored below 80% in the previous call cannot be resubmitted the next year.
   role: an international consortium and partners from society; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: International networks of universities, companies and other organisations that jointly recruit and train doctoral candidates.
   guide: msca
 [msca-pf-2027] MSCA Postdoctoral Fellowships 2027 (HORIZON-MSCA-2027-PF-01-01) | European Commission, Marie Skłodowska-Curie Actions
   stages early, mid | size m (Per month: living allowance €6,350 (adjusted per country), mobility allowance €710 and, where it applies ...) | duration European Fellowships 12 to 24 months; Global ... | funds time, costs, mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-04-07 (to be confirmed); Deadline 2027-09-08 17:00 CEST (to be confirmed)
-  who: PhD defended by the call deadline and at most 8 years of full-time research experience since the PhD; career breaks and years outside research do not count. The researcher applies together with a host organisation and must not have lived or worked in the host country for more than 12 months in the 36 months before the deadline. Global Fellowships are for ...
+  who: PhD defended by the call deadline and at most 8 years of full-time research experience since the PhD; career breaks and years outside research do not count. The researcher applies together with a host organisation and must not have lived or worked in the host country for more than 12 months in the 36 months before the deadline. Global Fellowships are for nationals or long-term residents of EU member states or associated countries. A proposal with the same researcher and host that scored below 80% in the previous call cannot be resubmitted the next year.
+  rule: phd 2019-09-08..2027-09-08 ext | check the limit is eight years of research experience after the PhD; you have not lived in the host country for more than 12 months in the last three years
   what: Postdoctoral fellowships with international mobility, either to a host in Europe or outside Europe with a return phase.
   guide: msca
 [msca-se-2027] MSCA Staff Exchanges 2027 (HORIZON-MSCA-2027-SE-01-01) | European Commission, Marie Skłodowska-Curie Actions
@@ -1149,6 +1236,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: There is no deadline: MSI reviews pre-proposals of up to 1,200 words about every two to three months and replies within about two to three months.
   who: Faculty at academic institutions in the US and abroad. PhD students can submit if a faculty member is on the pre-proposal. The money cannot pay overhead, salaries, travel, conference fees, or tuition.
+  rule: check a faculty member is on the pre-proposal
   role: one main applicant; others can join as co-applicants
   what: Grants for the direct costs of academic research that fits MSI's research priorities. Applicants send a short pre-proposal and may then be invited to submit a full proposal; the last payment follows the final working paper.
 [netspar-international-comparative-research-grant-2027] Netspar International Comparative Research Grant 2027 | Netspar
@@ -1164,6 +1252,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: The 2026 round closed on 1 September 2026 at 12:00 CET; the next round has not been announced.
   who: PhD in a Netspar-relevant field obtained roughly three to eight years earlier, and employment at a Dutch university or knowledge institute.
+  rule: phd 2019-01-01..2024-12-31 est | work nl
   what: Part-time research funding for researchers a few years after the PhD who work on pensions, ageing and retirement.
   guide: dutch-foundations
 [netspar-theme-grants-2027] Netspar Theme Grants 2027 | Netspar (co-funded by Instituut Gak)
@@ -1190,24 +1279,28 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages mid, senior | size k100 (Personal stipend, or a Dutch University Grant paid to the institution; workshop budget of €20,000) | duration Five months, full time | funds time, mobility, events | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-01-15; Nominations close 2027-03-15 12:00 CET
   who: By nomination only, by leading figures in the Dutch academic community, such as rectors, deans, and the boards of KNAW, NWO, and TNO. Nominees have an excellent record and good English.
+  rule: check by nomination only
   what: One fellowship a year for a leading researcher who combines the social sciences or humanities with the natural or technological sciences, including a workshop at the Lorentz Center in Leiden.
   guide: knaw
 [nias-fellowship-2028-2029] NIAS Fellowship 2028-2029 (individual fellowships) | NIAS-KNAW (Netherlands Institute for Advanced Study)
   stages early, mid, senior | size k100 (Residential fellowship with office and facilities. Fellows at Dutch institutions: a Dutch University Grant of ...) | duration Five or ten months, full time | funds time, mobility | topics any | all fields | applicants single
   dates (forthcoming): Opens 2027-01-15; Deadline 2027-03-15 12:00 CET
   who: At least three years of research experience after the PhD; projects broadly in the humanities and/or social sciences. Part of the places are reserved for scholars based in the Netherlands, who should discuss the terms with their university first. Fellows are at NIAS four days a week.
+  rule: phd ..2024-03-15
   what: Residential fellowship at NIAS in Amsterdam to work on one's own project in an international, interdisciplinary community.
   guide: knaw
 [nias-instituut-gak-fellowship-2027-2028] NIAS Instituut Gak Fellowship 2027-2028 | NIAS-KNAW with Instituut Gak
   stages early, mid | size k100 (Stipend, or a grant to the home institution for Dutch-based researchers; office and subsidised housing or ...) | duration Five months, full time | funds time, mobility | topics work, inclusion | all fields | applicants single
   dates (open): Deadline 2027-01-04 12:00 CET
   who: PhD obtained 3 to 10 years before the closing date and a contract at a Dutch or Flemish university or research institute. Up to two fellowships a year.
+  rule: phd 2017-01-04..2024-01-04 | check a contract at a Dutch or Flemish university or institute
   what: Five-month residential fellowship at NIAS in Amsterdam for research on social security or labour market policy.
   guide: knaw
 [nias-theme-group-fellowships-2028-2029] NIAS Theme Group Fellowships 2028-2029 | NIAS-KNAW (Netherlands Institute for Advanced Study)
   stages early, mid, senior | size k100 (Personal stipend for each member, or a Dutch University Grant paid to the institution of members in the ...) | duration Five months, full time | funds time, mobility | topics any | all fields | applicants required
   dates (forthcoming): Opens 2027-01-15; Deadline 2027-03-15 12:00 CET
   who: Every member has at least three years of research experience after the PhD when the call closes. The project falls broadly within the humanities or social sciences. Each member submits an application, and nobody can also apply for an individual NIAS fellowship in the same call.
+  rule: phd ..2024-03-15
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Two to four researchers stay at NIAS in Amsterdam together for five months to work on one shared project.
   guide: knaw
@@ -1215,6 +1308,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k100 (Personal stipend, or a Dutch University Grant paid to the institution for researchers at a Dutch university ...) | duration Five or ten months, full time at NIAS in Amsterdam | funds time, mobility | topics finance | departments EEF | applicants single
   dates (forthcoming): Opens 2027-01-15; Deadline 2027-03-15 12:00 CET
   who: At least three years of professional experience after the PhD by the closing date; any nationality. Mainly for established mid- to late-career researchers and policymakers, but exceptionally talented early-career researchers are encouraged. Fellows are at NIAS four days a week, including the Thursday seminar, and need good English.
+  rule: phd ..2024-03-15
   what: One residential fellowship a year at NIAS in Amsterdam for research in applied monetary economics, macroeconomics, macroeconomic policy, public finance or public finance policy.
   guide: knaw
 [nko-comenius-leadership-fellows-2028] NKO Comenius Leadership Fellows, higher education (2028 round) | Nationaal Kennisinstituut Onderwijs (NKO)
@@ -1222,6 +1316,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Letter of intent expected 2027-09
   timing: The 2027 round had a letter of intent deadline of 10 September 2026 and a full application deadline of 29 October 2026, 14:00 CET, according to the call text ...
   who: Education professionals at publicly funded Dutch higher education institutions with at least seven years of teaching experience and educational leadership; one application per institution, with a statement from the Executive Board.
+  rule: work nl | check at least seven years of teaching experience
   role: one main applicant; others can join as co-applicants
   what: Grant for educational leaders to drive an innovation across one or more faculties or a whole institution.
   guide: teaching
@@ -1229,6 +1324,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages mid, senior | size k100 (€90,000 to €100,000 per project (2027 round)) | duration 24 to 30 months (2027 round) | funds time, postdoc, costs, events, teaching | topics any | all fields | applicants optional
   dates (expected): Full application, 2027 round 2027-01-21 (invited stage); Letter of intent expected 2027-06
   who: Education professionals at publicly funded Dutch higher education institutions with at least five years of teaching experience; one application per faculty. A timely letter of intent is required.
+  rule: work nl | check at least five years of teaching experience
   role: one main applicant; others can join as co-applicants
   what: Grant for experienced lecturers to lead an educational innovation across a degree programme.
   guide: teaching
@@ -1237,6 +1333,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-11
   timing: The 2027 round closed on 12 November 2026 at 14:00 CET; the next round has not been announced.
   who: Education professionals at publicly funded Dutch higher education institutions with at least two years of teaching experience and direct contact with students in the course concerned.
+  rule: work nl | check at least two years of teaching experience
   role: one main applicant; others can join as co-applicants
   what: Grant for lecturers to try out a small-scale educational innovation, for example in their own course.
   guide: teaching
@@ -1245,6 +1342,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Nominations close expected 2027-10
   timing: Nominations for the 2027 round closed on 29 October 2026 at 14:00 CET. The next round is not announced.
   who: A main applicant with at most nine co-applicants who developed a new teaching initiative in the last six years. The team can include lecturers, directors, support staff, and others.
+  rule: work nl
   role: one main applicant; others can join as co-applicants
   what: The highest Dutch award for teaching innovation, for teams in vocational, higher professional, and university education.
   guide: teaching
@@ -1252,6 +1350,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages mid, senior | size k100 (€75,000 to €100,000 per project (2026 round)) | duration 24 to 30 months | funds time, postdoc, costs, events, teaching | topics any | all fields | applicants optional
   dates (expected): Full application, 2026 round 2027-01-26 (invited stage); Letter of intent expected 2027-12
   who: 2026 round: teaching staff at publicly funded higher education institutions in the Netherlands. The main applicant has at least five years of teaching experience. A letter of intent is required.
+  rule: work nl | check at least five years of teaching experience, and a letter of intent
   role: one main applicant; others can join as co-applicants
   what: Grant to bring a teaching innovation that has been shown to work to other programmes or institutions.
   guide: teaching
@@ -1259,6 +1358,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k100 (€30,000 to €35,000 per project) | duration 12 to 24 months | funds time, costs, events, teaching | topics any | all fields | applicants optional
   dates (open): Deadline 2027-03-02 14:00 CET
   who: Employed at a university, university of applied sciences or UMC with a contract of at least 0.5 FTE for the project period and at least one year of teaching experience. No award in SoTL 2023 or 2025. One submission per person across the 2027 higher education innovation rounds (Opschalingsbeurs 2026, SoTL 2026 and the Comenius rounds).
+  rule: work nl | check a contract of at least 0.5 FTE and a year of teaching experience
   role: one main applicant; others can join as co-applicants
   what: Grant for lecturers to study a problem in their own teaching with the help of the research literature, with protected time and support.
   guide: teaching
@@ -1273,6 +1373,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd, early | size k5 (€5,000 per grant) | funds costs | topics work | departments OB | applicants optional | partners from society required or asked for
   dates (open): Deadline 2027-02-19
   who: PhD researchers in work and organisational psychology and HRM-related fields with an actual or expected PhD date in 2026, 2027, or 2028, alone or as a duo. The proposal and the results are in Dutch; one member of a duo may not speak Dutch.
+  rule: phd 2026-01-01..2028-12-31 | check proposal and results in Dutch
   role: one main applicant; others can join as co-applicants
   what: Grant to turn the results of a dissertation on work and organisational psychology or HRM into something that organisations and workers can use, such as a tool, training, or film.
   guide: dutch-foundations
@@ -1331,22 +1432,26 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Applications are possible at any time; there are no intermediate deadlines.
   who: Researchers with a permanent or tenure-track post at a Dutch research organisation. For small requests, researchers with a temporary contract can apply too if it covers the whole project.
+  rule: work nl | check with a temporary contract you can only make small requests
   what: Access to the Dutch national computing systems for research with large data sets or heavy computation: the Snellius supercomputer, Spider and Grid, SURF Research Cloud, and the Dutch share of LUMI.
 [nwo-demonstrator-2027] Demonstrator 2027 | NWO (Dutch Research Council)
   stages early, mid, senior | size m (Up to €200,000 per project; €3 million in total) | duration Up to 18 months | funds time, postdoc, costs | topics any | all fields | applicants single
   dates (forthcoming): Application 2027-03-23 14:00 CET (to be confirmed)
   who: The 2027 conditions follow in the call text. In 2026: assistant, associate, and full professors, and researchers in comparable positions, with a permanent or tenure-track contract at a Dutch university, university of applied sciences, university medical centre, or listed research institute.
+  rule: work nl | contract permanent
   what: Grant to develop research results further towards a first working product or service, and then transfer the knowledge to a third party or bring it to the market yourself.
 [nwo-embassy-science-fellowship-2028] Embassy Science Fellowship (ESF-NL) (2028 round) | NWO and the Dutch Ministry of Foreign Affairs
   stages phd, early, mid, senior | size k100 (Up to €30,000 (2027 programme)) | duration 1 to 3 months | funds costs, mobility | topics global | all fields | applicants single
   dates (expected): Deadline expected 2027-09
   timing: The last round closed on 10 September 2026 at 14:00 CEST, for fellowships from 1 March 2027. NWO has not announced the next round.
   who: 2027 programme: researchers with a PhD at a Dutch university, university medical centre, or research institute, and professors (lectoren) and senior researchers at universities of applied sciences. The PhD date may still lie ahead if it is fixed and falls before the fellowship. One application per person.
+  rule: work nl
   what: Fellows work at a Dutch embassy or mission abroad and use their expertise for Dutch foreign policy and scientific cooperation.
 [nwo-enw-m-2026-2027] Open Competition Domain Science (ENW-M), round 2026-2027 | NWO Domain Science
   stages early, mid, senior | size l (€400,000 (M-1, M-1-Weave) or up to €800,000 (M-1X with investment, M-2 with one co-applicant)) | duration Up to 6 years | funds phd, postdoc, costs, events | topics digital | disciplines Mathematics, computing and engineering | applicants optional
   dates (rolling): Final closing date (earlier once 420 proposals are in) 2027-07-31 14:00 CEST
   who: Tenured or tenure-track assistant, associate or full professors at a Dutch university or other listed organisation. There is no faculty condition, so researchers in economics and business qualify if the research falls within the Domain Science disciplines. One ENW-M proposal per applicant every twelve months.
+  rule: work nl | contract permanent | check the research falls within the Domain Science disciplines
   role: one main applicant; others can join as co-applicants
   what: Curiosity-driven research in the exact and natural sciences, including mathematics and computer science. Proposals are assessed in packages in the order they arrive.
 [nwo-enw-xl-2027-2028] Open Competition Domain Science (ENW-XL), round 2027-2028 | NWO Domain Science
@@ -1360,6 +1465,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid | size k100 (Up to €50,000 (budget €4.2 million for package 27-1)) | duration Up to 1 year | funds time, postdoc, costs, events | topics digital | disciplines Mathematics, computing and engineering | applicants single
   dates (open): Proposal, package 27-1 2027-03-16 14:00
   who: Researchers who obtained their PhD no more than six years ago and hold a salaried appointment for the application period and the project. One application per round. Postdocs can request their own salary.
+  rule: phd 2021-03-16..2027-03-16 | work nl | check the research falls within the Domain Science disciplines, and you have a salaried post
   what: Small grants for innovative, high-risk ideas in the exact and natural sciences, including mathematics and computer science.
 [nwo-faculty-of-impact-2027] Faculty of Impact (2027 round) | NWO (Dutch Research Council)
   stages phd, early, mid, senior | size m (Up to €210,000 (2026 call): own salary for 0.8 to 1.0 FTE and at most €15,000 for materials) | duration 24 months | funds time, costs | topics any | all fields | applicants single
@@ -1371,16 +1477,18 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages mid, senior | size xl (€10 million to €22.75 million per consortium (call budget €159.25 million)) | duration 10 years | funds time, phd, postdoc, costs | topics any | all fields | applicants required
   dates (open): Request for assessment of a (foreign) organisation 2027-03-20; Proposal 2027-03-30 14:00 CET
   who: Only Executive Boards of Dutch universities submit, at most four proposals each. A coordinator (main applicant) and up to five other principal investigators (co-applicants) form the scientific leadership; the coordinator does the technical submission in ISAAC.
+  rule: work nl | check only university executive boards submit
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Ten-year funding for consortia of leading researchers from one or more disciplines who want to do world-class, long-term research together.
 [nwo-impact-explorer-2026] Impact Explorer 2026 | NWO (Dutch Research Council)
   stages early, mid, senior | size k100 (€20,000 to €35,000 per project (budget €1.45 million)) | duration Up to 12 months | funds time, costs, events | topics any | all fields | applicants single | partners from society required or asked for
   dates (rolling): Collection date 2027-02-02 14:00 CET; Collection date 2027-03-16 14:00 CET; Collection date 2027-05-04 14:00 CEST; Collection date 2027-06-15 14:00 CEST; Collection date 2027-08-10 14:00 CEST (to be confirmed); Final collection date and closing date 2027-10-05 14:00 CEST
-  who: Main applicants or co-applicants of a running project in the Open Competition (including the Open Technology Programme) or the Talent Programme of NWO or ZonMw, with a permanent or tenure-track appointment at a Dutch university or other listed organisation. The award decision is in and the final report is not yet approved. One proposal per running project ...
+  who: Main applicants or co-applicants of a running project in the Open Competition (including the Open Technology Programme) or the Talent Programme of NWO or ZonMw, with a permanent or tenure-track appointment at a Dutch university or other listed organisation. The award decision is in and the final report is not yet approved. One proposal per running project, with at least one Impact Partner, who cannot be an applicant or receive salary.
+  rule: work nl | contract permanent | check only with a running NWO or ZonMw Open Competition or Talent Programme project
   what: A small top-up for a running NWO or ZonMw Open Competition or Talent Programme project, to explore an unforeseen chance for societal impact with an Impact Partner.
 [nwo-kic-circular-ecosystems-2027] KIC Organising ecosystems for the circular economy: Learning and adaptive capacity for growth and upscaling (2027) | NWO (KIC 2024-2027)
   stages early, mid, senior | size xl (€1.4 million to €1.75 million per project; €7 million in total) | duration Up to 6 years | funds time, phd, postdoc, costs, events | topics sustainability | all fields | applicants required | partners from society required or asked for
-  dates (open): Declaration of intent (mandatory) 2027-03-23 14:00 CET; Full proposal 2027-06-08 14:00 CEST
+  dates (open): Declaration of intent (mandatory) 2027-03-23 14:00 CET (required to enter this round); Full proposal 2027-06-08 14:00 CEST
   who: A consortium of a main applicant, one or more co-applicants and at least two co-funders. Applicants have a permanent or tenure-track post at a Dutch university, university of applied sciences or other listed organisation. Co-funders pay at least 20% of the project budget, at least half of it from private sources.
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Research with public and private partners on how circular ecosystems learn, adapt and grow, and which conditions they need to scale up.
@@ -1395,15 +1503,15 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   guide: nwo-kic-sia
 [nwo-kic-human-capital-digital-innovation-workforce-productivity-2027] Human Capital – Human Potential: Digital innovation and workforce productivity | NWO
   stages early, mid, senior | size l (€750,000 to €1,000,000 per project; €7 million in total) | duration Up to 6 years | funds time, phd, postdoc, costs, events | topics digital, work | all fields | applicants required | partners from society required or asked for
-  dates (open): Matchmaking event (main applicant must attend) 2027-01-14 12:00 to 17:00; Full proposal 2027-05-18 14:00 CEST
+  dates (open): Matchmaking event (main applicant must attend) 2027-01-14 12:00 to 17:00 (required to enter this round); Full proposal 2027-05-18 14:00 CEST
   who: A consortium of a main applicant, co-applicants, at least two co-funders, and cooperation partners. At least one university of applied sciences must be main or co-applicant. Co-funders together contribute at least 20% of the total budget, at least half of it from private sources. The main applicant must attend the matchmaking event on 14 January 2027.
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Consortium research, developed with SMEs and societal organisations, on how AI and human-robot collaboration can improve work quality, workforce productivity and innovation capacity in Dutch SMEs.
   guide: nwo-kic-sia
 [nwo-kic-navigating-transitions-2027] KIC Navigating Transitions: New Monitoring, Evaluation and Learning practices for Mission-Driven System Change | NWO (KIC 2024-2027, Social Sciences and Humanities domain)
   stages early, mid, senior | size xl (€1.5 million to €2.3 million per project; €7 million in total) | duration Up to 6 years | funds time, phd, postdoc, costs, events | topics sustainability | all fields | applicants required | partners from society required or asked for
-  dates (open): Collaborative workshop 1 (mandatory) 2027-02-08; Collaborative workshop 2 (mandatory) 2027-03-09; Request for assessment of organisations 2027-05-27 14:00 CEST; Full proposal 2027-06-24 14:00 CEST
-  who: A consortium of a main applicant, a co-applicant and at least two co-funders. The main applicant has a permanent or tenure-track post at a Dutch university, university of applied sciences or other listed organisation. The main applicant, or a substitute, must attend both collaborative workshops. Co-funders pay at least 20% of the project budget, at least ...
+  dates (open): Collaborative workshop 1 (mandatory) 2027-02-08 (required to enter this round); Collaborative workshop 2 (mandatory) 2027-03-09; Request for assessment of organisations 2027-05-27 14:00 CEST; Full proposal 2027-06-24 14:00 CEST
+  who: A consortium of a main applicant, a co-applicant and at least two co-funders. The main applicant has a permanent or tenure-track post at a Dutch university, university of applied sciences or other listed organisation. The main applicant, or a substitute, must attend both collaborative workshops. Co-funders pay at least 20% of the project budget, at least half of it from private sources.
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Research with public and private partners on better monitoring, evaluation and learning in mission-driven transitions, producing new methods, indicators and tools.
   guide: nwo-kic-sia
@@ -1426,30 +1534,35 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Applications are possible at any time while budget lasts. The 2026 budget is almost used up, and NWO reopens the call in early January 2027.
   who: Project leaders and co-applicants of awarded NWO projects with a permanent or tenure-track post at a Dutch research organisation. The project ended at most five years ago, and the publisher has accepted the peer-reviewed manuscript without conditions.
+  rule: work nl | contract permanent | check only for books from an NWO project that ended at most five years ago
   what: Pays the publication fee for an open access academic book that results from an NWO project.
   guide: open-science
 [nwo-open-mind-2027] Open Mind 2027 | NWO Domain Applied and Engineering Sciences (AES)
   stages phd, early, mid, senior | size k100 (Up to €100,000 per project, including VAT (budget €1 million, at most 10 awards)) | duration Up to 1 year | funds postdoc, costs | topics digital, sustainability | all fields | applicants optional
   dates (open): Proposal 2027-03-09 14:00 CET
   who: Researchers at Dutch universities, university medical centres, KNAW and NWO institutes and some other listed institutes, including postdocs and PhD candidates with a master's degree. An applicant and at most one co-applicant can request funding for personnel and materials.
+  rule: work nl
   role: one main applicant; others can join as co-applicants
   what: High-risk, high-gain ideas that use technology development for lasting solutions to societal challenges, such as education, accessibility or environmental sustainability.
 [nwo-otp-2027] Open Technology Programme 2027 | NWO Domain Applied and Engineering Sciences
   stages early, mid, senior | size xl (Up to €950,000, or €1,050,000 if more than €150,000 is for investments; at least 10% co-funding) | duration 3 to 6 years | funds phd, postdoc, costs, events | topics any | disciplines Mathematics, computing and engineering | applicants optional | partners from society required or asked for
   dates (forthcoming): Opens 2027-01-12; Closes (or earlier once the maximum number of proposals is reached) 2027-12-10 14:00 CET
   who: Main applicant with a permanent or tenure-track contract at a Dutch university, UMC or other listed institute, plus up to three co-applicants. Co-funding of at least 10% of project costs is required.
+  rule: work nl | contract permanent | check co-funding of at least 10%
   role: one main applicant; others can join as co-applicants
   what: Free, application-oriented technical-scientific research with impact on people and society, done together with users from the public or private sector. The programme has no disciplinary boundaries.
 [nwo-rubicon-2027] NWO Rubicon 2027 | NWO (Dutch Research Council)
   stages phd, early | size m (€84,000 per 12 months full-time, adjusted by a country correction coefficient, plus €276 a month for research ...) | duration 12 to 24 months full-time (part-time from 0.75 ... | funds time, costs, mobility | topics any | all fields | applicants single
   dates (forthcoming): Deadline round 2027-1 2027-04-06 14:00 CEST; Deadline round 2027-2 2027-10-05 14:00 CEST
-  who: PhD from a Dutch university or other listed research organisation, obtained no more than one year before 1 April 2027 for round 2027-1, or nearly finished with the supervisor's written approval. The research takes place at one research organisation outside the Netherlands (exchanges between the European and Caribbean parts of the Kingdom are possible). One ...
+  who: PhD from a Dutch university or other listed research organisation, obtained no more than one year before 1 April 2027 for round 2027-1, or nearly finished with the supervisor's written approval. The research takes place at one research organisation outside the Netherlands (exchanges between the European and Caribbean parts of the Kingdom are possible). One Rubicon application per person.
+  rule: phd 2026-04-01..2027-12-31 | check for a stay outside the Netherlands after a PhD at a Dutch or listed institution
   what: Grant for researchers who recently obtained a PhD in the Netherlands to gain research experience at a research organisation abroad.
   guide: nwo-rubicon
 [nwo-ssh-open-competition-expand-2027] NWO SSH Open Competition Expand 2027 | NWO (Dutch Research Council)
   stages early, mid, senior | size l (€350,000 to €800,000 per project (2026 round)) | duration 1 to 6 years (2026 round) | funds time, phd, postdoc, costs, events | topics any | all fields | applicants optional
   dates (expected): Full proposal, 2026 round 2027-06-10 (invited stage); Pre-proposal expected 2027-11
   who: 2026 round: main applicant with a PhD and a permanent or tenure-track appointment at a Dutch research institution. Explore excludes anyone who already applied to the Open Competition in the same calendar year, so plan Explore and Expand applications together.
+  rule: work nl | contract permanent
   role: one main applicant; others can join as co-applicants
   what: Larger curiosity-driven research projects in the social sciences and humanities. Expand merges the former Open Competition M and L.
   guide: nwo-open-competition-ssh
@@ -1457,12 +1570,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k100 (Up to €50,000) | duration 6 to 24 months | funds time, postdoc, costs, events | topics any | all fields | applicants single
   dates (open): Round 1 2027-01-19 14:00 CET; Round 2 2027-04-06 14:00 CEST; Round 3 2027-09-14 14:00 CEST
   who: Single applicant with a PhD and a paid position at an eligible Dutch research organisation (no zero-hour contracts). No other proposal to the NWO/ZonMw Open Competition in the same calendar year and no running XS or Explore project. Co-funding is not allowed. Explore replaces the former Open Competition XS.
+  rule: work nl | check no other NWO or ZonMw Open Competition proposal in the same year
   what: Small curiosity-driven projects in the social sciences and humanities, with three rounds a year and distributed peer review.
   guide: nwo-open-competition-ssh
 [nwo-system-perspective-materials-2027] System Perspective on Materials for Strategic Autonomy in the Energy Transition | NWO (Dutch Research Council), Domain Science
   stages early, mid, senior | size xl (€3,343,000 for one funded proposal) | duration Up to 5 years | funds time, phd, postdoc, costs | topics sustainability, global | all fields | applicants required | partners from society required or asked for
-  dates (open): Collaborative workshop 2 (mandatory) 2027-01-12; Request for assessment of organisations 2027-03-16 14:00 CEST; Full proposal 2027-04-13 14:00 CEST
+  dates (open): Collaborative workshop 2 (mandatory) 2027-01-12 (required to enter this round); Request for assessment of organisations 2027-03-16 14:00 CEST; Full proposal 2027-04-13 14:00 CEST
   who: A main applicant, at least one co-applicant and at least one collaboration partner (co-funders optional). The main applicant, or a replacement, must have taken part in both collaborative workshops (24 November 2026 and 12 January 2027).
+  rule: check the main applicant took part in the workshop of 24 November 2026
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: One interdisciplinary consortium to build the scientific, technological and governance basis for a systems view of critical materials in the energy transition, including stocks, availability, circularity and international dependencies.
 [nwo-take-off-phase-1-wo-2027] Take-off phase 1: Feasibility studies WO (2027 call) | NWO (Dutch Research Council)
@@ -1470,31 +1585,36 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: The 2026 call took applications all year and closed on 10 December 2026. NWO has not published the 2027 call.
   who: 2026 call: researchers at Dutch universities, university medical centres, and research institutes recognised by NWO.
+  rule: work nl
   what: Grant to study whether a research result can become a commercial product, process, or service. All scientific fields can apply, including the social sciences.
 [nwo-ukb-leo-waaijers-open-science-award-2027] NWO UKB Leo Waaijers Open Science Award (2027 round) | Open Science NL (NWO) and the Dutch university libraries (UKB)
   stages early, mid, senior | size k100 (€50,000) | duration Spend within three years | funds prize | topics any | all fields | applicants optional
   dates (expected): Nominations close expected 2027-06
   timing: The 2026 round closed on 23 June 2026 at 14:00 CEST. The 2027 dates are not announced.
   who: Anyone based in the Kingdom of the Netherlands can be nominated, alone or as a group, from research organisations, companies, or citizen science platforms.
+  rule: check by nomination
   role: one main applicant; others can join as co-applicants
   what: Yearly national award for a person or group that has made a lasting contribution to open science.
   guide: open-science
 [nwo-veni-ssh-2027] NWO Talent Programme Veni, Social Sciences and Humanities (SSH) 2027 | NWO (Dutch Research Council)
   stages early | size m (Up to €320,000) | duration Up to 3 years (up to 4 years when part-time) | funds time, postdoc, costs, events | topics any | all fields | applicants single
   dates (expected): Full proposal, 2026 round 2027-01-26 (invited stage); Pre-proposal expected 2027-09
-  who: 2026 round: PhD obtained in the three years before 1 January 2026, or between that date and 1 September 2026, with extensions for leave or care. Needs an embedding guarantee from the Dutch host institution. NWO's current SSH panel list puts micro-economics, macro-economics, econometrics, health economics, HRM & organisation, strategy, international ...
+  who: 2026 round: PhD obtained in the three years before 1 January 2026, or between that date and 1 September 2026, with extensions for leave or care. Needs an embedding guarantee from the Dutch host institution. NWO's current SSH panel list puts micro-economics, macro-economics, econometrics, health economics, HRM & organisation, strategy, international business, entrepreneurship & innovation, marketing, finance & accounting, and operations management & information systems under 'Economics and business administration'; social and organisational psychology is under 'Behaviour and education'.
+  rule: phd 2024-01-01..2027-09-01 est ext | check a Dutch institution hosts the project
   what: Personal grant for researchers who recently completed a PhD to develop their own line of research at a Dutch institution.
   guide: nwo-talent
 [nwo-vici-ssh-2027] NWO Talent Programme Vici, Social Sciences and Humanities (SSH) 2027 | NWO (Dutch Research Council)
   stages mid, senior | size xl (Up to €1.5 million) | duration Up to 5 years | funds time, phd, postdoc, costs, events | topics any | all fields | applicants single
-  dates (open): Pre-proposal 2027-03-09 14:00 CET; Full proposal (by invitation) 2027-09-07 14:00 CEST
-  who: PhD obtained between 1 March 2012 and 1 March 2027, so at most fifteen years before the reference date of 1 March 2027. Leave, care, illness, parenthood or clinical training can extend this by up to five years. Open to researchers from the Netherlands and abroad, tenured or not. A Dutch organisation hosts the project and gives the applicant a paid position. ...
+  dates (open): Pre-proposal 2027-03-09 14:00 CET (required to enter this round); Full proposal (by invitation) 2027-09-07 14:00 CEST
+  who: PhD obtained between 1 March 2012 and 1 March 2027, so at most fifteen years before the reference date of 1 March 2027. Leave, care, illness, parenthood or clinical training can extend this by up to five years. Open to researchers from the Netherlands and abroad, tenured or not. A Dutch organisation hosts the project and gives the applicant a paid position. No joint applications.
+  rule: phd 2012-03-01..2027-03-01 ext | check a Dutch organisation hosts the project and employs you
   what: Personal grant for senior researchers to set up or expand a research group around a new line of research.
   guide: nwo-talent
 [nwo-vidi-ssh-2027] NWO Talent Programme Vidi, Social Sciences and Humanities (SSH) 2027 | NWO (Dutch Research Council)
   stages early, mid | size l (Up to €850,000) | duration Up to 5 years | funds time, phd, postdoc, costs, events | topics any | all fields | applicants single
   dates (expected): Full proposal, 2026 round 2027-04-06 (invited stage); Pre-proposal expected 2027-11
   who: PhD obtained within eight years of the reference date (2026 round: 1 October 2026), with extensions possible. Tenured and non-tenured researchers from the Netherlands or abroad. Needs an embedding guarantee signed by the dean of the Dutch host faculty.
+  rule: phd 2019-10-01..2027-10-01 est ext | check a Dutch faculty hosts the project
   what: Personal grant for experienced researchers to build their own research group around an innovative line of research.
   guide: nwo-talent
 [odissei-liss-panel-grant-2027] ODISSEI LISS Panel Grant (2027 call) | ODISSEI (Dutch research infrastructure for the social sciences)
@@ -1502,6 +1622,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: The 2026 call closed on 24 September 2026 at 15:00; its projects run in the panel in 2027. The next call is not announced.
   who: Researchers at ODISSEI member organisations, in all disciplines. Early-career researchers are encouraged to apply. One application as main applicant and one as co-applicant.
+  rule: work nl | check your employer is a member of ODISSEI
   role: one main applicant; others can join as co-applicants
   what: Free data collection in the LISS panel, a probability sample of about 5,000 Dutch households, for survey questions or experiments.
 [odissei-microdata-access-grant-2027] ODISSEI Microdata Access Grant (2027-1 round) | ODISSEI (Dutch research infrastructure for the social sciences)
@@ -1509,6 +1630,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-03
   timing: The grant runs twice a year, with closing dates in early spring and early autumn. The last round closed on 23 October 2026.
   who: Researchers employed by an ODISSEI member organisation. One application as main applicant and at most one as co-applicant.
+  rule: work nl | check your employer is a member of ODISSEI
   role: one main applicant; others can join as co-applicants
   what: Covers the cost of working with microdata of Statistics Netherlands (CBS), such as register data on people, households, and firms.
 [open-science-nl-fair-research-outputs-2027] Open Science NL FAIR Research Outputs, second call (2027) | Open Science NL (NWO)
@@ -1516,12 +1638,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Opens expected 2027-05
   timing: Open Science NL aims to launch the second call in May 2027; the first call ran first come, first served until its budget ran out in autumn 2026.
   who: First call: professionals with a paid position at Dutch universities, universities of applied sciences, UMCs, KNAW and NWO institutes and some other research organisations.
+  rule: work nl
   what: Small grants to make research outputs such as data and software open and FAIR, or to support activities that do so.
   guide: open-science
 [open-science-nl-meetings-2027] Open Science Meetings Call 2027 | Open Science NL (NWO)
   stages early, mid, senior | size k25 (€100 per participant per day, up to €15,000 per meeting; €400,000 in total) | duration One meeting | funds events | topics any | all fields | applicants optional
   dates (forthcoming): Final deadline 2027-12-02 14:00 CET
-  who: Researchers with a paid position, for at least the duration of the project, at a Dutch university, university of applied sciences, UMC, or KNAW or NWO institute. Museums, libraries, patient organisations and citizen collectives can be co-applicants. At least a third of the participants come from other Dutch organisations. One application per person per ...
+  who: Researchers with a paid position, for at least the duration of the project, at a Dutch university, university of applied sciences, UMC, or KNAW or NWO institute. Museums, libraries, patient organisations and citizen collectives can be co-applicants. At least a third of the participants come from other Dutch organisations. One application per person per calendar year.
+  rule: work nl | check your contract covers the whole project
   role: one main applicant; others can join as co-applicants
   what: Grants for meetings where open science communities work on a shared topic, such as infrastructure, skills or public engagement.
   guide: open-science
@@ -1529,6 +1653,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size m (Up to €100,000 with existing data; up to €200,000 with new data; €2 million in total) | duration Up to 3 years | funds time, postdoc, costs | topics any | all fields | applicants optional
   dates (forthcoming): Deadline 2027-03-09 14:00 CET
   who: Researchers at a Dutch university, university of applied sciences, university medical centre, or listed institute, with a contract that covers the whole project. Applicants are independent of the original researchers and did not receive a grant in the 2025 round. One application per person.
+  rule: work nl | check your contract covers the whole project
   role: one main applicant; others can join as co-applicants
   what: Grants to repeat earlier studies whose findings had an impact on science, policy, or society, by reanalysing existing data or collecting new data.
   guide: open-science
@@ -1543,12 +1668,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-08
   timing: The eighth special call for PhD students opened on 1 July 2026 and closed on 16 August 2026; no new call has been announced.
   who: Students currently enrolled in a PhD programme, anywhere in the world. The research must be relevant to policy in low-income countries. Projects with team members at Russian institutions cannot be funded.
+  rule: check research on low-income countries
   what: Exploratory grants for PhD students who study firms and private enterprise in low-income countries, with priority for innovation, organisations and markets; climate and environment; and finance and entrepreneurship.
 [radma-postgraduate-student-research-support] RADMA Postgraduate Student Research Support | R&D Management Association (RADMA)
   stages phd | size k5 (Project support up to £1,000 for PhD students (£500 for Masters); conference funding up to £500 when ...) | funds costs, mobility, events | topics any | departments IO | applicants single
   dates (rolling): no date known
   timing: Applications are reviewed in January, March, May, July, September and November; each deadline is the last day of the preceding month.
   who: Project support and general conference funding are only for mid-study Masters and PhD students at a university in the UK (not its overseas campuses). Students at universities elsewhere can get RADMA support only for attending the annual R&D Management Conference, normally through the conference organiser.
+  rule: check outside the UK only for attending the R&D Management Conference
   what: Small awards for mid-study PhD and Masters students in R&D management, for data collection and analysis, training and related travel, or for presenting at a conference.
   guide: society-grants
 [recipe-research-grants-2027] ReCIPE research grants on conflict and economic performance, next call | CEPR Growth Research Platform (ReCIPE programme), funded by the UK FCDO
@@ -1561,18 +1688,21 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early | size k25 (Up to £11,000) | duration Up to 18 months | funds time, postdoc, costs, mobility | topics any | disciplines Economics | applicants single
   dates (forthcoming): Expression of interest 2027-03-03
   who: Current early-career RSA members based at a higher education institution, no more than five years after the date on their PhD certificate, or eight years after a documented career interruption. Single applicants only; PhD candidates cannot apply. Membership can be taken out when applying.
+  rule: phd 2022-03-03..2027-03-03 ext | check RSA membership
   what: Research grants for early-career researchers in regional and urban studies.
   guide: society-grants
 [rsa-membership-fellowship-research-grants-2027] RSA Membership Research Grant (MeRSA) and Fellowship Research Grant (FeRSA) 2027 | Regional Studies Association
   stages mid, senior | size k25 (MeRSA up to £5,500; FeRSA up to £8,250) | duration Up to 18 months | funds time, postdoc, costs, mobility | topics any | disciplines Economics | applicants single
   dates (forthcoming): Expression of interest 2027-03-03
   who: MeRSA: current individual RSA members who have already published in the field, not early-career members or RSA Fellows. FeRSA: RSA Fellows with at least five years of continuous, active membership. Both are for single applicants based at a higher education institution who have not had an individual RSA research grant before.
+  rule: check RSA membership and no earlier individual RSA grant
   what: Small research grants for established members of the Regional Studies Association.
   guide: society-grants
 [rsf-core-research-grants-2027] Russell Sage Foundation Core Research Grants, March 2027 letter of inquiry round | Russell Sage Foundation
   stages early, mid, senior | size m (Up to $200,000, including 15% indirect costs on grants over $75,000) | funds time, postdoc, costs | topics inclusion, work | all fields | applicants optional
-  dates (forthcoming): Letter of inquiry 2027-03-03 2pm ET; Invited proposal 2027-06-18 2pm ET
+  dates (forthcoming): Letter of inquiry 2027-03-03 2pm ET (required to enter this round); Invited proposal 2027-06-18 2pm ET
   who: Applicants of any nationality with a doctorate, at institutions anywhere; students cannot apply. Projects must focus on the United States; comparative work or non-US data is considered only in exceptional cases. A letter of inquiry of at most four pages comes first.
+  rule: check the project is about the United States
   role: one main applicant; others can join as co-applicants
   what: Research grants for social science projects on social and living conditions in the United States, in programmes such as social, political and economic inequality, the future of work, and behavioural science.
 [rsf-sheldon-danziger-pipeline-grants-2027] Russell Sage Foundation Sheldon Danziger Pipeline Grants, October 2027 round | Russell Sage Foundation
@@ -1580,12 +1710,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: The next deadline is in October 2027; the foundation has not published the exact date.
   who: Assistant professors, adjunct professors, and lecturers without an earlier RSF research grant. There are no restrictions on nationality or on the location of the institution. Postdocs cannot apply. Projects must focus on the United States.
+  rule: check about the United States; not for postdocs or earlier RSF grantees
   role: one main applicant; others can join as co-applicants
   what: Grants for early-career faculty for research on social and living conditions in the United States, such as inequality, the future of work, and decision-making.
 [rsf-visiting-scholars-2028-2029] Russell Sage Foundation Visiting Scholar Fellowship 2028-2029 | Russell Sage Foundation
   stages early, mid, senior | size m (Salary support of typically up to 50% of the academic year salary, at most $150,000; office and partly ...) | duration 10 months (1 September to 30 June) or 5 months | funds time, mobility | topics inclusion, work | all fields | applicants optional
   dates (forthcoming): Deadline 2027-06-22 2pm ET
   who: A PhD or comparable degree, at least two years before the deadline. Individuals and small working groups can apply. The foundation funds research that helps to improve social and living conditions in the United States.
+  rule: phd ..2025-06-22 | check the project is about the United States
   role: one main applicant; others can join as co-applicants
   what: Stay at the foundation in New York to analyse data and write, for social scientists, including economists and psychologists.
   guide: visiting-fellowships
@@ -1594,6 +1726,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Expression of interest expected 2027-04
   timing: Expressions of interest for the 2026 round were due on 10 April 2026. The next round is not announced.
   who: 2026 round: early-career economists and other quantitative social scientists, including graduate students.
+  rule: check for early-career economists and quantitative social scientists
   role: one main applicant; others can join as co-applicants
   what: Funding for field experiments and quasi-experiments on what AI tools do to work, productivity, and the labour market.
 [scp-schumann-dissertation-proposal-competition-2028] SCP Schumann Dissertation Proposal Competition 2028 | Society for Consumer Psychology (SCP)
@@ -1601,6 +1734,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-09
   timing: Submissions are due on 30 September each year; the competition is named after the conference year that follows.
   who: Doctoral students who are current SCP members, with a dissertation that has not been defended; a defended proposal is fine. In the 2025 call, at least 60% of the dissertation could not have been submitted to journals, and the winner and runner-up had to register for the conference.
+  rule: check SCP membership
   what: Yearly competition for doctoral dissertations in consumer psychology that have not yet been defended. Winners are named at the SCP Annual Conference.
 [sia-kiem-ai-2027] KIEM AI 2027 | Regieorgaan SIA (NWO), with Digital Holland
   stages early, mid, senior | size k100 (Up to €40,000 per project; €1.8 million in total) | duration 1 year | funds time, postdoc, costs | topics digital, work | all fields | applicants required | partners from society required or asked for
@@ -1613,7 +1747,8 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd | size k5 ($4,000 (Lee Hakel), $3,000 (Mary L. Tenopyr), and two Graduate Student Scholarships of $3,000) | duration Paid in one instalment in the January after the ... | funds costs, prize | topics work | departments OB | applicants single
   dates (expected): Deadline expected 2027-06
   timing: SIOP opens nominations on 1 April each year; the last cycle closed on 30 June 2026 at 11:59 p.m. ET.
-  who: Full-time doctoral students in good standing in an I-O psychology or closely related programme, such as organizational behaviour, who are SIOP Student Members and have an approved dissertation plan. Students in programmes outside the US are eligible. Each programme nominates at most one student a year; past recipients and students who defend before the ...
+  who: Full-time doctoral students in good standing in an I-O psychology or closely related programme, such as organizational behaviour, who are SIOP Student Members and have an approved dissertation plan. Students in programmes outside the US are eligible. Each programme nominates at most one student a year; past recipients and students who defend before the January payment cannot apply.
+  rule: check SIOP student membership; your programme nominates one student
   what: Four scholarships a year that recognise graduate achievement and help doctoral students pay for their dissertation work. The money can be used for any graduate school expense.
   guide: society-grants
 [siop-research-grants-2028-cycle] SIOP and SIOP Foundation research grants (2028 award cycle) | Society for Industrial and Organizational Psychology (SIOP) and SIOP Foundation
@@ -1621,6 +1756,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-06
   timing: Nominations open on 1 April each year; the last cycle closed on 30 June 2026 at 11:59 p.m. ET.
   who: For most grants the principal investigator must be a SIOP member (student members count). The grant pages do not exclude members outside the US. The Outtz grant is for graduate students and researchers within 10 years of the PhD, and the Hebl grant is for graduate students. No overhead is paid.
+  rule: check SIOP membership for most grants
   role: one main applicant; others can join as co-applicants
   what: Small research grants in industrial and organizational psychology, including academic-practitioner projects, cross-cultural research and work on inclusion and fairness at work.
   guide: society-grants
@@ -1629,6 +1765,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: Applications are collected each year from 1 July to 1 October; the 2026 round closed on 1 October 2026.
   who: PhD obtained within 4 years of the start of the funding cycle. Full-time research faculty member or postdoc at a university, and a member of the Strategic Management Society at submission and during the grant.
+  rule: phd 2023-10-01.. est | check SMS membership
   role: one main applicant; others can join as co-applicants
   what: Grants that help early-career strategy scholars carry out a research project.
   guide: society-grants
@@ -1637,6 +1774,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-10
   timing: Applications are collected each year from 1 July to 1 October; the 2026 round closed on 1 October 2026.
   who: Full-time faculty member or postdoc at a university. The PI must be a member of the Strategic Management Society at submission and during the grant. One SRF proposal per person at a time; completed work is not eligible.
+  rule: check SMS membership
   role: one main applicant; others can join as co-applicants
   what: Project grants for faculty research in strategic management. The 2025 and 2026 calls had the theme of firm growth across the stages of firm evolution; the 2027 theme is not yet announced.
   guide: society-grants
@@ -1681,17 +1819,20 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (rolling): no date known
   timing: Applications are possible at any time. The university chamber of SoFoKleS discusses them at its next meeting, four times a year.
   who: Staff of Dutch universities. The project fits one or more of the three themes: healthy working relationships, the future of work, and social safety and inclusion. The application includes a budget and is signed by the HR director or a comparable manager.
+  rule: work nl | check signed by the HR director of your university
   what: Small grants for projects and research that improve working at Dutch universities. Earlier projects dealt with unwanted behaviour, PhD supervision, and careers of junior lecturers.
 [spsp-heritage-dissertation-research-award-2027] SPSP Heritage Dissertation Research Award 2027 | Society for Personality and Social Psychology (SPSP)
   stages phd | size k5 (Up to 6 grants of $2,000 each) | funds costs | topics any | disciplines Psychology | applicants single
   dates (forthcoming): Opens 2027-02-04; Application 2027-04-20 23:59 PT
-  who: Full-time graduate students who are SPSP student members when they apply, with a dissertation proposal approved by their committee and a defence no earlier than December of the application year. Each department may endorse at most two students a year, and past recipients cannot apply. The page sets no country restriction; past recipients include students at ...
+  who: Full-time graduate students who are SPSP student members when they apply, with a dissertation proposal approved by their committee and a defence no earlier than December of the application year. Each department may endorse at most two students a year, and past recipients cannot apply. The page sets no country restriction; past recipients include students at Humboldt-Universität zu Berlin (2025) and the University of Mannheim (2022).
+  rule: check SPSP student membership
   what: Grants towards the research costs of a dissertation in social or personality psychology, such as participant fees, equipment, research supplies, or specialised programming. At least two grants go to personality psychology and at least two to social psychology.
   guide: society-grants
 [spssi-grants-in-aid-2027] SPSSI Grants-in-Aid 2027 | Society for the Psychological Study of Social Issues (SPSSI)
   stages phd, early, mid, senior | size k5 (Up to $2,000 for researchers with a PhD (more in exceptional cases); up to $1,000 for graduate students) | duration Not stated | funds costs | topics inclusion | disciplines Psychology | applicants optional
   dates (forthcoming): Spring round 2027-05-15; Fall round 2027-10-15
   who: SPSSI members at any career stage; graduate students need a faculty sponsor and are rarely funded before the dissertation stage. Applicants to the Clara Mayo Grant in the same award year cannot apply. No overhead, travel or PI salary.
+  rule: check SPSSI membership
   role: one main applicant; others can join as co-applicants
   what: Small grants for research on social problems, with preference for timely work, junior scholars and projects unlikely to get regular funding.
 [steg-research-grants-2027] STEG research grants (Structural Transformation and Economic Growth), next call | CEPR Growth Research Platform (STEG programme), funded by the UK FCDO
@@ -1709,8 +1850,8 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   what: Projects that test why and when workplace measures work, or make existing knowledge usable in practice, on safer and healthier work, good employership, lifelong learning and career self-management.
 [thcs-jtc-2027-workforce] THCS Joint Transnational Call 2027: Transforming the Health and Care Workforce for Sustainable and Resilient Systems | Transforming Health and Care Systems (THCS) partnership; ZonMw, NWO and SIA fund Dutch partners
   stages mid, senior | size m (Dutch budget €2 million in total; up to €400,000 per Dutch application, or €500,000 when two Dutch ...) | duration 12 to 36 months; projects are expected to start ... | funds postdoc, costs | topics health, work | all fields | applicants required
-  dates (open): Pre-proposal 2027-01-21 14:00 CET; Full proposal (by invitation) 2027-06-24 14:00 CEST
-  who: Transnational consortia with at least 3 eligible partners from 3 participating countries, at least 2 of them from EU member states or Horizon Europe associated countries; at most 9 funded partners and at most 2 per country; at most 2 self-funded collaborators (3 if one is an operational stakeholder). Dutch universities, UMCs, WHW universities of applied ...
+  dates (open): Pre-proposal 2027-01-21 14:00 CET (required to enter this round); Full proposal (by invitation) 2027-06-24 14:00 CEST
+  who: Transnational consortia with at least 3 eligible partners from 3 participating countries, at least 2 of them from EU member states or Horizon Europe associated countries; at most 9 funded partners and at most 2 per country; at most 2 self-funded collaborators (3 if one is an operational stakeholder). Dutch universities, UMCs, WHW universities of applied sciences, research organisations that ZonMw has qualified, and SMEs can be funded; large companies cannot. Other research organisations had to request that qualification by 30 November 2026. Proposals with Dutch partners must involve patients, carers, or citizens. Dutch partners email a signed budget sheet (both stages) and, where relevant, an AGVV declaration to thcs@zonmw.nl.
   role: an international consortium; most researchers join as a partner or work-package lead, and experienced researchers can coordinate
   what: Implementation research on proven ways to organise, train, support and keep the health and care workforce, and on embedding and scaling them in care and education settings.
   guide: partnerships
@@ -1724,7 +1865,8 @@ visiting-fellowships: Visiting researcher and fellowship programmes
 [uef-m20-phd-programme-2027] M20 PhD Programme 2027 (Ubbo Emmius Fonds and UG Schools for Science and Society) | Ubbo Emmius Fonds with the UG Schools for Science and Society
   stages early, mid, senior | size m (€319,000 per PhD project; 10 projects in the 2027 round) | duration 48 months full-time, or 60 months at 0.8 FTE | funds phd, costs | topics any | all fields | applicants required
   dates (open): Deadline 2027-02-08 12:00 CET
-  who: UG staff and UG (Research) Master's students, including those who graduated within three years before the deadline. Each proposal has two or three supervisors from at least two UG faculties, and at least one of them has the right to confer doctorates (ius promovendi). The programme favours proposals with an intended PhD candidate, who is then the main ...
+  who: UG staff and UG (Research) Master's students, including those who graduated within three years before the deadline. Each proposal has two or three supervisors from at least two UG faculties, and at least one of them has the right to confer doctorates (ius promovendi). The programme favours proposals with an intended PhD candidate, who is then the main applicant with the supervisors as co-applicants. People from outside the UG cannot apply, and projects on the study of religion are excluded.
+  rule: work ug | check supervisors come from at least two UG faculties
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Pays for interdisciplinary PhD projects at the UG on the themes of its four Schools for Science and Society, for research that would not fit regular funding schemes.
   guide: ug-internal
@@ -1732,12 +1874,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k5 (Up to €5,000 per project; €60,000 in total) | duration Up to 12 months | funds teaching | topics any | all fields | applicants single
   dates (open): Deadline 2027-05-31 23:59 CEST
   who: UG and/or UMCG contract of at least 0.5 FTE for the project period, including at least 0.2 FTE teaching, and direct responsibility for teaching with student contact. One application a year; former UG SoTL grant holders cannot apply again.
+  rule: work ug | check a contract of at least 0.5 FTE, with at least 0.2 FTE teaching
   what: Small UG grant for teachers to study and improve their own teaching.
   guide: teaching
 [ug-incentive-fund-interdisciplinary-2026] UG Incentive Fund for Interdisciplinary Projects | University of Groningen Executive Board
   stages early, mid, senior | size k25 (Not stated on the public page) | funds costs, events | topics any | all fields | applicants required
   dates (open): Deadline 2026-12-31
   who: Researchers at the University of Groningen who set up small-scale, exploratory, interdisciplinary projects. The application must relate to a research theme of one of the four UG Schools: Jantina Tammes, Wubbo Ockels, Aletta Jacobs, or Rudolf Agricola. The full conditions are on the UG staff intranet (login required).
+  rule: work ug
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Small grants from the UG Executive Board, part of the Framework Matching Horizon Europe programme, for small-scale, exploratory, interdisciplinary projects that address complex issues and should increase the societal impact of research at the University of Groningen.
   guide: ug-internal
@@ -1746,6 +1890,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-05
   timing: The first call opened on 18 February 2026 and closed on 22 May 2026 at 15:00; a next call has not been announced.
   who: Transformational Grant: teaching and educational support staff of the UG and UMCG, individually or as a team; a person may be main or co-applicant on one project only. Experimental Grant: UG and UMCG students.
+  rule: work ug
   role: one main applicant; others can join as co-applicants
   what: Funds staff and student projects that bring open education into teaching, such as co-creating course materials with students or opening up a course.
   guide: ug-internal
@@ -1754,6 +1899,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Submission deadline expected 2027-09
   timing: The 2026 call opened on 15 June 2026 and closed on 16 September 2026 at midnight; the 2027 call has not been announced.
   who: Staff, PhD candidates and (research) master's students of all UG faculties and the UMCG, individually or as a team.
+  rule: work ug
   role: one main applicant; others can join as co-applicants
   what: Award for case studies that reflect on the successful or challenging use of open practices in research or teaching, to make work more accessible, transparent or reproducible.
   guide: ug-internal
@@ -1762,6 +1908,7 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): no date known
   timing: The latest call closed on 16 November 2026, with the draw in week 51; the next call has not been announced.
   who: Research and teaching staff of the UG and the UMCG, alone or in a team; collaboration with internal and external partners is encouraged. PhD candidates need a member of the academic staff, such as a supervisor, as the formal applicant. The target group must be outside the UG and UMCG, and the activity must be new. Earlier recipients cannot apply again.
+  rule: work ug
   role: one main applicant; others can join as co-applicants
   what: Up to €5,000 for public engagement projects in which researchers enter a two-way dialogue about their research with a specific group in society.
   guide: ug-internal
@@ -1769,12 +1916,14 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages phd | size k25 (€2,100 a month for time spent in Helsinki, plus a travel grant and medical insurance) | duration About three months in Helsinki | funds time, mobility | topics global | disciplines Economics | applicants single
   dates (forthcoming): March round (stay in September to November 2027) 2027-03-31 23:59 UTC+3; September round (stay in April to June 2028) 2027-09-30 23:59 UTC+3
   who: Enrolled PhD students, preferably in a later stage, whose research concerns developing economies; fluent English is required. Early-career, female and developing-country researchers are encouraged.
+  rule: check a thesis on developing economies
   what: Three-month stays at UNU-WIDER in Helsinki for PhD candidates working on developing economies, with a seminar and one or more research papers.
   guide: visiting-fellowships
 [upjohn-early-career-research-awards-2027] Upjohn Institute Early Career Research Awards 2027 | W.E. Upjohn Institute for Employment Research
   stages early, mid | size k25 ($7,500) | duration Paper due within 18 months of the award | funds time, costs | topics work | disciplines Economics | applicants optional
   dates (open): Application 2027-01-25
   who: Researchers who earned a PhD or other terminal research degree less than seven years ago, in economics, sociology, public policy, political science or a related field. Applicants do not need to be based in the United States or work at a university. Co-authors are allowed, including tenured professors. Dissertation research is not funded.
+  rule: phd 2020-01-25..2027-01-25
   role: one main applicant; others can join as co-applicants
   what: Small awards for policy-related research on employment issues and public workforce policy.
   guide: society-grants
@@ -1783,13 +1932,15 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   dates (expected): Deadline expected 2027-06
   timing: Round 5 opened on 1 April 2026 and closed on 30 June 2026; round 6 opens in 2027 and its details may change.
   who: Collaborations of at least three of the participating institutions (Rijksuniversiteit Groningen, UMCG, Hanze, NHL Stenden, Van Hall Larenstein, Noorderpoort, Alfa-college, DC Terra, Firda, Aeres and ROC Menso Alting), covering mbo, hbo and university. Each institution can lead at most three proposals.
+  rule: check at least three northern institutions, such as the UG, UMCG and Hanze, apply together
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Education and research projects in which mbo, hbo and university partners work together on broad prosperity in the Northern Netherlands.
   guide: ug-internal
 [weiss-fund-research-grants-2027] Weiss Fund for Research in Development Economics: 2027 research grants | Weiss Fund for Research in Development Economics (University of Chicago)
   stages phd, early, mid, senior | size m (Faculty typically up to $100,000 (up to $150,000 for exceptional proposals); PhD students typically up to ...) | funds postdoc, costs, mobility | topics global | disciplines Economics | applicants optional
   dates (open): Rolling cut-off (requests under $25,000) 2027-02-01; Spring call (requests over $25,000) 2027-03-01; Rolling cut-off (requests under $25,000) 2027-05-01; Rolling cut-off (requests under $25,000) 2027-08-01; Rolling cut-off (requests under $25,000) 2027-11-01
-  who: Students and junior faculty at eleven US universities, and NBER, CEPR and BREAD development affiliates within eight years of the PhD. Other junior faculty within eight years of a PhD in economics, agricultural or resource economics, or public policy must first nominate themselves; postdocs without a faculty position cannot. PhD students elsewhere can apply ...
+  who: Students and junior faculty at eleven US universities, and NBER, CEPR and BREAD development affiliates within eight years of the PhD. Other junior faculty within eight years of a PhD in economics, agricultural or resource economics, or public policy must first nominate themselves; postdocs without a faculty position cannot. PhD students elsewhere can apply when their advisor is a BREAD Fellow who stays involved in the project. Senior faculty must be BREAD Fellows or former members of the Weiss committee. Research in developed countries is not funded.
+  rule: check mostly for people at listed US universities and NBER, CEPR or BREAD affiliates
   role: one main applicant; others can join as co-applicants
   what: Grants for development economics research, implementation and policy projects, pilots and travel in countries or populations with GDP per capita below $13,750.
 [wissenschaftskolleg-berlin-fellowships] Wissenschaftskolleg zu Berlin Fellowships | Wissenschaftskolleg zu Berlin (Institute for Advanced Study)
@@ -1804,25 +1955,26 @@ visiting-fellowships: Visiting researcher and fellowship programmes
   stages early, mid, senior | size k100 (€75,000 (main award) and €20,000 (Bright Mind Award)) | funds prize | topics any | disciplines Economics | applicants single
   dates (open): Nominations close 2027-02-14
   who: By nomination; self-nominations are not accepted. The Bright Mind Award is for postdocs, assistant professors, and junior professors.
+  rule: check by nomination only
   what: Prizes for research on public policy with a focus on economic and governmental reform.
 [zonmw-passende-zorg-consortia-zorgketen-msz-2027] Onderzoeksconsortia voor passend zorgaanbod over de gehele zorgketen - MSZ | ZonMw (Kaderprogramma Passende Zorg 2024-2028)
   stages mid, senior | size xl (Up to €4.5 million per consortium; co-funding required) | duration Up to 66 months | funds time, phd, postdoc, costs | topics health | all fields | applicants required | partners from society required or asked for
-  dates (open): Project idea 2027-02-09 14:00; Full proposal (by invitation) 2027-10-05 14:00
+  dates (open): Project idea 2027-02-09 14:00 (required to enter this round); Full proposal (by invitation) 2027-10-05 14:00
   who: New or existing consortia that focus mainly on medical specialist care, with several public or private organisations in the Dutch care sector. A main applicant may submit up to three project ideas and one full application.
   role: a joint application by several researchers and partners from society; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Practice-oriented research by consortia on more appropriate care across the whole care chain, for patient groups who receive care from several care lines or sectors, with moving care as a starting point.
   guide: zonmw
 [zonmw-research-initiated-2-organisatie-passende-zorg] ZonMw Research initiated ronde 2: Onderzoek naar organisatie van passende zorg | ZonMw (Kaderprogramma Passende Zorg 2024-2028)
   stages mid, senior | size l (Up to €1 million per application; €10 million in total) | duration Up to 4 years | funds time, phd, postdoc, costs | topics health, work | all fields | applicants required
-  dates (open): Project idea 2027-01-19 14:00; Full application 2027-09-28 14:00
-  who: Consortium of at least 2 care organisations and 1 research organisation, led by a legal entity in the Netherlands. The project group includes a care professional and a patient or experience expert (or their representative). A medical specialist care organisation may lead or join only as an equal partner with at least one party from another care sector. ...
+  dates (open): Project idea 2027-01-19 14:00 (required to enter this round); Full application 2027-09-28 14:00
+  who: Consortium of at least 2 care organisations and 1 research organisation, led by a legal entity in the Netherlands. The project group includes a care professional and a patient or experience expert (or their representative). A medical specialist care organisation may lead or join only as an equal partner with at least one party from another care sector. Research designed fully or mainly from medical specialist care is excluded.
   role: a joint application by several researchers; researchers can join as a co-applicant or partner, and experienced researchers can lead it
   what: Research on interventions, care pathways and strategies that reduce inappropriate care and use available care capacity, including staff time, more effectively.
   guide: zonmw
 [zonmw-zorg-medische-servicecentra-2027] Toekomst- en crisisbestendige Zorg en Medische Servicecentra | ZonMw (Doorgang Reguliere Zorg Pandemische Paraatheid)
   stages mid, senior | size xl (€300,000 to €1.5 million per project (€2.6 million in total)) | duration 12 to 24 months | funds time, postdoc, costs | topics health, digital | all fields | applicants optional | partners from society required or asked for
   dates (open): Collaborative workshop 1 (mandatory) 2027-01-13 09:30 to 15:00; Collaborative workshop 2 (mandatory) 2027-02-01 09:30 to 12:30; Application 2027-02-23 14:00
-  who: The main applicant is a research organisation in the sense of EU state-aid rules, or a university of applied sciences. Co-applicants are optional: hospitals and other providers of medical specialist care, professional and umbrella organisations, or another research organisation or university of applied sciences. ZonMw expects care practice to take an active ...
+  who: The main applicant is a research organisation in the sense of EU state-aid rules, or a university of applied sciences. Co-applicants are optional: hospitals and other providers of medical specialist care, professional and umbrella organisations, or another research organisation or university of applied sciences. ZonMw expects care practice to take an active part.
   role: one main applicant; others can join as co-applicants
   what: Research on the role of care and medical service centres, which deliver digital specialist care in the patient's own surroundings, during crises, and on conditions such as collaboration, financing, data availability, and medical responsibility.
   guide: zonmw

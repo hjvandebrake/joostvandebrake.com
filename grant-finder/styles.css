@@ -255,6 +255,7 @@ button.linkish:hover { color: var(--red); text-decoration-color: var(--red); }
 .item-title:hover { text-decoration: underline; text-decoration-color: var(--red); }
 .item-meta { color: var(--ink-soft); font-size: 0.95rem; margin: 0.2rem 0 0; }
 .item-why { color: var(--ink-soft); font-size: 0.95rem; font-style: italic; margin: 0.25rem 0 0; }
+.item-check { font-size: 0.9rem; line-height: 1.4; margin: 0.3rem 0 0; }
 .item-text { margin: 0.3rem 0 0; }
 .item-date { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .item-date small { display: block; font-weight: 400; color: var(--ink-soft); }
@@ -395,6 +396,12 @@ fieldset.survey-opts { margin: 0; }
 .ans-change { font-size: 0.86rem; }
 .ans-val { display: block; font-weight: 600; line-height: 1.35; margin-top: 0.1rem; }
 .ans-val.is-any { font-weight: 400; color: var(--ink-soft); }
+.phd-year { margin: 1.4rem 0 0; max-width: 34rem; }
+.phd-year label { display: block; font-weight: 600; margin: 0 0 0.35rem; }
+.phd-year small { display: block; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.4; margin: 0.35rem 0 0; }
+input.year { width: 6.5rem; font: inherit; padding: 0.4rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); }
+.ans-edit .phd-year { margin-top: 0.7rem; font-size: 0.95rem; }
+.ans-edit .phd-year small { font-size: 0.84rem; }
 fieldset.ans-edit { margin: 0.55rem 0 0.2rem; }
 fieldset.q legend { font-weight: 600; font-size: 1rem; padding: 0; margin: 0 0 0.35rem; }
 .q-opt { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.14rem 0; cursor: pointer; font-size: 0.95rem; line-height: 1.35; }
