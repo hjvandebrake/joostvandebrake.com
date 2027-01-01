@@ -42,6 +42,16 @@ img { display: block; width: 100%; object-fit: cover; background: var(--soft); }
 .prijslijst small, .kl { color: var(--muted); font-size: .88rem; }
 .prijslijst small { grid-column: 1 / -1; }
 section { padding-top: 56px; }
+#advies { padding-top: 6px; } #keuze .duo { margin-top: 18px; }
+.adv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px 34px; margin-top: 16px; }
+.adv figure { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; } .adv figure button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; } .adv figure button:first-child { grid-column: 1 / -1; }
+.adv figure img { height: 150px; } .adv figure button:first-child img { height: clamp(210px, 25vw, 320px); }
+.adv h3 { font-size: 1.55rem; } .adv h4, .advdeel h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+.advprijs { margin-top: 12px; } .advprijs b { font-size: 2rem; line-height: 1.1; margin-right: .3em; }
+.adv .knop, .advdeel .knop { text-decoration: none; }
+.adv ul, .advdeel ol { padding-left: 1.2em; margin-top: 14px; } .adv li + li, .advdeel li + li { margin-top: 6px; }
+.advdeel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px 34px; margin-top: 30px; }
+.dag { width: 100%; border-collapse: collapse; margin-top: 10px; } .dag th, .dag td { text-align: left; vertical-align: top; padding: 7px 0; border-bottom: 1px solid var(--line); } .dag th { width: 4.2em; font-weight: 650; }
 section > h2, .hkop h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .hkop p { margin-top: 6px; color: var(--muted); max-width: 78ch; }
 .strook { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
@@ -103,16 +113,17 @@ dialog::backdrop { background: rgb(6 18 16 / .82); }
 dialog img { max-height: 78vh; object-fit: contain; background: #0d211e; }
 dialog div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
 dialog button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid #5e7d75; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
-@media (max-width: 980px) { .filters { grid-template-columns: repeat(3, 1fr); } .kamer { grid-template-columns: minmax(0, 1fr); gap: 18px; } .reizen li { grid-template-columns: 1fr 1fr 9.5em; } .reizen .k { grid-column: 1 / 3; grid-row: 1; } .reizen .pr { grid-row: 1; grid-column: 3; } .reizen .a { grid-column: 1 / -1; } }
-@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } .top .wrap { gap: 10px; } .top b { display: none; } .top a:first-child { padding-left: 0; } .duo { grid-template-columns: minmax(0, 1fr); } .strook { grid-template-columns: repeat(5, 70%); overflow-x: auto; scroll-snap-type: x mandatory; } .strook button { scroll-snap-align: start; } .strook img { height: 180px; } .fotos img { height: 84px; } .filters { grid-template-columns: 1fr 1fr; } .feit { grid-template-columns: 7em minmax(0, 1fr); } .kprijs th { width: 7em; } .reizen li { grid-template-columns: 1fr auto; gap: 5px 14px; } .reizen li > * { grid-column: 1 / -1; } .reizen .k { grid-column: 1; } .reizen .pr { grid-column: 2; } .reizen li > div:not(.k, .pr) small { display: inline; margin-left: 6px; } .grafiek { padding: 14px 10px; } }
+@media (max-width: 980px) { .advdeel { grid-template-columns: 1fr 1fr; } .advdeel > :last-child { grid-column: 1 / -1; } .filters { grid-template-columns: repeat(3, 1fr); } .kamer { grid-template-columns: minmax(0, 1fr); gap: 18px; } .reizen li { grid-template-columns: 1fr 1fr 9.5em; } .reizen .k { grid-column: 1 / 3; grid-row: 1; } .reizen .pr { grid-row: 1; grid-column: 3; } .reizen .a { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .wrap { width: calc(100% - 32px); } .top .wrap { gap: 10px; } .top b { display: none; } .top a:first-child { padding-left: 0; } .duo, .adv, .advdeel { grid-template-columns: minmax(0, 1fr); } .strook { grid-template-columns: repeat(5, 70%); overflow-x: auto; scroll-snap-type: x mandatory; } .strook button { scroll-snap-align: start; } .strook img { height: 180px; } .fotos img { height: 84px; } .filters { grid-template-columns: 1fr 1fr; } .feit { grid-template-columns: 7em minmax(0, 1fr); } .kprijs th { width: 7em; } .reizen li { grid-template-columns: 1fr auto; gap: 5px 14px; } .reizen li > * { grid-column: 1 / -1; } .reizen .k { grid-column: 1; } .reizen .pr { grid-column: 2; } .reizen li > div:not(.k, .pr) small { display: inline; margin-left: 6px; } .grafiek { padding: 14px 10px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Vakantie mei 2027</b><nav aria-label="Op deze pagina"><a href="#kamelya">Kamelya</a><a href="#xanadu">Xanadu</a><a href="#reizen">Alle reizen</a><a href="#prijzen">Prijsverloop</a><a href="#hotels">Hotels vergeleken</a><a href="alles/">Eerdere ideeën</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Vakantie mei 2027</b><nav aria-label="Op deze pagina"><a href="#advies">Advies</a><a href="#kamelya">Kamelya</a><a href="#xanadu">Xanadu</a><a href="#reizen">Alle reizen</a><a href="#prijzen">Prijsverloop</a><a href="#hotels">Hotels vergeleken</a><a href="alles/">Eerdere ideeën</a></nav></div></header>
 <main class="wrap">
 <div class="intro"><h1>Kamelya of Xanadu</h1><p id="stand">Vertrek vanaf 24 april, uiterlijk 8 mei terug. Totaalprijzen voor vier personen, ultra all inclusive.</p></div>
-<div class="duo" id="duo"></div>
+<section id="advies" hidden></section>
+<section id="keuze"><h2>Laagste prijs per kamer</h2><div class="duo" id="duo"></div></section>
 <section id="kamelya"></section>
 <section id="xanadu"></section>
 <section id="reizen"><h2>Alle reizen</h2>
@@ -165,6 +176,30 @@ function duo() {
     h.kamers.forEach(k => { const o = laagst(ALLES.filter(o => o.h === h && o.kamer === k.code && o.n === 7 && DUIT(o))), a = el('a', null, k.naam); a.href = '#k-' + k.code;
       u.append(el('li', null, el('span', null, a, ' ', el('span', 'kl', k.m2)), el('b', 'p', o ? eur(o.prijs) : 'geen prijs'), o ? el('small', null, vlucht(o) + ' · ', link(o.van, boek(o)), ', ' + mee(o)) : null)); });
     return el('div', null, im, el('h2', null, h.naam), el('p', 'sub', h.plek), u); }));
+}
+const ADVIES = { dag: '2027-01-01', h: 'SIKAW-FZ', kamer: 'FZ', v: '2027-04-24', ap: 'NRN', n: 7, van: 'Prijsvrij' }; // de reis die we aanraden; prijs en link volgen de dagelijkse meting
+function advies() {
+  const s = $('advies'), h = hotelVan(ADVIES.h), k = kamerVan(h, ADVIES.kamer), zelfde = o => o.h === h && o.v === ADVIES.v && o.ap === ADVIES.ap && o.n === ADVIES.n, o = ALLES.find(o => zelfde(o) && o.kamer === ADVIES.kamer && o.van === ADVIES.van);
+  const knop = link('Boek deze reis bij ' + ADVIES.van, boek({ ...ADVIES, h })); knop.className = 'knop';
+  const eerst = o && o.p[0], prijs = o ? el('p', 'advprijs', el('b', null, eur(o.prijs)), 'voor vier personen, met 20 kg ruimbagage, zonder transfer', el('br'), el('span', 'kl', (o.oud ? 'Prijs van ' + kort(nrDag(o.dag)) + '. ' : '') + (o.p.every(q => q[1] === o.prijs) ? 'Deze prijs is sinds ' + kort(nrDag(eerst[0])) + ' gelijk gebleven.' : 'Op ' + kort(nrDag(eerst[0])) + ' kostte deze reis ' + eur(eerst[1]) + '.'))) : el('p', 'advprijs', 'Deze reis stond bij de laatste meting niet meer bij ' + ADVIES.van + '. Kijk bij Alle reizen voor een andere.');
+  const kamerLink = el('a', null, 'Alles over deze kamer'); kamerLink.href = '#k-' + k.code;
+  const dag = (kop, rijen) => el('div', null, el('h3', null, kop), el('table', 'dag', el('tbody', null, ...rijen.map(([t, x]) => el('tr', null, el('th', null, t), el('td', null, x))))));
+  const anders = [['Later terug', laagst(ALLES.filter(o => o.h === h && o.kamer === ADVIES.kamer && DUIT(o) && LAAT(o)))], ['Familiesuite (' + kamerVan(h, 'FU').m2 + ') op dezelfde vluchten', laagst(ALLES.filter(o => zelfde(o) && o.kamer === 'FU'))]].filter(x => x[1]);
+  s.replaceChildren(el('h2', null, 'Advies'),
+    el('div', 'adv', el('figure', null, ...fotoKnoppen(k.fotos)), el('div', null,
+      el('h3', null, 'Familiekamer in Kamelya, vanaf Weeze'), el('p', 'sub', 'Zaterdag 24 april tot en met zaterdag 1 mei, 7 nachten, all inclusive'), prijs, knop,
+      el('ul', null, el('li', null, 'De kamer is ' + k.m2 + ', met twee slaapkamers, een eigen bed voor ieder kind, één badkamer en een balkon. ', kamerLink, '.'), el('li', null, 'Weeze is ongeveer 2 uur en een kwartier rijden vanaf Assen. Dat is 25 minuten korter dan Düsseldorf.'), el('li', null, 'Boek het liefst voor 9 januari. De goedkoopste reizen van Prijsvrij op 25 en 26 april zijn al verdwenen.')),
+      el('div', 'letop', el('b', null, 'Vraag dit eerst na'), el('p', null, 'Zit er een deur tussen de slaapkamers die helemaal dicht kan? Een gast had in 2025 geen deur.')))),
+    el('div', 'advdeel',
+      dag('Heen, za 24 april', [['08.45', 'Weg uit Assen, met een korte stop'], ['11.15', 'Op vliegveld Weeze'], ['13.30', 'Vertrek'], ['18.20', 'Landing in Antalya, daar is het een uur later'], ['20.15', 'In het hotel, diner tot 21.30 uur']]),
+      dag('Terug, za 1 mei', [['06.00', 'Weg uit het hotel, vraag een ontbijtpakket'], ['07.00', 'Op het vliegveld'], ['09.35', 'Vertrek'], ['12.35', 'Landing op Weeze'], ['15.30', 'Thuis in Assen']]),
+      el('div', null, el('h3', null, 'Zo boek je'), el('ol', null,
+        el('li', null, 'Open de reis bij ', link(ADVIES.van, boek({ ...ADVIES, h })), ' en controleer of er vier personen staan: twee volwassenen en kinderen van 10 en 12.'),
+        el('li', null, 'Kies bij “Jouw verblijf” de kamer ', el('b', null, '2 kamers standard familiekamer'), '. Prijsvrij zet eerst een goedkopere kamer zonder extra slaapkamer klaar.'),
+        el('li', null, 'Controleer de vluchten: heen om 13.30 uur, terug om 09.35 uur.'),
+        el('li', null, 'In stap 2 kun je een transfer toevoegen. Een eigen busje of taxi kost ongeveer € 40–75 per rit.')))));
+  if (anders.length) { const u = el('ul', 'prijslijst', ...anders.map(([naam, o]) => el('li', null, el('span', null, naam), el('b', 'p', eur(o.prijs)), el('small', null, vlucht(o) + ', thuis ± ' + thuis(o) + ' · ', link('boeken bij ' + o.van, boek(o)), ', ' + mee(o))))), d = el('div', null, el('h3', null, 'Als je iets anders wilt'), u); d.style.marginTop = '30px'; s.append(d); }
+  s.append(el('p', 'kl', 'Advies van ' + kort(ADVIES.dag) + ' 2027. De prijzen worden elke dag bijgewerkt.')); s.lastChild.style.marginTop = '12px'; s.hidden = false;
 }
 function hotel(h) {
   const s = $(h.anker); s.replaceChildren(el('div', 'hkop', el('h2', null, h.naam), el('p', null, h.tekst)), el('div', 'strook', ...fotoKnoppen(h.fotos)));
@@ -252,7 +287,7 @@ function laad(j) {
   $('stand').textContent = 'Vertrek vanaf 24 april, uiterlijk 8 mei terug. Totaalprijzen voor vier personen, ultra all inclusive. Laatst gemeten op ' + dl(j.gemeten.slice(0, 10)) + ' om ' + tm(j.gemeten.slice(11, 16)) + ' uur.';
 }
 punten(); duo(); H.forEach(hotel);
-fetch('dagprijzen.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { laad(j); duo(); H.forEach(hotel); filters(); lijst(); elders(); H.forEach(grafiek); if (location.hash.length > 1) { const d = $(location.hash.slice(1)); if (d) d.scrollIntoView(); } }).catch(e => { $('stand').textContent += ' De prijzen konden niet worden geladen.'; console.error(e); });
+fetch('dagprijzen.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { laad(j); advies(); duo(); H.forEach(hotel); filters(); lijst(); elders(); H.forEach(grafiek); if (location.hash.length > 1) { const d = $(location.hash.slice(1)); if (d) d.scrollIntoView(); } }).catch(e => { $('stand').textContent += ' De prijzen konden niet worden geladen.'; console.error(e); });
 }
 </script>
 </body>
